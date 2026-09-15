@@ -1772,6 +1772,7 @@ header .test span {
   scrollbar-width: none;
 }
 .carousel-wrapper .carousel-track {
+  will-change: transform;
   animation: move 50s infinite linear;
   display: flex;
   justify-content: center;

@@ -4,7 +4,7 @@ import RevealText from "./RevealText";
 function AboutHero() {
   return (
     <>
-      <div className="about-hero page-start small">
+      <div className="about-hero container small">
         {/* <h1>
         Mohammed Abdulsalam is a creative and detail-driven Motion Designer with
         over half a decade worth of experience crafting dynamic visuals that

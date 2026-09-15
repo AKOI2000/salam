@@ -6,6 +6,7 @@
   scrollbar-width: none;
 
   .carousel-track {
+    will-change: transform;
     animation: move 50s infinite linear;
     display: flex;
     justify-content: center;
@@ -21,7 +22,6 @@
   .carousel-card {
     flex-grow: 0;
     flex-shrink: 0;
-    
   }
 
   .carousel-img {
@@ -32,7 +32,7 @@
     max-height: 70dvh;
     min-width: 30rem;
     max-width: 130rem;
-    margin-bottom: .5rem;
+    margin-bottom: 0.5rem;
   }
 }
 
