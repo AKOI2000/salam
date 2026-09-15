@@ -1764,6 +1764,46 @@ header .test span {
   font-size: 1.5rem;
 }
 
+.carousel-wrapper {
+  overflow-x: auto;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  scrollbar-width: none;
+}
+.carousel-wrapper .carousel-track {
+  animation: move 50s infinite linear;
+  display: flex;
+  justify-content: center;
+  gap: 1vw;
+}
+.carousel-wrapper .carousel-inner {
+  display: flex;
+  justify-content: center;
+  gap: 1vw;
+}
+.carousel-wrapper .carousel-card {
+  flex-grow: 0;
+  flex-shrink: 0;
+}
+.carousel-wrapper .carousel-img {
+  width: auto;
+  height: auto;
+  min-height: 30dvh;
+  max-height: 70dvh;
+  min-width: 30rem;
+  max-width: 130rem;
+  margin-bottom: 0.5rem;
+}
+
+@keyframes move {
+  from {
+    translate: 0;
+  }
+  to {
+    translate: -50%;
+  }
+}
 .login-page {
   background: white;
   height: 100vh;

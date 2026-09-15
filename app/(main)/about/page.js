@@ -2,6 +2,7 @@ import Overflowspread from "@/app/_components/OverflowSpread";
 import AboutHero from "@/app/_sections/AboutHero";
 import AboutServices from "@/app/_sections/AboutServices";
 import FAQs from "@/app/_sections/FAQs";
+import Carousel from "@/app/_components/Carousel.jsx"
 
 // app/about/page.jsx
 export const metadata = {
@@ -17,6 +18,7 @@ export const metadata = {
 function About() {
   return (
     <div>
+      <Carousel />
       <AboutHero />
       <AboutServices />
       <Overflowspread />

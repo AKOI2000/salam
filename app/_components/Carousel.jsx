@@ -1,130 +1,88 @@
-"use client";
-
 import Image from "next/image";
-import { motion, useAnimation } from "motion/react";
-import { useEffect, useRef, useState } from "react";
 
-const items = [
-  { src: "/bg.png", label: "The backdrop", sub: "wide open" },
-  { src: "/about-1.jpg", label: "About us", sub: "who we are" },
-  { src: "/about-2.jpg", label: "Our craft", sub: "up close" },
-  { src: "/test1.jpg", label: "Our craft", sub: "up close" },
-  { src: "/test2.jpg", label: "Our craft", sub: "up close" },
-  { src: "/test3.jpg", label: "Our craft", sub: "up close" },
-  { src: "/test4.jpg", label: "Our craft", sub: "up close" },
-  { src: "/test5.jpg", label: "Our craft", sub: "up close" },
-];
-
-// const"100%" = 220; // px — fixed width, height is fully natural
-const GAP = 14;
-
-export default function Carousel() {
-  const controls = useAnimation();
-  const trackRef = useRef(null);
-  const [distance, setDistance] = useState(0);
-
-  useEffect(() => {
-    const el = trackRef.current;
-    if (!el) return;
-
-    const measure = () => {
-      const children = Array.from(el.children);
-      const firstSet = children.slice(0, items.length);
-      const width = firstSet.reduce((acc, child) => {
-        return acc + child.getBoundingClientRect().width + GAP;
-      }, 0);
-      setDistance(width);
-    };
-
-    // Images may still be loading — wait for all before measuring
-    const images = el.querySelectorAll("img");
-    let loaded = 0;
-    const onLoad = () => {
-      loaded++;
-      if (loaded === items.length) requestAnimationFrame(measure);
-    };
-
-    images.forEach((img) => {
-      if (img.complete) onLoad();
-      else img.addEventListener("load", onLoad);
-    });
-
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!distance) return;
-    controls.set({ x: 0 });
-    controls.start({
-      x: -distance,
-      transition: {
-        ease: "linear",
-        duration: 22,
-        repeat: Infinity,
-        repeatType: "loop",
-      },
-    });
-  }, [distance, controls]);
-
+function Carousel() {
   return (
-    <div style={{ overflow: "hidden", width: "100%", height: 2000 }}>
-      <motion.div
-        ref={trackRef}
-        animate={controls}
-        style={{
-          display: "flex",
-          alignItems: "flex-start", // cards don't stretch to match tallest
-          gap: `${GAP}px`,
-          willChange: "transform",
-        }}
-      >
-        {[...items, ...items].map((item, i) => (
-          <div key={i} style={{ flexShrink: 0, width: "auto" }}>
-            <div style={{ borderRadius: 10, overflow: "hidden" }}>
-              <Image
-                src={item.src}
-                alt={item.label}
-                width={4} // ratio hint — Next uses this for aspect-ratio CSS
-                height={3} // doesn't matter much, browser overrides with natural size
-               sizes="(max-width: 763px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                style={{
-                  width: "100%",
-                  height: "auto", // ← the key: natural height from real dimensions
-                  display: "block",
-                }}
-                priority={i < items.length}
-              />
-            </div>
-
-            <div style={{ marginTop: 10, paddingLeft: 2 }}>
-              <p
-                style={{
-                  margin: 0,
-                  fontSize: 13,
-                  fontWeight: 600,
-                  color: "#f0f0f0",
-                  lineHeight: 1.3,
-                  letterSpacing: "0.01em",
-                }}
-              >
-                {item.label}
-              </p>
-              <p
-                style={{
-                  margin: "3px 0 0",
-                  fontSize: 11,
-                  color: "#888",
-                  fontWeight: 400,
-                }}
-              >
-                {item.sub}
-              </p>
-            </div>
+    <div className="carousel-wrapper">
+     <div className="carousel-track">
+       <div className="carousel-inner">
+        {CAROUSEL_IMAGES.map((img) => (
+          <div className="carousel-card" key={img.id}>
+            <Image
+              className="carousel-img"
+              src={img.imageSrc}
+              alt={img.caption}
+              width={1600}
+              height={900}
+            />
+            <p>{img.caption}</p>
           </div>
         ))}
-      </motion.div>
+      </div>
+
+      <div className="carousel-inner">
+        {CAROUSEL_IMAGES.map((img) => (
+          <div aria-hidden className="carousel-card" key={img.id}>
+            <Image
+              className="carousel-img"
+              src={img.imageSrc}
+              alt={img.caption}
+              width={1600}
+              height={900}
+            />
+            <p>{img.caption}</p>
+          </div>
+        ))}
+      </div>
+     </div>
     </div>
   );
 }
+
+export default Carousel;
+
+const CAROUSEL_IMAGES = [
+  { id: 1, imageSrc: "/about/3-wise-men.jpeg", caption: "3 wise men" },
+  { id: 2, imageSrc: "/about/Ademiiiii.jpeg", caption: "Ademiiiii" },
+  {
+    id: 3,
+    imageSrc: "/about/All-I-do-is-win.jpeg",
+    caption: "All I do is win",
+  },
+  { id: 4, imageSrc: "/about/Brazil-Shirt.jpeg", caption: "Brazil Shirt" },
+  { id: 5, imageSrc: "/about/Childhood.jpeg", caption: "Childhood" },
+  { id: 6, imageSrc: "/about/Cooking.jpeg", caption: "Cooking" },
+  { id: 7, imageSrc: "/about/Fake-life.jpeg", caption: "Fake life" },
+  { id: 8, imageSrc: "/about/Gym bro.jpeg", caption: "Gym bro" },
+  {
+    id: 9,
+    imageSrc: "/about/Looking-at-the-horizon.jpeg",
+    caption: "Looking at the horizon",
+  },
+  {
+    id: 10,
+    imageSrc: "/about/Love-them-to-the-moon-and-back.jpeg",
+    caption: "Love them to the moon and back",
+  },
+  { id: 11, imageSrc: "/about/Me-being-me.jpeg", caption: "Me being me" },
+  { id: 12, imageSrc: "/about/Me-Pouting.jpeg", caption: "Me Pouting" },
+  { id: 13, imageSrc: "/about/Millenial-ways.jpeg", caption: "Millenial ways" },
+  {
+    id: 14,
+    imageSrc: "/about/My-baby-took-me-out.jpeg",
+    caption: "My baby took me out",
+  },
+  { id: 15, imageSrc: "/about/My-baby.jpeg", caption: "My baby" },
+  { id: 16, imageSrc: "/about/My-Home-town.jpeg", caption: "My Home town" },
+  { id: 17, imageSrc: "/about/Okan-lomo.jpeg", caption: "Okan lomo" },
+  { id: 18, imageSrc: "/about/Olumo Rock.jpeg", caption: "Olumo Rock" },
+  {
+    id: 19,
+    imageSrc: "/about/On top of the world.jpeg",
+    caption: "On top of the world",
+  },
+  {
+    id: 20,
+    imageSrc: "/about/The Calm before the Storm.jpeg",
+    caption: "The Calm before the Storm",
+  },
+];
