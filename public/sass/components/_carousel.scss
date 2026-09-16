@@ -1,16 +1,20 @@
 .carousel-wrapper {
-  overflow-x: auto;
+  overflow: hidden;
   height: 100dvh;
   display: flex;
   align-items: center;
   scrollbar-width: none;
 
+  @include respond(mds) {
+    height: 80dvh;
+  }
+
   .carousel-track {
-    will-change: transform;
+    // will-change: transform;
     animation: move 50s infinite linear;
     display: flex;
     justify-content: center;
-    gap: 1vw;
+    gap: 2vw;
   }
 
   .carousel-inner {
@@ -33,6 +37,11 @@
     min-width: 30rem;
     max-width: 130rem;
     margin-bottom: 0.5rem;
+
+    @include respond(mds) {
+      max-height: 50dvh;
+      max-width: 100rem;
+    }
   }
 }
 

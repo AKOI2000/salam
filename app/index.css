@@ -1765,18 +1765,22 @@ header .test span {
 }
 
 .carousel-wrapper {
-  overflow-x: auto;
+  overflow: hidden;
   height: 100dvh;
   display: flex;
   align-items: center;
   scrollbar-width: none;
 }
+@media (max-width: 608px) {
+  .carousel-wrapper {
+    height: 80dvh;
+  }
+}
 .carousel-wrapper .carousel-track {
-  will-change: transform;
   animation: move 50s infinite linear;
   display: flex;
   justify-content: center;
-  gap: 1vw;
+  gap: 2vw;
 }
 .carousel-wrapper .carousel-inner {
   display: flex;
@@ -1795,6 +1799,12 @@ header .test span {
   min-width: 30rem;
   max-width: 130rem;
   margin-bottom: 0.5rem;
+}
+@media (max-width: 608px) {
+  .carousel-wrapper .carousel-img {
+    max-height: 50dvh;
+    max-width: 100rem;
+  }
 }
 
 @keyframes move {
