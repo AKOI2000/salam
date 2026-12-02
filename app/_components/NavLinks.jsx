@@ -12,7 +12,7 @@ function NavLinks({ setResponsive, onNavigate }) {
       return;
     }
     onNavigate(); // flag navigation start
-    setResponsive(false);
+    setResponsive(true);
   };
 
   const linkVariants = {

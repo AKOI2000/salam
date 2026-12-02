@@ -9,7 +9,7 @@ import NavLinks from "./NavLinks";
 import LogoLink from "./LogoLink";
 
 function Navbar() {
-  const [responsive, setResponsive] = useState(false);
+  const [responsive, setResponsive] = useState(true);
   const [hidden, setHidden] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
   const [scrollY, setScrollY] = useState(0);

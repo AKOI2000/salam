@@ -25,6 +25,7 @@ function AboutHero() {
         Effects, Premiere Pro, Photoshop, Illustrator with a deep
         understanding of timing, rhythm and design principles."
           delay={0.7}
+          animateInView
         />
 
         <RevealText
@@ -38,6 +39,7 @@ function AboutHero() {
         ideas into motion that connects, resonates, and lingers just a little
         longer than expected."
           delay={1.5}
+          animateInView
         />
       </div>
       <div className="about-img-box">
