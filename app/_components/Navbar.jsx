@@ -9,7 +9,7 @@ import NavLinks from "./NavLinks";
 import LogoLink from "./LogoLink";
 
 function Navbar() {
-  const [responsive, setResponsive] = useState(true);
+  const [responsive, setResponsive] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
   const [scrollY, setScrollY] = useState(0);
@@ -62,6 +62,31 @@ function Navbar() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [lastScrollY]);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setResponsive(window.innerWidth > 608);
+    };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  useEffect(() => {
+    const mobileQuery = window.matchMedia("(max-width: 608px)");
+
+    const handleBreakpointChange = (event) => {
+      setResponsive(!event.matches);
+    };
+
+    handleBreakpointChange(mobileQuery);
+    mobileQuery.addEventListener("change", handleBreakpointChange);
+
+    return () =>
+      mobileQuery.removeEventListener("change", handleBreakpointChange);
+  }, []);
 
   const navVariants = {
     open: {
