@@ -51,7 +51,9 @@ function Navbar() {
 
       if (currentScrollY > lastScrollY && currentScrollY > 80) {
         setHidden(true);
-        setResponsive(false);
+        if (window.innerWidth <= 608) {
+          setResponsive(false);
+        }
       } else {
         setHidden(false);
       }

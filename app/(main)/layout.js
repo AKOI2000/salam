@@ -24,6 +24,7 @@ export default function PublicLayout({ children }) {
       <Cursor />
       <main>{children}</main>
       <Footer />
+      <Script src="http://localhost:8787/t.js" data-key="pk_live__8yfcxcTjZPbAupE21mHo8bP" strategy="afterInteractive" />
     </PostHogProvider>
   );
 }
