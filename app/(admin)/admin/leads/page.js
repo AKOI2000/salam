@@ -6,7 +6,10 @@ import { Suspense } from "react";
 function page() {
   return (
     <>
-      <DashboardHeading title="Leads" />
+      <DashboardHeading
+        title="Leads"
+        desc="Track incoming client inquiries and move prospects from new to converted."
+      />
 
       <Suspense fallback={<LeadsPageSkeleton />}>
         <DashboardLeadsContent />

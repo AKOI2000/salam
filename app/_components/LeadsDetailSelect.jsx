@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import toast from "react-hot-toast";
 import { updateLeadStatus } from "../_lib/leads-actions";
 
 const STATUSES = ["new", "contacted", "converted"];
@@ -12,10 +13,11 @@ function LeadsDetailSelect({ id, status, close }) {
   const handleUpdate = () => {
     startTransition(async () => {
       const result = await updateLeadStatus(id, selected);
-      if (!result.success) console.error(result.error);
-
       if (result.success) {
-        close?.(); // close the modal after successful update
+        toast.success("Lead status updated");
+        close?.();
+      } else {
+        toast.error(result.error || "Failed to update lead status");
       }
     });
   };
@@ -31,7 +33,6 @@ function LeadsDetailSelect({ id, status, close }) {
             className={selected === s ? "selected" : "inactive"}
           >
             {s.charAt(0).toUpperCase() + s.slice(1)}{" "}
-            {/* capitalizes first letter */}
           </button>
         ))}
       </div>

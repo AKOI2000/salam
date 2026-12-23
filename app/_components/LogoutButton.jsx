@@ -2,10 +2,11 @@
 "use client";
 
 import { useTransition } from "react";
+import { IoLogOutOutline } from "react-icons/io5";
 import { logout } from "@/app/_lib/auth-actions";
 import toast from "react-hot-toast";
 
-function LogoutButton() {
+function LogoutButton({ collapsed = false }) {
   const [isPending, startTransition] = useTransition();
 
   const handleLogout = () => {
@@ -17,11 +18,21 @@ function LogoutButton() {
 
   return (
     <button
+      type="button"
       onClick={handleLogout}
       disabled={isPending}
-      className="btn-dashboard-primary"
+      data-tooltip={isPending ? "Signing out..." : "Sign out"}
+      aria-label="Sign out"
+      className={`dashboard__nav-link dashboard__logout-btn ${
+        collapsed ? "is-collapsed" : ""
+      }`}
     >
-      {isPending ? "Signing out..." : "Sign out"}
+      <span className="dashboard__nav-icon">
+        <IoLogOutOutline />
+      </span>
+      <span className="dashboard__nav-label">
+        {isPending ? "Signing out..." : "Sign out"}
+      </span>
     </button>
   );
 }

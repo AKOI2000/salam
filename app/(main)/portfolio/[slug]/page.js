@@ -1,4 +1,5 @@
-// app/(public)/portfolio/[slug]/page.jsx
+// app/(main)/portfolio/[slug]/page.js
+import { notFound } from "next/navigation";
 import ProjectMeta from "@/app/_components/ProjectMeta";
 import CaseStudyHero from "@/app/_sections/CaseStudyHero";
 import BlockRenderer from "@/app/_sections/BlockRenderer";
@@ -13,16 +14,22 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
 
+  if (!project) {
+    return { title: "Project Not Found" };
+  }
+
+  const ogImage = project.coverImage ?? project.thumbnail ?? "/Salam.png";
+
   return {
     title: project.title,
-    description: project.excerpt,
+    description: project.excerpt ?? undefined,
     openGraph: {
       title: project.title,
-      description: project.excerpt,
-      url: `https://yoursite.com/portfolio/${slug}`,
+      description: project.excerpt ?? undefined,
+      url: `https://www.moosalam.com/portfolio/${slug}`,
       images: [
         {
-          url: project.coverImage ?? project.thumbnail,
+          url: ogImage,
           width: 1200,
           height: 630,
           alt: project.title,
@@ -32,8 +39,8 @@ export async function generateMetadata({ params }) {
     twitter: {
       card: "summary_large_image",
       title: project.title,
-      description: project.excerpt,
-      images: [project.coverImage ?? project.thumbnail],
+      description: project.excerpt ?? undefined,
+      images: [ogImage],
     },
   };
 }
@@ -41,6 +48,10 @@ export async function generateMetadata({ params }) {
 async function page({ params }) {
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
+
+  if (!project) {
+    notFound();
+  }
 
   return (
     <>

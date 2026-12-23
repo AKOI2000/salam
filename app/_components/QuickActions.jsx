@@ -1,49 +1,68 @@
 import Link from "next/link";
-import { MdKeyboardArrowRight, MdOutlinePeopleAlt } from "react-icons/md";
-
-import { FaChartLine } from "react-icons/fa6";
+import {
+  MdKeyboardArrowRight,
+  MdOutlinePeopleAlt,
+} from "react-icons/md";
+import { FaChartLine, FaRegFolderOpen } from "react-icons/fa6";
 import QuickActionClient from "./QuickActionClient";
 
 async function QuickActions() {
   return (
     <div className="quick_actions">
-      <h6>Quick Actions</h6>
+      <div className="quick_actions__header">
+        <span className="quick_actions__badge">Studio Shortcuts</span>
+        <h4>Keep your portfolio moving</h4>
+        <p>Jump straight into publishing, traffic insights, or client inquiries.</p>
+      </div>
 
       <div className="actions">
-        <QuickActionClient />
-
-        <Link href={"/admin/analytics"} className="action">
+        <Link href="/admin/projects" className="action">
           <div className="action_group">
-            <p className="action_icon created">
+            <span className="action_icon updated">
+              <FaRegFolderOpen />
+            </span>
+            <div className="action_text">
+              <p className="action_text-main">All Projects</p>
+              <p className="action_text-sub">Edit case studies &amp; blocks</p>
+            </div>
+          </div>
+          <span className="action_btn">
+            <MdKeyboardArrowRight />
+          </span>
+        </Link>
+
+        <Link href="/admin/analytics" className="action">
+          <div className="action_group">
+            <span className="action_icon created">
               <FaChartLine />
-            </p>
+            </span>
             <div className="action_text">
               <p className="action_text-main">View Analytics</p>
-              <p className="action_text-sub">Go to analytics dashboard</p>
+              <p className="action_text-sub">Visitors, countries &amp; top pages</p>
             </div>
           </div>
-
-          <p className="action_btn">
+          <span className="action_btn">
             <MdKeyboardArrowRight />
-          </p>
+          </span>
         </Link>
 
-        <Link href={"/admin/leads"} className="action">
+        <Link href="/admin/leads" className="action">
           <div className="action_group">
-            <p className="action_icon deleted">
+            <span className="action_icon deleted">
               <MdOutlinePeopleAlt />
-            </p>
+            </span>
             <div className="action_text">
               <p className="action_text-main">Manage Leads</p>
-              <p className="action_text-sub">View and manage leads</p>
+              <p className="action_text-sub">Review &amp; follow up inquiries</p>
             </div>
           </div>
-
-          <p className="action_btn">
+          <span className="action_btn">
             <MdKeyboardArrowRight />
-          </p>
+          </span>
         </Link>
       </div>
+
+      <QuickActionClient />
     </div>
   );
 }

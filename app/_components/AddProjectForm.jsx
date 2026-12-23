@@ -1,15 +1,15 @@
 "use client";
 
+import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { createNewProject } from "../_lib/projects-actions";
-import { useRef, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
+import { createNewProject } from "../_lib/projects-actions";
+import { uploadToCloudinaryClient } from "../_lib/uploadToCloudinaryClient";
 import { useModal } from "./Modal";
 
 function AddProjectForm() {
-  const [isPending, startTransition] = useTransition();
-  const formRef = useRef(null);
+  const [statusText, setStatusText] = useState("");
   const router = useRouter();
   const { close: onCloseModal } = useModal();
   const {
@@ -19,10 +19,41 @@ function AddProjectForm() {
     handleSubmit,
   } = useForm();
 
-  async function onSubmit() {
-    startTransition(async () => {
-      const formData = new FormData(formRef.current);
-      const result = await createNewProject(formData);
+  const isSubmitting = statusText !== "";
+
+  async function onSubmit(data) {
+    try {
+      const thumbnailFile = data.thumbnail?.[0] ?? null;
+      const previewVideoFile = data.preview_video?.[0] ?? null;
+      const coverImageFile = data.cover_image?.[0] ?? null;
+
+      let thumbnail = null;
+      let previewVideo = null;
+      let coverImage = null;
+
+      if (thumbnailFile || previewVideoFile || coverImageFile) {
+        setStatusText("Uploading media...");
+        [thumbnail, previewVideo, coverImage] = await Promise.all([
+          thumbnailFile
+            ? uploadToCloudinaryClient(thumbnailFile, "image")
+            : Promise.resolve(null),
+          previewVideoFile
+            ? uploadToCloudinaryClient(previewVideoFile, "video")
+            : Promise.resolve(null),
+          coverImageFile
+            ? uploadToCloudinaryClient(coverImageFile, "image")
+            : Promise.resolve(null),
+        ]);
+      }
+
+      setStatusText("Creating project...");
+      const result = await createNewProject({
+        title: data.title,
+        excerpt: data.excerpt,
+        thumbnail,
+        previewVideo,
+        coverImage,
+      });
 
       if (result.success) {
         toast.success("Project added successfully");
@@ -32,18 +63,21 @@ function AddProjectForm() {
       } else {
         toast.error(result.error || "Something went wrong");
       }
-    });
+    } catch (error) {
+      toast.error(error.message || "Something went wrong");
+    } finally {
+      setStatusText("");
+    }
   }
 
   return (
     <div className="add-project-box">
       <h3>Add new Project</h3>
 
-      <form ref={formRef} onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(onSubmit)}>
         <div className="input-box">
           <input
             type="text"
-            name="title"
             placeholder="Project Title"
             {...register("title", { required: "This field is required" })}
           />
@@ -52,7 +86,6 @@ function AddProjectForm() {
 
         <div className="input-box">
           <textarea
-            name="excerpt"
             placeholder="Short Description..."
             {...register("excerpt", {
               required: "This field is required",
@@ -62,33 +95,38 @@ function AddProjectForm() {
         </div>
 
         <div className="input-group">
-          <label htmlFor="thumbnail">Homepage Thumbnail</label>
-          <input type="file" name="thumbnail" id="thumbnail" accept="image/*" />
-        </div>
-
-        <div className="input-group">
-          <label htmlFor="preview_video">Homepage Preview Video</label>
+          <label htmlFor="add-thumbnail">Homepage Thumbnail</label>
           <input
             type="file"
-            name="preview_video"
-            id="preview_video"
-            accept="video/*"
+            id="add-thumbnail"
+            accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
+            {...register("thumbnail")}
           />
         </div>
 
         <div className="input-group">
-          <label htmlFor="cover_image">Case Study Cover</label>
+          <label htmlFor="add-preview-video">Homepage Preview Video</label>
           <input
             type="file"
-            name="cover_image"
-            id="cover_image"
-            accept="image/*"
+            id="add-preview-video"
+            accept="video/mp4,video/webm,video/quicktime"
+            {...register("preview_video")}
+          />
+        </div>
+
+        <div className="input-group">
+          <label htmlFor="add-cover-image">Case Study Cover</label>
+          <input
+            type="file"
+            id="add-cover-image"
+            accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
+            {...register("cover_image")}
           />
         </div>
 
         <div className="input-box">
-          <button className="btn-dashboard-primary" disabled={isPending}>
-            {isPending ? "Creating..." : "Create Project"}
+          <button className="btn-dashboard-primary" disabled={isSubmitting}>
+            {statusText || "Create Project"}
           </button>
         </div>
       </form>

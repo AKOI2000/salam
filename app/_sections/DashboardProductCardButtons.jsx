@@ -2,13 +2,12 @@
 
 import { MdDeleteForever } from "react-icons/md";
 import { FaEdit } from "react-icons/fa";
-import { IoMdMore } from "react-icons/io";
+import { IoArrowForward } from "react-icons/io5";
 import Modal from "@/app/_components/Modal";
 import ConfirmDelete from "../_components/ConfirmDelete";
 import Link from "next/link";
 import EditProjectForm from "../_components/EditProjectForm";
 import { deleteProject } from "../_lib/projects-actions";
-import { useTransition } from "react";
 
 function DashboardProductCardButtons({ product }) {
   return (
@@ -16,7 +15,13 @@ function DashboardProductCardButtons({ product }) {
       <Modal>
         <Modal.Open opens="product-edit-modal">
           {(openModal) => (
-            <button className="btn-dashboard-secondary" onClick={openModal}>
+            <button
+              type="button"
+              className="btn-dashboard-secondary"
+              onClick={openModal}
+              title="Edit project details"
+              aria-label={`Edit ${product.title}`}
+            >
               <FaEdit />
             </button>
           )}
@@ -27,7 +32,13 @@ function DashboardProductCardButtons({ product }) {
 
         <Modal.Open opens="product-delete-modal">
           {(openModal) => (
-            <button className="btn-dashboard-secondary" onClick={openModal}>
+            <button
+              type="button"
+              className="btn-dashboard-secondary btn-danger"
+              onClick={openModal}
+              title="Delete project"
+              aria-label={`Delete ${product.title}`}
+            >
               <MdDeleteForever />
             </button>
           )}
@@ -43,8 +54,10 @@ function DashboardProductCardButtons({ product }) {
       <Link
         href={`/admin/projects/${product.slug}`}
         className="btn-dashboard-secondary"
+        title="Open case study editor"
+        aria-label={`Open editor for ${product.title}`}
       >
-        <IoMdMore />
+        <IoArrowForward />
       </Link>
     </div>
   );

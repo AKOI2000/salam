@@ -1,0 +1,202 @@
+// Overview Bento Grid + Monochrome Spotlight Quick Actions (Zero Box-Shadow Slop)
+
+.overview-bento {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+
+  &__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(30rem, 1fr);
+    gap: 1.8rem;
+    align-items: stretch;
+
+    @include respond(lg) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.bento-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-bottom: 1.8rem;
+
+  h6 {
+    font-size: 1.7rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--dash-text);
+    margin: 0;
+  }
+}
+
+.bento-card__sub {
+  margin-top: 0.3rem;
+  font-size: 1.28rem;
+  color: var(--dash-text-muted);
+}
+
+.bento-card__count {
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--dash-radius-sm);
+  border: 1px solid var(--dash-border);
+  background: var(--dash-surface-subtle);
+  font-size: 1.18rem;
+  font-weight: 500;
+  color: var(--dash-text-secondary);
+  white-space: nowrap;
+}
+
+.recent_activity,
+.overview-graph {
+  background: var(--dash-surface);
+  border: 1px solid var(--dash-border);
+  border-radius: var(--dash-radius-lg);
+  padding: 2.2rem 2.4rem;
+  color: var(--dash-text);
+
+  @include respond(mds) {
+    padding: 1.8rem 1.6rem;
+  }
+}
+
+// High-contrast Monochrome Spotlight Card
+.quick_actions {
+  background: var(--dash-spotlight-bg);
+  border: 1px solid var(--dash-spotlight-border);
+  border-radius: var(--dash-radius-lg);
+  padding: 2.2rem 2.4rem;
+  color: var(--dash-spotlight-text);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.8rem;
+
+  @include respond(mds) {
+    padding: 1.8rem 1.6rem;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+
+    h4 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--dash-spotlight-text);
+      line-height: 1.25;
+    }
+
+    p {
+      font-size: 1.3rem;
+      color: var(--dash-spotlight-muted);
+      line-height: 1.45;
+    }
+  }
+
+  &__badge {
+    align-self: flex-start;
+    padding: 0.3rem 0.85rem;
+    border-radius: var(--dash-radius-sm);
+    background: var(--dash-accent-soft);
+    color: var(--dash-accent);
+    border: 1px solid rgba(194, 120, 41, 0.28);
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    .action {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.15rem 1.3rem;
+      border-radius: var(--dash-radius-md);
+      background: var(--dash-spotlight-surface);
+      border: 1px solid var(--dash-spotlight-border);
+      transition: background 0.16s ease, border-color 0.16s ease;
+
+      &:hover {
+        background: var(--dash-spotlight-hover);
+        border-color: rgba(255, 255, 255, 0.16);
+      }
+
+      &_btn {
+        font-size: 2rem;
+        color: var(--dash-spotlight-muted);
+        display: grid;
+        place-items: center;
+      }
+
+      &_group {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        min-width: 0;
+      }
+
+      &_icon {
+        width: 3.4rem;
+        height: 3.4rem;
+        border-radius: var(--dash-radius-sm);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--dash-spotlight-text);
+        font-size: 1.55rem;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+
+      &_text {
+        min-width: 0;
+
+        &-main {
+          font-size: 1.4rem;
+          font-weight: 500;
+          color: var(--dash-spotlight-text);
+        }
+
+        &-sub {
+          color: var(--dash-spotlight-muted);
+          font-size: 1.2rem;
+          margin-top: 0.1rem;
+        }
+      }
+    }
+  }
+}
+
+.spotlight-cta {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 1.2rem 1.8rem;
+  border-radius: var(--dash-radius-md);
+  background: var(--dash-accent);
+  color: var(--dash-accent-text);
+  font-size: 1.4rem;
+  font-weight: 600;
+  border: none;
+  transition: background 0.16s ease;
+
+  svg {
+    font-size: 1.8rem;
+  }
+
+  &:hover {
+    background: var(--dash-accent-hover);
+  }
+}

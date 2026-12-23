@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { uploadToCloudinaryClient } from "@/app/_lib/uploadToCloudinaryClient";
 import { useState } from "react";
 import toast from "react-hot-toast";
@@ -11,7 +12,8 @@ function BlockContentEditor({ type, content, onChange }) {
     if (!file) return;
     setUploading(true);
     try {
-      const result = await uploadToCloudinaryClient(file);
+      const expectedType = type === "video" ? "video" : "image";
+      const result = await uploadToCloudinaryClient(file, expectedType);
       onChange({
         ...content,
         url: result.url,
@@ -19,7 +21,7 @@ function BlockContentEditor({ type, content, onChange }) {
         resourceType: result.resourceType,
       });
     } catch (error) {
-      toast.error("Upload failed");
+      toast.error(error.message || "Upload failed");
     } finally {
       setUploading(false);
     }
@@ -34,37 +36,38 @@ function BlockContentEditor({ type, content, onChange }) {
         <textarea
           className="block-input"
           placeholder={`Enter ${type} text...`}
-          value={content.text}
+          value={content.text ?? ""}
           onChange={(e) => onChange({ ...content, text: e.target.value })}
         />
       );
 
     case "list": {
+      const items = Array.isArray(content.items) ? content.items : [""];
       function updateItem(index, value) {
-        const items = [...content.items];
-        items[index] = value;
-        onChange({ ...content, items });
+        const nextItems = [...items];
+        nextItems[index] = value;
+        onChange({ ...content, items: nextItems });
       }
       function addItem() {
-        onChange({ ...content, items: [...content.items, ""] });
+        onChange({ ...content, items: [...items, ""] });
       }
       function removeItem(index) {
         onChange({
           ...content,
-          items: content.items.filter((_, i) => i !== index),
+          items: items.filter((_, i) => i !== index),
         });
       }
 
       return (
         <div className="block-list-editor">
           <select
-            value={content.style}
+            value={content.style ?? "bullet"}
             onChange={(e) => onChange({ ...content, style: e.target.value })}
           >
             <option value="bullet">Bullet</option>
             <option value="numbered">Numbered</option>
           </select>
-          {content.items.map((item, i) => (
+          {items.map((item, i) => (
             <div key={i} className="list-item-row">
               <input
                 type="text"
@@ -92,16 +95,18 @@ function BlockContentEditor({ type, content, onChange }) {
       return (
         <div className="block-image-editor">
           {content.url && (
-            <img
+            <Image
               src={content.url}
               alt={content.alt || ""}
+              width={800}
+              height={500}
               className="block-image-preview"
             />
           )}
           <input
             type="file"
-            accept="image/*"
-            onChange={(e) => handleFileUpload(e.target.files[0])}
+            accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
+            onChange={(e) => handleFileUpload(e.target.files?.[0])}
           />
           {uploading && <p>Uploading...</p>}
           <input
@@ -127,8 +132,8 @@ function BlockContentEditor({ type, content, onChange }) {
           )}
           <input
             type="file"
-            accept="video/*"
-            onChange={(e) => handleFileUpload(e.target.files[0])}
+            accept="video/mp4,video/webm,video/quicktime"
+            onChange={(e) => handleFileUpload(e.target.files?.[0])}
           />
           {uploading && <p>Uploading...</p>}
         </div>
@@ -140,13 +145,13 @@ function BlockContentEditor({ type, content, onChange }) {
           <input
             type="text"
             placeholder="Link label"
-            value={content.label}
+            value={content.label ?? ""}
             onChange={(e) => onChange({ ...content, label: e.target.value })}
           />
           <input
             type="url"
             placeholder="https://..."
-            value={content.url}
+            value={content.url ?? ""}
             onChange={(e) => onChange({ ...content, url: e.target.value })}
           />
         </div>

@@ -1,49 +1,45 @@
 function DashboardLeadsSummaryCard({ heading, data, icon, index }) {
-  const isPositive = data.percentage > 0;
+  const hasPercentage = typeof data.percentage === "number";
+  const isPositive = hasPercentage && data.percentage > 0;
+  const isNegative = hasPercentage && data.percentage < 0;
+  const variant = ((Number(index) || 1) - 1) % 4 + 1;
 
   return (
-    <div className="leads-summary-card">
+    <div className={`leads-summary-card leads-summary-card--v${variant}`}>
+      <div className="leads-summary-card_top">
+        <span className="leads-summary-card_pill">{heading}</span>
+        <div className="leads-summary-card_icon">{icon}</div>
+      </div>
+
       <div className="leads-summary-card_figures">
-        <h6>{heading}</h6>
         <h3>{data.total}</h3>
       </div>
-      <div
-        className={`leads-summary-card_icon leads-summary-card_icon--${index}`}
-      >
-        {icon}
-      </div>
+
       <div className="leads-summary-card_percentage">
         {isPositive && (
           <p>
-            <span
-              style={{
-                color: "var(--color-green)",
-                marginRight: ".2rem",
-              }}
-            >
-              + {data.percentage}%
+            <span className="trend-pill trend-pill--up">
+              +{data.percentage}%
             </span>
-            vs last month
+            <span>vs last month</span>
           </p>
         )}
-        {data.percentage < 0 && (
+        {isNegative && (
           <p>
-            <span
-              style={{
-                color: "var(--color-red)",
-                marginRight: ".2rem",
-              }}
-            >
-              - {data.percentage}%
+            <span className="trend-pill trend-pill--down">
+              -{Math.abs(data.percentage)}%
             </span>
-            vs last month
+            <span>vs last month</span>
           </p>
         )}
-
-        {data.percentage == 0 && (
+        {hasPercentage && data.percentage === 0 && (
           <p>
-            <span>{data.percentage}%</span> vs last month
+            <span className="trend-pill trend-pill--flat">0%</span>
+            <span>vs last month</span>
           </p>
+        )}
+        {!hasPercentage && (
+          <p className="trend-muted">Active studio portfolio</p>
         )}
       </div>
     </div>

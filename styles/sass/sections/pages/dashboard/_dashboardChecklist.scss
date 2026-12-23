@@ -1,0 +1,84 @@
+.section-checklist-box {
+  padding: 2.4rem 2.8rem;
+  background: var(--dash-surface);
+  border: 1px solid var(--dash-border);
+  border-radius: var(--dash-radius-lg);
+
+  @include respond(mds) {
+    padding: 2rem 1.6rem;
+  }
+
+  .section-checklist {
+    padding: 2rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2.4rem;
+
+    @include respond(mds) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.4rem;
+    }
+
+    &:first-child {
+      padding-top: 0.4rem;
+    }
+
+    &:last-child {
+      padding-bottom: 0.4rem;
+    }
+
+    &:not(:last-child) {
+      border-bottom: 1px solid var(--dash-border);
+    }
+
+    h5 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--dash-text);
+    }
+
+    form {
+      display: flex;
+      gap: 1.6rem;
+      align-items: center;
+
+      // Sleek studio toggle switch
+      input[type="checkbox"] {
+        appearance: none;
+        position: relative;
+        width: 5.2rem;
+        height: 2.8rem;
+        border-radius: 999px;
+        background: var(--dash-surface-subtle);
+        border: 1.5px solid var(--dash-border-strong);
+        cursor: pointer;
+        transition: background 0.22s ease, border-color 0.22s ease;
+
+        &::after {
+          content: "";
+          position: absolute;
+          top: 50%;
+          left: 0.35rem;
+          width: 1.9rem;
+          height: 1.9rem;
+          border-radius: 50%;
+          background: var(--dash-text-muted);
+          transform: translateY(-50%);
+          transition: transform 0.22s ease, background 0.22s ease;
+        }
+
+        &:checked {
+          background: var(--dash-accent);
+          border-color: var(--dash-accent);
+
+          &::after {
+            transform: translate(2.3rem, -50%);
+            background: #ffffff;
+          }
+        }
+      }
+    }
+  }
+}

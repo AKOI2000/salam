@@ -5,8 +5,8 @@ async function SelectedWorksLayout() {
   const projects = await getHomepageProjects();
   return (
     <div className="selected-works">
-      {projects.map((project, index) => (
-        <WorkCard key={index} project={project} />
+      {projects.map((project) => (
+        <WorkCard key={project.id} project={project} />
       ))}
     </div>
   );

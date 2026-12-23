@@ -6,9 +6,9 @@ function DashboardOverviewSummaryBox({ data }) {
     <div className="leads-summary">
       <div className="col-eq-4">
         <AnalyticsOverviewCard />
-        {data.map((item) => (
+        {data.map((item, idx) => (
           <DashboardLeadsSummaryCard
-            index={item.id}
+            index={idx + 2}
             key={item.id}
             heading={item.heading}
             data={item}

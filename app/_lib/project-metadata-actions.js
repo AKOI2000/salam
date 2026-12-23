@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { upsertMetaDataApi } from "./projectsAPI";
 import { logActivityApi } from "./activityAPI";
 import { requireAuth } from "@/lib/requireAuth";
@@ -9,28 +9,38 @@ export async function saveMetaData(formData) {
   try {
     await requireAuth();
 
-    const deliverables = formData.get("deliverables");
-    const tools = formData.get("tools");
-    const client = formData.get("client");
-    const role = formData.get("role");
-    const timeline = formData.get("timeline");
-    const project_id = formData.get("project_id");
+    const rawDeliverables = formData.get("deliverables");
+    const rawTools = formData.get("tools");
+    const rawClient = formData.get("client");
+    const rawRole = formData.get("role");
+    const rawTimeline = formData.get("timeline");
+    const projectId = formData.get("project_id");
     const slug = formData.get("slug");
 
-    const deliverablesArray = deliverables
+    if (typeof projectId !== "string" || !projectId.trim()) {
+      return { success: false, error: "Project ID is required." };
+    }
+
+    const client = typeof rawClient === "string" ? rawClient.trim() : "";
+    const role = typeof rawRole === "string" ? rawRole.trim() : "";
+    const timeline = typeof rawTimeline === "string" ? rawTimeline.trim() : "";
+
+    const deliverablesArray = (
+      typeof rawDeliverables === "string" ? rawDeliverables : ""
+    )
       .split(",")
       .map((item) => item.trim())
       .filter(Boolean);
 
-    const toolsArray = tools
+    const toolsArray = (typeof rawTools === "string" ? rawTools : "")
       .split(",")
       .map((item) => item.trim())
       .filter(Boolean);
 
-    await upsertMetaDataApi(project_id, {
-      client,
-      role,
-      timeline,
+    await upsertMetaDataApi(projectId, {
+      client: client || null,
+      role: role || null,
+      timeline: timeline || null,
       deliverables: deliverablesArray,
       tools: toolsArray,
     });
@@ -38,14 +48,26 @@ export async function saveMetaData(formData) {
     await logActivityApi({
       type: "project",
       action: "updated",
-      message: `Project metadata saved for client: ${client}`,
+      message: client
+        ? `Project metadata saved for client: ${client}`
+        : "Project metadata saved",
     });
 
-    revalidateTag("projects");
-    revalidateTag("activity");
-    revalidatePath(`/admin/projects/${slug}`);
+    updateTag("projects");
+    updateTag("activity");
+    if (typeof slug === "string" && slug.trim()) {
+      revalidatePath(`/portfolio/${slug}`);
+      revalidatePath(`/admin/projects/${slug}`);
+    }
     return { success: true };
   } catch (error) {
-    return { success: false, error: error.message };
+    console.error("[saveMetaData]", error);
+    return {
+      success: false,
+      error:
+        error.message === "Unauthorized"
+          ? "Unauthorized"
+          : "Could not save project metadata. Please try again.",
+    };
   }
 }

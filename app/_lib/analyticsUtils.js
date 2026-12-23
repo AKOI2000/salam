@@ -1,38 +1,47 @@
-// app/lib/analyticsUtils.js
-// Pure helper functions — no React, no imports.
-// Easy to test, easy to reuse anywhere.
+// app/_lib/analyticsUtils.js
+// Pure helper functions — no React, no server-only imports.
 
 // ── Format seconds → "3m 5s" or "45s" ────────────────────────────────────
 export function fmtSeconds(s) {
-  const secs = Math.round(s ?? 0)   // ← round FIRST, then format
-  if (secs < 60) return `${secs}s`
-  const mins = Math.floor(secs / 60)
-  const rem  = secs % 60
-  return rem > 0 ? `${mins}m ${rem}s` : `${mins}m`
+  const secs = Math.round(s ?? 0);
+  if (secs < 60) return `${secs}s`;
+  const mins = Math.floor(secs / 60);
+  const rem = secs % 60;
+  return rem > 0 ? `${mins}m ${rem}s` : `${mins}m`;
 }
 
 // ── Calculate % change between two numbers ────────────────────────────────
-// Returns e.g. 12.3 or -5.7 — or null if there's no previous value to compare
 export function percentChange(current, prev) {
-  if (!prev || prev === 0) return null
-  return ((current - prev) / prev) * 100
+  if (!prev || prev === 0) return null;
+  return ((current - prev) / prev) * 100;
+}
+
+// Rounded integer % change used by dashboard summary cards
+export function calcChange(current, previous) {
+  if (previous === 0) return current > 0 ? 100 : 0;
+  return Math.round(((current - previous) / previous) * 100);
 }
 
 // ── Format a number with commas: 12500 → "12,500" ────────────────────────
 export function fmtNumber(n) {
-  return (n ?? 0)?.toLocaleString()
+  return (n ?? 0)?.toLocaleString();
 }
 
 // ── Format bounce rate: 0.34 → "34%" ─────────────────────────────────────
 export function fmtPercent(n) {
-  return `${Math.round((n ?? 0) * 100)}%`
+  return `${Math.round((n ?? 0) * 100)}%`;
 }
 
-// ── Bar chart colors — cycles if there are more than 10 items ─────────────
+// ── Monochrome + Single Accent bar chart palette ──────────────────────────
 export const CHART_COLORS = [
-  '#000000', '#1a1a1a', '#333333', '#4d4d4d',
-  '#666666', '#808080', '#999999', '#b3b3b3',
-  '#cccccc', '#e6e6e6',
-]
-
-
+  "#c27829",
+  "#27272a",
+  "#3f3f46",
+  "#52525b",
+  "#63636e",
+  "#71717a",
+  "#858590",
+  "#9a9aa4",
+  "#b0b0ba",
+  "#c8c8d0",
+];

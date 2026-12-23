@@ -14,7 +14,7 @@ async function DashboardLeadsContent() {
   // helper to filter by any month/year
   const filterByMonth = (date) =>
     leads.filter((lead) => {
-      const createdAt = new Date(lead.created_at);
+      const createdAt = new Date(lead.createdAt);
       return isSameMonth(createdAt, date) && isSameYear(createdAt, date);
     });
 

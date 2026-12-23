@@ -1,8 +1,9 @@
 // BlockRenderer.jsx
 import Image from "next/image";
 import VideoPlayer from "../_components/VideoPlayer";
+import { isSafeLinkUrl } from "../_lib/helpers";
 
-function BlockRenderer({ blocks }) {
+function BlockRenderer({ blocks = [] }) {
   const groups = groupConsecutiveImages(blocks);
 
   return (
@@ -18,7 +19,7 @@ function BlockRenderer({ blocks }) {
           </div>
         ) : (
           <BlockItem key={group.block.id} block={group.block} />
-        ),
+        )
       )}
     </div>
   );
@@ -48,6 +49,8 @@ function groupConsecutiveImages(blocks) {
 
 function BlockImage({ block }) {
   const { content } = block;
+  if (!content?.url) return null;
+
   return (
     <figure className="block-image">
       <Image
@@ -64,6 +67,7 @@ function BlockImage({ block }) {
 
 function BlockItem({ block }) {
   const { type, content } = block;
+  if (!content) return null;
 
   switch (type) {
     case "heading":
@@ -94,24 +98,26 @@ function BlockItem({ block }) {
         </div>
       );
 
-    case "list":
+    case "list": {
+      const items = Array.isArray(content.items) ? content.items : [];
       return (
         <div className="container medium">
           {content.style === "numbered" ? (
             <ol className="block-list">
-              {content.items.map((item, i) => (
+              {items.map((item, i) => (
                 <li key={i}>{item}</li>
               ))}
             </ol>
           ) : (
             <ul className="block-list">
-              {content.items.map((item, i) => (
+              {items.map((item, i) => (
                 <li key={i}>{item}</li>
               ))}
             </ul>
           )}
         </div>
       );
+    }
 
     case "image":
       return (
@@ -121,15 +127,17 @@ function BlockItem({ block }) {
       );
 
     case "video":
+      if (!content.url) return null;
       return (
-       <div className="container small">
-         <div className="block-video">
-          <VideoPlayer src={content.url} />
+        <div className="container small">
+          <div className="block-video">
+            <VideoPlayer src={content.url} />
+          </div>
         </div>
-       </div>
       );
 
-    case "link":
+    case "link": {
+      if (!isSafeLinkUrl(content.url)) return null;
       return (
         <div className="container medium">
           <a
@@ -142,6 +150,7 @@ function BlockItem({ block }) {
           </a>
         </div>
       );
+    }
 
     default:
       return null;

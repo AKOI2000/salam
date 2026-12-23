@@ -1,13 +1,9 @@
-// import Link from "next/link";
-import { Link } from "next-view-transitions";
-// import { IconsManifest } from "react-icons";
 import { FaLinkedinIn } from "react-icons/fa";
 import { FaXTwitter, FaInstagram, FaBehance } from "react-icons/fa6";
 import FooterCTA from "@/app/_components/FooterCTA";
 
 function Footer() {
-  const date = new Date();
-  const currentYear = date.getFullYear();
+  const currentYear = new Date().getFullYear();
   return (
     <footer className="footer">
       <div className="container">
@@ -21,6 +17,8 @@ function Footer() {
                 data-cursor-grow
                 href="https://www.instagram.com/og.salam/"
                 target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
               >
                 <FaInstagram />
               </a>
@@ -28,6 +26,8 @@ function Footer() {
                 data-cursor-grow
                 href="https://x.com/mo_abdulsalam1"
                 target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X (Twitter)"
               >
                 <FaXTwitter />
               </a>
@@ -35,6 +35,8 @@ function Footer() {
                 data-cursor-grow
                 href="https://www.linkedin.com/in/abdulsalam-mohammed-06084a174/"
                 target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
               >
                 <FaLinkedinIn />
               </a>
@@ -42,6 +44,8 @@ function Footer() {
                 data-cursor-grow
                 href="https://www.behance.net/abdulsamohamme2"
                 target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Behance"
               >
                 <FaBehance />
               </a>

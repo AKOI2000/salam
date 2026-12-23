@@ -1,74 +1,85 @@
-// app/components/analytics/VisitorsChart.jsx
-// Area chart showing daily unique visitors for the current month.
-// data shape: [{ date: '2026-05-01', visitors: 320 }, ...]
+"use client";
 
-import { format, parseISO } from 'date-fns'
+import { format, parseISO } from "date-fns";
 import {
-  AreaChart, Area,
-  XAxis, YAxis,
-  CartesianGrid, Tooltip,
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
   ResponsiveContainer,
-} from 'recharts'
+} from "recharts";
+import { useDashboard } from "@/app/context/DashboardContext";
 
 export default function VisitorsChart({ data }) {
-  // Turn '2026-05-14' into 'May 14' for the X axis labels
-  const chartData = data.map(d => ({
+  const dashboard = useDashboard();
+  const isDark = dashboard?.theme === "dark";
+
+  const strokeColor = isDark ? "#d9933f" : "#c27829";
+  const gridColor = isDark ? "#1e1e23" : "#ececef";
+  const axisColor = "#71717a";
+  const tooltipBg = isDark ? "#18181c" : "#09090b";
+  const tooltipBorder = isDark ? "#2e2e36" : "#27272a";
+
+  const chartData = data.map((d) => ({
     ...d,
-    label: format(parseISO(d.date), 'MMM d'),
-  }))
+    visitors: Number(d.visitors ?? 0),
+    label: format(parseISO(d.date), "MMM d"),
+  }));
 
   return (
-    <ResponsiveContainer width="100%" minHeight={250}>
-      <AreaChart data={chartData} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
-
-        {/* The fading gradient fill under the line */}
+    <ResponsiveContainer width="100%" height={270}>
+      <AreaChart data={chartData} margin={{ top: 10, right: 14, bottom: 0, left: 0 }}>
         <defs>
-          <linearGradient id="visitorsGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="5%"  stopColor="var(--background)" stopOpacity={0.4} />
-            <stop offset="95%" stopColor="var(--background)" stopOpacity={0} />
+          <linearGradient id="dailyVisitorsGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="5%" stopColor={strokeColor} stopOpacity={0.32} />
+            <stop offset="95%" stopColor={strokeColor} stopOpacity={0.02} />
           </linearGradient>
         </defs>
 
-        <CartesianGrid stroke="var(--grey)" />
+        <CartesianGrid
+          stroke={gridColor}
+          strokeDasharray="3 3"
+          vertical={false}
+        />
 
-        {/* X axis: uses the 'label' field we added above */}
         <XAxis
           dataKey="label"
-          tick={{ fill: 'var(--background)', fontSize: "1.1rem" }}
+          tick={{ fill: axisColor, fontSize: 12 }}
           axisLine={false}
           tickLine={false}
         />
 
-        {/* Y axis: just the numbers on the left */}
         <YAxis
-          tick={{ fill: 'var(--background)', fontSize: "1.1rem" }}
+          tick={{ fill: axisColor, fontSize: 12 }}
           axisLine={false}
           tickLine={false}
-          width={36}
+          width={38}
         />
 
-        {/* Hover tooltip */}
         <Tooltip
           contentStyle={{
-            background:   'var(--background)',
-            // border:       '1px solid #2d2d3f',
-            borderRadius: ".8rem",
-            fontSize:     "1.3rem",
+            background: tooltipBg,
+            border: `1px solid ${tooltipBorder}`,
+            borderRadius: "1rem",
+            fontSize: "1.3rem",
           }}
-          labelStyle={{ color: 'var(--light-grey)' }}
-          itemStyle={{ color: 'var(--foreground)' }}
+          labelStyle={{ color: "#a1a1aa" }}
+          itemStyle={{ color: "#f7f6f2" }}
         />
 
-        {/* The actual line + fill */}
         <Area
           type="monotone"
           dataKey="visitors"
-          stroke="var(--background)"
-          strokeWidth={2}
-          fill="url(#visitorsGrad)"
-          dot={false}
+          stroke={strokeColor}
+          strokeWidth={2.5}
+          fill="url(#dailyVisitorsGrad)"
+          dot={{ r: 3.5, fill: strokeColor, strokeWidth: 0 }}
+          activeDot={{ r: 5.5 }}
+          isAnimationActive={false}
         />
       </AreaChart>
     </ResponsiveContainer>
-  )
+  );
 }

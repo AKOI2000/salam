@@ -3,6 +3,7 @@
 import { NextResponse } from "next/server";
 import { subMonths } from "date-fns";
 import { fetchHogQL, getMonthRange } from "@/app/_lib/helpers";
+import { getSession } from "@/lib/session";
 
 // ─────────────────────────────────────────────
 // HELPER: overview query
@@ -76,6 +77,11 @@ function avgTimeQuery(from, to) {
 // ─────────────────────────────────────────────
 export async function GET() {
   try {
+    const session = await getSession();
+    if (!session) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     const now       = new Date();
     const thisMonth = getMonthRange(now);
     const lastMonth = getMonthRange(subMonths(now, 1));
@@ -176,6 +182,9 @@ export async function GET() {
 
   } catch (err) {
     console.error("[/api/analytics]", err);
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to load analytics data" },
+      { status: 500 }
+    );
   }
 }

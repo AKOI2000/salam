@@ -1,11 +1,17 @@
 import { fetchHogQL, groupByMonth } from "@/app/_lib/helpers";
 import { getLeadsApi } from "@/app/_lib/leadsAPI";
 import { getProjects } from "@/app/_lib/projectsAPI";
+import { getSession } from "@/lib/session";
 import { format, parse } from "date-fns";
 import { NextResponse } from "next/server";
 
 export async function GET() {
   try {
+    const session = await getSession();
+    if (!session) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     const [visitors, projects, leads] = await Promise.all([
       fetchHogQL(`
       SELECT
@@ -27,10 +33,6 @@ export async function GET() {
 
     const leadsByMonth = groupByMonth(leads);
     const projectsByMonth = groupByMonth(projects);
-    console.log(
-      "Visitor keys:",
-      visitors.map((item) => item.key),
-    );
 
     const chartData = visitors.map((item) => ({
       Date: format(parse(item.key, "yyyy-MM", new Date()), "MMM yyyy"),
@@ -41,8 +43,11 @@ export async function GET() {
 
     return NextResponse.json(chartData);
   } catch (err) {
-    console.error(err);
+    console.error("[/api/dashboardChart]", err);
 
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to load dashboard chart data" },
+      { status: 500 }
+    );
   }
 }

@@ -7,66 +7,56 @@ const projectWithRelations = {
   blocks: { orderBy: { order: "asc" } },
 };
 
+const ALLOWED_CHECKLIST_FIELDS = new Set(["featured", "published"]);
+
 export async function createProjectApi(newProject) {
-  try {
-    return await prisma.project.create({ data: newProject });
-  } catch (error) {
-    console.error(error);
-    throw new Error("Project could not be created");
-  }
+  return prisma.project.create({ data: newProject });
 }
 
 export async function updateProjectChecklist(id, field, value) {
-  try {
-    return await prisma.project.update({
-      where: { id },
-      data: { [field]: value },
-    });
-  } catch (error) {
-    console.error(error);
-    throw new Error(error.message);
+  if (!ALLOWED_CHECKLIST_FIELDS.has(field)) {
+    throw new Error("Invalid checklist field");
   }
+  if (typeof value !== "boolean") {
+    throw new Error("Checklist value must be a boolean");
+  }
+
+  return prisma.project.update({
+    where: { id },
+    data: { [field]: value },
+  });
 }
 
-// public read
+// public read — returns null when not found so callers can invoke notFound()
 export const getProjectBySlug = unstable_cache(
   async (slug) => {
-    const project = await prisma.project.findFirst({
+    return prisma.project.findFirst({
       where: { slug, published: true },
       include: projectWithRelations,
     });
-
-    if (!project) throw new Error("Project could not be fetched... try again...");
-    return project;
   },
   ["project-by-slug"],
   { revalidate: false, tags: ["projects"] }
 );
 
-// admin only — no published filter
+// admin only — no published filter, returns null when not found
 export const getProjectBySlugAdmin = unstable_cache(
   async (slug) => {
-    const project = await prisma.project.findUnique({
+    return prisma.project.findUnique({
       where: { slug },
       include: projectWithRelations,
     });
-
-    if (!project) throw new Error("Project could not be fetched... try again...");
-    return project;
   },
   ["project-by-slug-admin"],
   { revalidate: false, tags: ["projects"] }
 );
 
-// used in deleteProject — no cache needed
+// used in server actions — no cache needed
 export async function getProjectByIdApi(id) {
-  const project = await prisma.project.findUnique({
+  return prisma.project.findUnique({
     where: { id },
     include: projectWithRelations,
   });
-
-  if (!project) throw new Error("Project could not be fetched... try again...");
-  return project;
 }
 
 export const getProjects = unstable_cache(
@@ -100,44 +90,24 @@ export const getHomepageProjects = unstable_cache(
 );
 
 export async function updateProjectApi(id, newProject) {
-  try {
-    return await prisma.project.update({
-      where: { id },
-      data: newProject,
-    });
-  } catch (error) {
-    console.error(error);
-    throw new Error("Projects could not be updated");
-  }
+  return prisma.project.update({
+    where: { id },
+    data: newProject,
+  });
 }
 
 export async function deleteProjectApi(id) {
-  try {
-    await prisma.project.delete({ where: { id } });
-  } catch (error) {
-    console.error(error);
-    throw new Error("Projects could not be deleted");
-  }
+  await prisma.project.delete({ where: { id } });
 }
 
 export async function upsertMetaDataApi(projectId, metaData) {
-  try {
-    return await prisma.projectMetadata.upsert({
-      where: { projectId },
-      update: metaData,
-      create: { ...metaData, projectId },
-    });
-  } catch (error) {
-    console.error(error);
-    throw new Error("Project Metadata could not be saved");
-  }
+  return prisma.projectMetadata.upsert({
+    where: { projectId },
+    update: metaData,
+    create: { ...metaData, projectId },
+  });
 }
 
 export async function deleteMetaDataApi(projectId) {
-  try {
-    await prisma.projectMetadata.delete({ where: { projectId } });
-  } catch (error) {
-    console.error(error);
-    throw new Error("Project Metadata could not be deleted");
-  }
+  await prisma.projectMetadata.delete({ where: { projectId } });
 }

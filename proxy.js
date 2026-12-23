@@ -6,6 +6,9 @@ export async function proxy(request) {
   const session = token ? await verifySessionToken(token) : null;
 
   if (!session) {
+    if (request.nextUrl.pathname.startsWith("/api/")) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
     return NextResponse.redirect(new URL("/login", request.url));
   }
 
@@ -13,5 +16,10 @@ export async function proxy(request) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: [
+    "/admin/:path*",
+    "/api/analytics",
+    "/api/cloudinary-signature",
+    "/api/dashboardChart",
+  ],
 };

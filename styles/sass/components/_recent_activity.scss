@@ -1,0 +1,100 @@
+.recent_activity {
+  display: flex;
+  flex-direction: column;
+  max-height: 41rem;
+
+  &__empty {
+    font-size: 1.4rem;
+    color: var(--dash-text-muted);
+    padding: 3rem 0;
+    text-align: center;
+  }
+
+  .activities {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    display: flex;
+    flex-direction: column;
+
+    .activity {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.4rem;
+      padding: 1.2rem 0.6rem;
+      border-radius: var(--dash-radius-sm);
+      transition: background 0.15s ease;
+
+      &:not(:last-child) {
+        border-bottom: 1px solid var(--dash-border);
+      }
+
+      &:hover {
+        background: var(--dash-surface-subtle);
+      }
+
+      &_group {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        min-width: 0;
+        flex: 1;
+      }
+
+      &_icon {
+        width: 3.4rem;
+        height: 3.4rem;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border-radius: var(--dash-radius-sm);
+        background: var(--dash-icon-bg);
+        color: var(--dash-icon-text);
+        border: 1px solid var(--dash-border);
+        font-size: 1.5rem;
+        position: relative;
+
+        &.created::after,
+        &.updated::after,
+        &.deleted::after {
+          content: "";
+          position: absolute;
+          top: -2px;
+          right: -2px;
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          border: 1.5px solid var(--dash-surface);
+        }
+
+        &.created::after {
+          background: #22c55e;
+        }
+
+        &.updated::after {
+          background: var(--dash-accent);
+        }
+
+        &.deleted::after {
+          background: #ef4444;
+        }
+      }
+
+      &_text {
+        font-size: 1.4rem;
+        font-weight: 500;
+        color: var(--dash-text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      &_time {
+        font-size: 1.22rem;
+        color: var(--dash-text-muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+    }
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useAnalytics } from "../_hooks/useAnalytics";
+import { calcChange } from "../_lib/analyticsUtils";
 import DashboardLeadsSummaryCard from "../_sections/DashboardLeadsSummaryCard";
 import { IoPeople } from "react-icons/io5";
 
@@ -9,23 +10,24 @@ function AnalyticsOverviewCard() {
 
   if (loading) {
     return (
-      <div className="leads-summary-card">
+      <div className="leads-summary-card leads-summary-card--v1">
+        <div className="leads-summary-card_top">
+          <span className="leads-summary-card_pill">Visitors this month</span>
+          <div className="leads-summary-card_icon">
+            <IoPeople />
+          </div>
+        </div>
         <div className="leads-summary-card_figures">
-          <h6>Visitors this month</h6>
-          <h4 className="skeleton skeleton-text"/>
+          <div className="skeleton skeleton-text" />
         </div>
-        <div className="leads-summary-card_icon">
-          <IoPeople />
-        </div>
-
         <div className="leads-summary-card_percentage">
-           <p className="skeleton skeleton-text-sm" />
+          <div className="skeleton skeleton-text-sm" />
         </div>
-      </div> // reuse your skeleton style
+      </div>
     );
   }
 
-  if (error) {
+  if (error || !data) {
     return (
       <DashboardLeadsSummaryCard
         heading="Visitors this month"
@@ -37,13 +39,15 @@ function AnalyticsOverviewCard() {
   }
 
   const { thisMonth, lastMonth } = data;
+  const currentVisitors = thisMonth?.visitors ?? 0;
+  const previousVisitors = lastMonth?.visitors ?? 0;
 
   return (
     <DashboardLeadsSummaryCard
       heading="Visitors this month"
       data={{
-        total: thisMonth.visitors ?? 0,
-        percentage: lastMonth.visitors ?? 0,
+        total: currentVisitors,
+        percentage: calcChange(currentVisitors, previousVisitors),
       }}
       icon={<IoPeople />}
       index={1}

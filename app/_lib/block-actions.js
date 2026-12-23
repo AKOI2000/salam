@@ -1,69 +1,138 @@
 "use server";
 
-import { revalidatePath, revalidateTag } from "next/cache";
-import { deleteFromCloudinary } from "./helpers";
+import { revalidatePath, updateTag } from "next/cache";
+import {
+  deleteFromCloudinary,
+  isSafeLinkUrl,
+  validateCloudinaryAsset,
+} from "./helpers";
 import { saveProjectBlocksApi, getBlocksApi } from "./blocksApi";
 import { logActivityApi } from "./activityAPI";
 import { requireAuth } from "@/lib/requireAuth";
 
+const VALID_BLOCK_TYPES = new Set([
+  "heading",
+  "subheading",
+  "paragraph",
+  "quote",
+  "list",
+  "image",
+  "video",
+  "link",
+]);
+
 // called by the dnd-kit editor's Save button — sends the full current block array
 export async function saveBlocks(projectId, slug, blocks) {
   try {
-    if (!projectId) throw new Error("No project ID provided");
+    if (!projectId || typeof projectId !== "string") {
+      return { success: false, error: "No project ID provided." };
+    }
     await requireAuth();
 
-    // catch obviously incomplete blocks before hitting the DB —
-    // e.g. an image block added but never actually uploaded
-    const incompleteBlock = blocks.find((b) => {
-      if (b.type === "image" || b.type === "video") {
-        return !b.content?.url;
-      }
-      if (b.type === "link") {
-        return !b.content?.url || !b.content?.label;
-      }
-      return false;
-    });
+    if (!Array.isArray(blocks)) {
+      return { success: false, error: "Invalid blocks payload." };
+    }
 
-    if (incompleteBlock) {
-      const label =
-        incompleteBlock.type === "image" || incompleteBlock.type === "video"
-          ? `a ${incompleteBlock.type} block is missing its file — please upload one or remove the block`
-          : `a link block is missing its URL or label`;
-      return { success: false, error: `Cannot save: ${label}.` };
+    for (const block of blocks) {
+      if (!block || !VALID_BLOCK_TYPES.has(block.type)) {
+        return { success: false, error: "Invalid block type." };
+      }
+
+      if (block.type === "image" || block.type === "video") {
+        if (!block.content?.url) {
+          return {
+            success: false,
+            error: `Cannot save: a ${block.type} block is missing its file — please upload one or remove the block.`,
+          };
+        }
+        if (block.content?.publicId) {
+          try {
+            validateCloudinaryAsset({
+              url: block.content.url,
+              publicId: block.content.publicId,
+              resourceType:
+                block.content.resourceType ??
+                (block.type === "video" ? "video" : "image"),
+            });
+          } catch (err) {
+            return { success: false, error: `Invalid ${block.type} block: ${err.message}` };
+          }
+        }
+      }
+
+      if (block.type === "link") {
+        if (!block.content?.url || !block.content?.label) {
+          return {
+            success: false,
+            error: "Cannot save: a link block is missing its URL or label.",
+          };
+        }
+        if (!isSafeLinkUrl(block.content.url)) {
+          return {
+            success: false,
+            error:
+              "Cannot save: link URLs must start with https://, http://, mailto:, or /.",
+          };
+        }
+      }
     }
 
     let existingBlocks = [];
     try {
       existingBlocks = await getBlocksApi(projectId);
-    } catch (error) {
-      return { success: false, error: "Could not load existing blocks to compare. Please try again." };
+    } catch {
+      return {
+        success: false,
+        error: "Could not load existing blocks to compare. Please try again.",
+      };
     }
 
-    const newBlockIds = new Set(blocks.map((b) => b.id).filter(Boolean));
+    // Diff by Cloudinary publicId (NOT block.id) because saveProjectBlocksApi
+    // recreates block rows with new CUIDs on every save.
+    const retainedPublicIds = new Set(
+      blocks
+        .filter((b) => (b.type === "image" || b.type === "video") && b.content?.publicId)
+        .map((b) => b.content.publicId)
+    );
 
     const removedMediaBlocks = existingBlocks.filter(
       (b) =>
         (b.type === "image" || b.type === "video") &&
         b.content?.publicId &&
-        !newBlockIds.has(b.id)
+        !retainedPublicIds.has(b.content.publicId)
     );
 
-    // Cloudinary cleanup failures shouldn't block the actual save —
-    // an orphaned asset is a minor cost; losing the user's edits isn't
-    const cleanupResults = await Promise.allSettled(
-      removedMediaBlocks.map((b) =>
-        deleteFromCloudinary(b.content.publicId, b.content.resourceType ?? "image")
-      )
-    );
-    const cleanupFailures = cleanupResults.filter((r) => r.status === "rejected");
-    if (cleanupFailures.length > 0) {
-      console.error(`${cleanupFailures.length} Cloudinary asset(s) failed to delete during block save`, cleanupFailures);
+    // Save to DB FIRST so a database failure never destroys existing Cloudinary assets
+    let savedBlocks;
+    try {
+      savedBlocks = await saveProjectBlocksApi(projectId, blocks);
+    } catch {
+      return {
+        success: false,
+        error:
+          "Could not save blocks to the database. Your changes were not saved — please try again.",
+      };
     }
 
-    try {
-      await saveProjectBlocksApi(projectId, blocks);
-    } catch (error) {
-      return { success: false, error: "Could not save blocks to the database. Your changes were not saved — please try again." };
+    // Cloudinary cleanup runs after DB commit; failures shouldn't block the save
+    if (removedMediaBlocks.length > 0) {
+      const cleanupResults = await Promise.allSettled(
+        removedMediaBlocks.map((b) =>
+          deleteFromCloudinary(
+            b.content.publicId,
+            b.content.resourceType ?? (b.type === "video" ? "video" : "image")
+          )
+        )
+      );
+      const cleanupFailures = cleanupResults.filter(
+        (r) => r.status === "rejected"
+      );
+      if (cleanupFailures.length > 0) {
+        console.error(
+          `${cleanupFailures.length} Cloudinary asset(s) failed to delete during block save`,
+          cleanupFailures
+        );
+      }
     }
 
     await logActivityApi({
@@ -72,11 +141,21 @@ export async function saveBlocks(projectId, slug, blocks) {
       message: `Blocks updated for project`,
     });
 
-    revalidateTag("projects");
-    revalidateTag("activity");
-    revalidatePath(`/admin/projects/${slug}`);
-    return { success: true };
+    updateTag("projects");
+    updateTag("activity");
+    if (slug) {
+      revalidatePath(`/portfolio/${slug}`);
+      revalidatePath(`/admin/projects/${slug}`);
+    }
+    return { success: true, blocks: savedBlocks };
   } catch (error) {
-    return { success: false, error: error.message || "Something went wrong. Please try again." };
+    console.error("[saveBlocks]", error);
+    return {
+      success: false,
+      error:
+        error.message === "Unauthorized"
+          ? "Unauthorized"
+          : "Something went wrong. Please try again.",
+    };
   }
 }

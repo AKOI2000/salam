@@ -1,4 +1,3 @@
-// app/components/analytics/AnalyticsDashboard.jsx
 "use client";
 
 import { useAnalytics } from "../../_hooks/useAnalytics";
@@ -11,10 +10,13 @@ import AvgTimeChart from "./AvgTimeChart";
 import TopPagesTable from "./TopPagesTable";
 import AnalyticsPageSkeleton from "../AnalyticsPageSkeleton";
 
-function Section({ title, children }) {
+function Section({ title, subtitle, children, className = "" }) {
   return (
-    <div className="section-box">
-      <h2>{title}</h2>
+    <div className={`section-box ${className}`}>
+      <div className="section-box__head">
+        <h2>{title}</h2>
+        {subtitle && <p>{subtitle}</p>}
+      </div>
       {children}
     </div>
   );
@@ -34,15 +36,8 @@ export default function AnalyticsDashboard() {
   if (error || !data) {
     return (
       <div className="analytics-dashboard">
-        <div
-          style={{
-            color: "#ef4444",
-            textAlign: "center",
-            paddingTop: 100,
-            fontSize: 16,
-          }}
-        >
-          Failed to load: {error ?? "No data returned"}
+        <div className="analytics-error">
+          Failed to load analytics: {error ?? "No data returned"}
         </div>
       </div>
     );
@@ -60,46 +55,41 @@ export default function AnalyticsDashboard() {
   return (
     <div className="analytics-dashboard">
       {/* ── KPI Cards ─────────────────────────────────────────────────── */}
-      <Section title="This month vs last month">
-        <div className="statcard-container">
-          <StatCard
-            label="Visitors"
-            value={thisMonth.visitors}
-            prev={lastMonth.visitors}
-          />
-
-          <StatCard
-            label="Page Views"
-            value={thisMonth.views}
-            prev={lastMonth.views}
-          />
-
-          <StatCard
-            label="Sessions"
-            value={thisMonth.sessions}
-            prev={lastMonth.sessions}
-          />
-
-          {/* avgDuration = seconds from session start to session end */}
-          <StatCard
-            label="Avg Session"
-            value={thisMonth.avgDuration}
-            prev={lastMonth.avgDuration}
-            format={fmtSeconds}
-          />
-
-          {/* bounceRate = 0.0–1.0, fmtPercent turns 0.34 into "34%" */}
-          <StatCard
-            label="Bounce Rate"
-            value={thisMonth.bounceRate}
-            prev={lastMonth.bounceRate}
-            format={fmtPercent}
-          />
-        </div>
-      </Section>
+      <div className="statcard-container">
+        <StatCard
+          label="Visitors"
+          value={thisMonth.visitors}
+          prev={lastMonth.visitors}
+        />
+        <StatCard
+          label="Page Views"
+          value={thisMonth.views}
+          prev={lastMonth.views}
+        />
+        <StatCard
+          label="Sessions"
+          value={thisMonth.sessions}
+          prev={lastMonth.sessions}
+        />
+        <StatCard
+          label="Avg Session"
+          value={thisMonth.avgDuration}
+          prev={lastMonth.avgDuration}
+          format={fmtSeconds}
+        />
+        <StatCard
+          label="Bounce Rate"
+          value={thisMonth.bounceRate}
+          prev={lastMonth.bounceRate}
+          format={fmtPercent}
+        />
+      </div>
 
       {/* ── Daily visitors chart ──────────────────────────────────────── */}
-      <Section title="Daily visitors this month">
+      <Section
+        title="Daily visitors this month"
+        subtitle="Unique visitors per day across your portfolio"
+      >
         {dailyVisitors.length === 0 ? (
           <p className="empty">No visitor data yet.</p>
         ) : (
@@ -107,26 +97,36 @@ export default function AnalyticsDashboard() {
         )}
       </Section>
 
-      {/* ── Top countries ─────────────────────────────────────────────── */}
-      <Section title="Top countries">
-        {topCountries.length === 0 ? (
-          <p className="empty">No country data yet.</p>
-        ) : (
-          <CountriesChart data={topCountries} />
-        )}
-      </Section>
+      {/* ── Two-column bento for Countries + Avg Time ─────────────────── */}
+      <div className="analytics-bento-grid">
+        <Section
+          title="Top countries"
+          subtitle="Unique visitors by region"
+        >
+          {topCountries.length === 0 ? (
+            <p className="empty">No country data yet.</p>
+          ) : (
+            <CountriesChart data={topCountries} />
+          )}
+        </Section>
 
-      {/* ── Avg time per page ─────────────────────────────────────────── */}
-      <Section title="Avg time on page">
-        {avgTimePerPage.length === 0 ? (
-          <p className="empty">No session data yet.</p>
-        ) : (
-          <AvgTimeChart data={avgTimePerPage} />
-        )}
-      </Section>
+        <Section
+          title="Avg time on page"
+          subtitle="Average engagement per route"
+        >
+          {avgTimePerPage.length === 0 ? (
+            <p className="empty">No session data yet.</p>
+          ) : (
+            <AvgTimeChart data={avgTimePerPage} />
+          )}
+        </Section>
+      </div>
 
       {/* ── Top pages ─────────────────────────────────────────────────── */}
-      <Section title="Top pages">
+      <Section
+        title="Top pages"
+        subtitle="Most visited routes this month"
+      >
         {topPages.length === 0 ? (
           <p className="empty">No page data yet.</p>
         ) : (
@@ -136,13 +136,3 @@ export default function AnalyticsDashboard() {
     </div>
   );
 }
-
-// const containerStyle = {
-//   background: "#0f0f1a",
-//   minHeight: "100vh",
-//   padding: "40px 32px",
-//   fontFamily: "'DM Sans', system-ui, sans-serif",
-//   color: "#f1f5f9",
-//   maxWidth: 960,
-//   margin: "0 auto",
-// };

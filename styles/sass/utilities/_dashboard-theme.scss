@@ -1,0 +1,171 @@
+// Mature Monochrome + Single Editorial Accent Theme System
+// Strictly scoped to .dashboard, .modal-bg, and .login-page so the public portfolio is unaffected.
+
+.dashboard,
+.modal-bg,
+.login-page {
+  color-scheme: light;
+
+  // Structural shell
+  --dash-frame: #0b0b0c;
+  --dash-frame-elevated: #18181b;
+  --dash-frame-border: rgba(255, 255, 255, 0.08);
+  --dash-frame-text: #8e8e93;
+  --dash-frame-text-hover: #fafafa;
+  --dash-rail-active-bg: #ffffff;
+  --dash-rail-active-text: #09090b;
+
+  // Surfaces (pure crisp neutrals, zero pastel tints)
+  --dash-canvas: #f5f5f6;
+  --dash-surface: #ffffff;
+  --dash-surface-subtle: #f0f0f2;
+  --dash-surface-hover: #e7e7ea;
+  --dash-border: #e4e4e7;
+  --dash-border-strong: #c8c8ce;
+
+  // Typography
+  --dash-text: #09090b;
+  --dash-text-secondary: #52525b;
+  --dash-text-muted: #71717a;
+
+  // Single restrained studio accent (warm bronze/amber echoing portfolio brand)
+  --dash-accent: #c27829;
+  --dash-accent-hover: #a6641f;
+  --dash-accent-text: #ffffff;
+  --dash-accent-soft: rgba(194, 120, 41, 0.1);
+
+  // Primary inverted action (Black in light mode, White in dark mode)
+  --dash-primary-bg: #09090b;
+  --dash-primary-hover: #27272a;
+  --dash-primary-text: #ffffff;
+
+  // Spotlight panel (high-contrast monochrome dark card in light mode)
+  --dash-spotlight-bg: #0f0f12;
+  --dash-spotlight-surface: #18181c;
+  --dash-spotlight-hover: #222228;
+  --dash-spotlight-border: #26262c;
+  --dash-spotlight-text: #fafafa;
+  --dash-spotlight-muted: #8e8e98;
+
+  // Filter tabs / pills
+  --dash-pill-bg: #ffffff;
+  --dash-pill-border: #e4e4e7;
+  --dash-pill-text: #52525b;
+  --dash-pill-active-bg: #09090b;
+  --dash-pill-active-text: #ffffff;
+
+  // Restrained status indicators
+  --dash-status-published-bg: #f0fdf4;
+  --dash-status-published-text: #166534;
+  --dash-status-draft-bg: #f4f4f5;
+  --dash-status-draft-text: #52525b;
+  --dash-status-featured-bg: rgba(194, 120, 41, 0.12);
+  --dash-status-featured-text: #9a5b18;
+  --dash-status-new-bg: rgba(194, 120, 41, 0.12);
+  --dash-status-new-text: #9a5b18;
+  --dash-status-contacted-bg: #f4f4f5;
+  --dash-status-contacted-text: #27272a;
+  --dash-status-converted-bg: #f0fdf4;
+  --dash-status-converted-text: #166534;
+
+  // Neutral icon wells
+  --dash-icon-bg: #f4f4f5;
+  --dash-icon-text: #27272a;
+
+  // Charts
+  --dash-chart-primary: #09090b;
+  --dash-chart-secondary: #c27829;
+  --dash-chart-tertiary: #71717a;
+  --dash-chart-grid: #ececef;
+  --dash-tooltip-bg: #09090b;
+  --dash-tooltip-border: #27272a;
+  --dash-tooltip-label: #a1a1aa;
+  --dash-tooltip-text: #fafafa;
+
+  // Skeletons
+  --dash-skeleton-base: #ececef;
+  --dash-skeleton-shine: #f6f6f7;
+
+  // Sharper, architectural radii
+  --dash-radius-sm: 0.6rem;
+  --dash-radius-md: 1rem;
+  --dash-radius-lg: 1.4rem;
+  --dash-radius-xl: 1.8rem;
+  --dash-radius-pill: 999px;
+}
+
+.dashboard[data-theme="dark"],
+.modal-bg[data-theme="dark"],
+.login-page[data-theme="dark"] {
+  color-scheme: dark;
+
+  // True obsidian dark mode — flat, crisp, zero muddiness
+  --dash-frame: #050506;
+  --dash-frame-elevated: #141417;
+  --dash-frame-border: #1d1d21;
+  --dash-frame-text: #71717a;
+  --dash-frame-text-hover: #fafafa;
+  --dash-rail-active-bg: #fafafa;
+  --dash-rail-active-text: #09090b;
+
+  --dash-canvas: #0a0a0c;
+  --dash-surface: #111114;
+  --dash-surface-subtle: #18181c;
+  --dash-surface-hover: #202026;
+  --dash-border: #222226;
+  --dash-border-strong: #34343b;
+
+  --dash-text: #fafafa;
+  --dash-text-secondary: #a1a1aa;
+  --dash-text-muted: #71717a;
+
+  --dash-accent: #d9933f;
+  --dash-accent-hover: #e6a454;
+  --dash-accent-text: #09090b;
+  --dash-accent-soft: rgba(217, 147, 63, 0.14);
+
+  --dash-primary-bg: #fafafa;
+  --dash-primary-hover: #e4e4e7;
+  --dash-primary-text: #09090b;
+
+  --dash-spotlight-bg: #111114;
+  --dash-spotlight-surface: #18181c;
+  --dash-spotlight-hover: #202026;
+  --dash-spotlight-border: #26262c;
+  --dash-spotlight-text: #fafafa;
+  --dash-spotlight-muted: #71717a;
+
+  --dash-pill-bg: #111114;
+  --dash-pill-border: #242429;
+  --dash-pill-text: #a1a1aa;
+  --dash-pill-active-bg: #fafafa;
+  --dash-pill-active-text: #09090b;
+
+  --dash-status-published-bg: rgba(34, 197, 94, 0.12);
+  --dash-status-published-text: #4ade80;
+  --dash-status-draft-bg: #1c1c21;
+  --dash-status-draft-text: #a1a1aa;
+  --dash-status-featured-bg: rgba(217, 147, 63, 0.14);
+  --dash-status-featured-text: #e6a454;
+  --dash-status-new-bg: rgba(217, 147, 63, 0.14);
+  --dash-status-new-text: #e6a454;
+  --dash-status-contacted-bg: #1c1c21;
+  --dash-status-contacted-text: #d4d4d8;
+  --dash-status-converted-bg: rgba(34, 197, 94, 0.12);
+  --dash-status-converted-text: #4ade80;
+
+  --dash-icon-bg: #1a1a1f;
+  --dash-icon-text: #d4d4d8;
+
+  --dash-chart-primary: #fafafa;
+  --dash-chart-secondary: #d9933f;
+  --dash-chart-tertiary: #71717a;
+  --dash-chart-grid: #1e1e23;
+  --dash-tooltip-bg: #18181c;
+  --dash-tooltip-border: #2e2e36;
+  --dash-tooltip-label: #71717a;
+  --dash-tooltip-text: #fafafa;
+
+  --dash-skeleton-base: #16161a;
+  --dash-skeleton-shine: #202026;
+}

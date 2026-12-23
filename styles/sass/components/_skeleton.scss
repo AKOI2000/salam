@@ -1,0 +1,87 @@
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--dash-skeleton-base, #e7e4dc) 25%,
+    var(--dash-skeleton-shine, #f4f2ec) 50%,
+    var(--dash-skeleton-base, #e7e4dc) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 1rem;
+
+  &-text {
+    height: 3.4rem;
+    width: 9rem;
+    border-radius: 0.8rem;
+  }
+
+  &-text-sm {
+    height: 1.8rem;
+    width: 13rem;
+    border-radius: 0.8rem;
+  }
+}
+
+.skeleton-heading {
+  height: 5.4rem;
+  margin-bottom: 2.4rem;
+  border-radius: 1.4rem;
+}
+
+.skeleton-table {
+  height: 5.6rem;
+  margin-bottom: 1.2rem;
+  border-radius: 1.4rem;
+}
+
+.skeleton-checklist {
+  height: 14rem;
+  margin-top: 2.4rem;
+  border-radius: 1.8rem;
+}
+
+.skeleton-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1.4rem;
+  margin-bottom: 2.4rem;
+
+  @include respond(mds) {
+    grid-template-columns: 1fr;
+  }
+
+  .skeleton-card {
+    height: 16rem;
+    background: linear-gradient(
+      90deg,
+      var(--dash-skeleton-base, #e7e4dc) 25%,
+      var(--dash-skeleton-shine, #f4f2ec) 50%,
+      var(--dash-skeleton-base, #e7e4dc) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 1.8rem;
+
+    &:nth-child(1) {
+      animation-delay: 0s;
+    }
+    &:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+    &:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+    &:nth-child(4) {
+      animation-delay: 0.45s;
+    }
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

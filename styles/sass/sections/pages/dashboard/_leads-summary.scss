@@ -1,0 +1,116 @@
+// Mature Monochrome KPI Cards — flat, crisp hairlines, zero shadows, zero pastel clutter
+
+.leads-summary {
+  margin-bottom: 2.2rem;
+
+  .col-eq-4 {
+    gap: 1.4rem;
+
+    @include respond(lg) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond(mds) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.4rem;
+    padding: 2rem 2.2rem;
+    border-radius: var(--dash-radius-lg);
+    border: 1px solid var(--dash-border);
+    background: var(--dash-surface);
+    color: var(--dash-text);
+    transition: border-color 0.16s ease;
+
+    &:hover {
+      border-color: var(--dash-border-strong);
+    }
+
+    &_top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    &_pill {
+      font-size: 1.2rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--dash-text-muted);
+    }
+
+    &_icon {
+      width: 3.2rem;
+      height: 3.2rem;
+      border-radius: var(--dash-radius-sm);
+      background: var(--dash-icon-bg);
+      color: var(--dash-icon-text);
+      font-size: 1.55rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    &_figures {
+      h3 {
+        font-size: 3.2rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+        color: var(--dash-text);
+        font-variant-numeric: tabular-nums;
+      }
+    }
+
+    &_percentage {
+      p {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        font-size: 1.25rem;
+        color: var(--dash-text-muted);
+      }
+
+      .trend-muted {
+        color: var(--dash-text-muted);
+        font-size: 1.25rem;
+      }
+
+      .trend-pill {
+        font-weight: 600;
+        font-size: 1.25rem;
+        font-variant-numeric: tabular-nums;
+
+        &--up {
+          color: #16a34a;
+        }
+
+        &--down {
+          color: #dc2626;
+        }
+
+        &--flat {
+          color: var(--dash-text-secondary);
+        }
+      }
+    }
+  }
+}
+
+.dashboard[data-theme="dark"] {
+  .leads-summary-card_percentage {
+    .trend-pill--up {
+      color: #4ade80;
+    }
+    .trend-pill--down {
+      color: #f87171;
+    }
+  }
+}

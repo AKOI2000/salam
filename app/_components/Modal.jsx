@@ -3,6 +3,7 @@
 import { createContext, useContext, useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { HiXMark } from "react-icons/hi2";
+import { useDashboard } from "@/app/context/DashboardContext";
 
 const ModalContext = createContext();
 
@@ -29,25 +30,43 @@ function Open({ children, opens: opensWindowName }) {
 
 function Window({ children, name: windowName }) {
   const { close, openName } = useContext(ModalContext);
+  const dashboard = useDashboard();
+  const theme = dashboard?.theme ?? "light";
   const containerRef = useRef();
 
   useEffect(() => {
+    if (windowName !== openName) return;
+
     function handleClick(e) {
       if (containerRef.current && !containerRef.current.contains(e.target)) {
         close();
       }
     }
+    function handleKeyDown(e) {
+      if (e.key === "Escape") {
+        close();
+      }
+    }
+
     document.addEventListener("click", handleClick, true);
-    return () => document.removeEventListener("click", handleClick, true);
-  }, [close]);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("click", handleClick, true);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [close, openName, windowName]);
 
   if (windowName !== openName) return null;
 
-  // no cloneElement — children render as-is, and can call useModal() themselves
   return createPortal(
-    <div className="modal-bg">
+    <div className="modal-bg" data-theme={theme}>
       <div className="modal-window" ref={containerRef}>
-        <button className="modal-btn" onClick={close}>
+        <button
+          type="button"
+          className="modal-btn"
+          onClick={close}
+          aria-label="Close modal"
+        >
           <HiXMark />
         </button>
         <div>{children}</div>

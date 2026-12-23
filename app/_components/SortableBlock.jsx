@@ -5,7 +5,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { MdDragIndicator, MdDelete } from "react-icons/md";
 import BlockContentEditor from "./BlockContentEditor";
 
-function SortableBlock({ block, onChange, onRemove }) {
+function SortableBlock({ block, index = 0, onChange, onRemove }) {
   const {
     attributes,
     listeners,
@@ -18,7 +18,7 @@ function SortableBlock({ block, onChange, onRemove }) {
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
-    opacity: isDragging ? 0.5 : 1,
+    opacity: isDragging ? 0.55 : 1,
   };
 
   return (
@@ -27,13 +27,24 @@ function SortableBlock({ block, onChange, onRemove }) {
         <button
           type="button"
           className="drag-handle"
+          title="Drag to reorder"
+          aria-label="Drag to reorder block"
           {...attributes}
           {...listeners}
         >
           <MdDragIndicator />
         </button>
+        <span className="block-index">
+          {String(index + 1).padStart(2, "0")}
+        </span>
         <span className="block-type-label">{block.type}</span>
-        <button type="button" className="block-remove" onClick={onRemove}>
+        <button
+          type="button"
+          className="block-remove"
+          onClick={onRemove}
+          title="Remove block"
+          aria-label={`Remove ${block.type} block`}
+        >
           <MdDelete />
         </button>
       </div>

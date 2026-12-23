@@ -8,7 +8,7 @@
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "eslint",
-    "sass-dev": "sass --watch public/sass/main.scss:app/index.css",
+    "sass-dev": "sass --watch styles/sass/main.scss:app/index.css",
     "locale": "next build && next start"
   },
   "dependencies": {
@@ -17,9 +17,6 @@
     "@dnd-kit/utilities": "^3.2.2",
     "@prisma/adapter-pg": "^7.9.1",
     "@prisma/client": "^7.9.1",
-    "@supabase/ssr": "^0.12.0",
-    "@supabase/supabase-js": "^2.108.2",
-    "@tanstack/react-query": "^5.100.11",
     "bcryptjs": "^3.0.3",
     "cloudinary": "^2.10.0",
     "date-fns": "^4.3.0",

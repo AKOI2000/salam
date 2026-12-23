@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { usePathname } from "next/navigation";
 
 import MenuButton from "./MenuButton";
@@ -11,9 +11,9 @@ import LogoLink from "./LogoLink";
 function Navbar() {
   const [responsive, setResponsive] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [lastScrollY, setLastScrollY] = useState(0);
   const [scrollY, setScrollY] = useState(0);
   const [heroHeight, setHeroHeight] = useState(0);
+  const lastScrollYRef = useRef(0);
   const isNavigating = useRef(false);
   const pathname = usePathname();
 
@@ -45,11 +45,11 @@ function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (isNavigating.current) return; // pause during navigation
+      if (isNavigating.current) return;
 
       const currentScrollY = window.scrollY;
 
-      if (currentScrollY > lastScrollY && currentScrollY > 80) {
+      if (currentScrollY > lastScrollYRef.current && currentScrollY > 80) {
         setHidden(true);
         if (window.innerWidth <= 608) {
           setResponsive(false);
@@ -58,22 +58,11 @@ function Navbar() {
         setHidden(false);
       }
 
-      setLastScrollY(currentScrollY);
+      lastScrollYRef.current = currentScrollY;
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setResponsive(window.innerWidth > 608);
-    };
-
-    handleResize();
-    window.addEventListener("resize", handleResize);
-
-    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   useEffect(() => {
