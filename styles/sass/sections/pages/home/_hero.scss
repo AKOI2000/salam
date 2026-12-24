@@ -1,36 +1,756 @@
+// Shared Editorial Primitives + Monumental Kinetic Motion-Designer Hero
+
+.home-canvas {
+  background: var(--obsidian);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+.home-section {
+  width: 100%;
+  max-width: 138rem;
+  margin: 0 auto;
+  padding: 10rem 3.6rem;
+
+  @include respond(md) {
+    padding: 7rem 2rem;
+  }
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-monument-mono), monospace;
+  font-size: 1.18rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--volt);
+}
+
+// Editorial Section Bar
+.section-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.6rem;
+  padding-bottom: 1.6rem;
+  margin-bottom: 4.2rem;
+  border-bottom: 1px solid var(--obsidian-border);
+
+  &__title {
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  &__meta {
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.18rem;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.22rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-2);
+    transition: color 0.2s var(--ease-snappy);
+
+    span {
+      display: inline-block;
+      transition: transform 0.2s var(--ease-snappy);
+    }
+
+    &:hover {
+      color: var(--volt);
+
+      span {
+        transform: translateX(4px);
+      }
+    }
+  }
+}
+
+// Editorial underlined arrow link
+.editorial-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--ink);
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  transition:
+    color 0.22s var(--ease-snappy),
+    border-color 0.22s var(--ease-snappy);
+
+  &__arrow {
+    display: inline-block;
+    transition: transform 0.24s var(--ease-editorial);
+  }
+
+  &:hover {
+    color: var(--volt);
+    border-bottom-color: var(--volt);
+
+    .editorial-link__arrow {
+      transform: translateX(5px);
+    }
+  }
+}
+
+/* =========================
+   MONUMENTAL KINETIC HERO
+========================= */
+
+@keyframes reelSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes statusPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes ambientBreathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: translate(-48%, -52%) scale(1.08);
+  }
+}
+
+@keyframes scrollDot {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(1.4rem);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(1.6rem);
+    opacity: 0;
+  }
+}
+
+@keyframes tickerSlide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.home-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 9.2rem;
+  background: var(--obsidian);
+  overflow: hidden;
+
+  @include respond(md) {
+    min-height: auto;
+    padding-top: 8.4rem;
+  }
+
+  &__ambient {
+    position: absolute;
+    top: 44%;
+    left: 52%;
+    width: min(96rem, 90vw);
+    height: min(56rem, 65vh);
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(124, 240, 30, 0.11) 0%,
+      rgba(124, 240, 30, 0.03) 42%,
+      transparent 72%
+    );
+    filter: blur(50px);
+    pointer-events: none;
+    z-index: 0;
+    animation: ambientBreathe 9s ease-in-out infinite;
+  }
+
+  &__inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 144rem;
+    margin: 0 auto;
+    padding: 0 3.6rem 3.6rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4rem;
+
+    @include respond(md) {
+      padding: 0 2rem 3rem;
+      gap: 3.2rem;
+    }
+  }
+
+  // Top Telemetry Row
+  &__hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.12rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    flex-wrap: wrap;
+
+    &-left,
+    &-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    &-left {
+      color: var(--ink-2);
+    }
+
+    .hero-clock {
+      color: var(--ink-2);
+    }
+  }
+
+  &__dot {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--volt);
+    box-shadow: 0 0 10px rgba(124, 240, 30, 0.7);
+    animation: statusPulse 2s ease-in-out infinite;
+  }
+
+  &__sep {
+    color: rgba(255, 255, 255, 0.18);
+  }
+
+  // Center Monumental Kinetic Display Stage
+  &__stage {
+    padding: 2.4rem 0 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  &__headline {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    font-size: clamp(4.6rem, 8.5vw, 13rem);
+    font-weight: 700;
+    line-height: 0.94;
+    letter-spacing: -0.048em;
+    color: var(--ink);
+    text-transform: uppercase;
+
+    @include respond(md) {
+      font-size: clamp(4rem, 11vw, 7rem);
+      gap: 0.8rem;
+    }
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: clamp(1.2rem, 2.2vw, 3rem);
+    will-change: transform;
+
+    &--1 {
+      justify-content: flex-start;
+    }
+
+    &--2 {
+      justify-content: flex-end;
+
+      @include respond(md) {
+        justify-content: flex-start;
+      }
+    }
+  }
+
+  &__word-mask {
+    display: inline-block;
+    overflow: hidden;
+    padding: 0.04em 0.02em;
+
+    > span {
+      display: inline-block;
+    }
+
+    &--accent {
+      overflow: visible;
+    }
+  }
+
+  &__accent-word {
+    position: relative;
+    display: inline-block;
+    color: var(--volt);
+    font-style: italic;
+    padding-right: 0.08em;
+  }
+
+  &__bezier {
+    position: absolute;
+    left: 0;
+    bottom: -0.14em;
+    width: 100%;
+    height: 1.8rem;
+    overflow: visible;
+    pointer-events: none;
+
+    @include respond(sm) {
+      height: 1.2rem;
+    }
+  }
+
+  // Inline Live Auto-Playing Showreel Portal
+  &__portal {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(11rem, 15.2vw, 22rem);
+    height: clamp(5.2rem, 7.2vw, 10.6rem);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1.5px solid rgba(124, 240, 30, 0.55);
+    background: #121215;
+    padding: 0;
+    flex-shrink: 0;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.06),
+      0 0 32px rgba(124, 240, 30, 0.16);
+    transition:
+      transform 0.4s var(--ease-editorial),
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+
+    &:hover {
+      transform: scale(1.06);
+      border-color: var(--volt);
+      box-shadow: 0 0 42px rgba(124, 240, 30, 0.34);
+
+      .home-hero__portal-tag {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    video,
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @include respond(sm) {
+      width: 9.6rem;
+      height: 4.8rem;
+    }
+  }
+
+  &__portal-tag {
+    position: absolute;
+    inset: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    background: rgba(9, 9, 11, 0.52);
+    backdrop-filter: blur(4px);
+    color: var(--volt);
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  // Bottom Choreography Action Rail
+  &__bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) auto auto;
+    align-items: center;
+    gap: 3rem;
+    padding-top: 2.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    @include respond(lg) {
+      grid-template-columns: 1fr;
+      justify-items: start;
+      gap: 2.2rem;
+    }
+  }
+
+  &__lead {
+    font-size: clamp(1.55rem, 1.45vw, 1.85rem);
+    line-height: 1.55;
+    color: var(--ink-2);
+    max-width: 48rem;
+    font-weight: 400;
+
+    strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+  }
+
+  &__cta-cluster {
+    display: flex;
+    align-items: center;
+  }
+
+  &__scroll-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.12rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--volt);
+    }
+
+    @include respond(lg) {
+      display: none;
+    }
+  }
+
+  &__scroll-track {
+    position: relative;
+    width: 1.6rem;
+    height: 2.8rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    display: flex;
+    justify-content: center;
+    padding-top: 0.45rem;
+  }
+
+  &__scroll-dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--volt);
+    animation: scrollDot 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  // Subtle Static Architectural 24-FPS Timeline Ruler Pattern along Hero Floor
+  &__ruler {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0 3.6rem;
+
+    @include respond(md) {
+      padding: 0 2rem;
+    }
+  }
+
+  &__ruler-inner {
+    max-width: 138rem;
+    margin: 0 auto;
+    height: 3.4rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  &__tick {
+    position: relative;
+    width: 1px;
+    height: 0.7rem;
+    background: rgba(255, 255, 255, 0.14);
+
+    &.is-mid {
+      height: 1.2rem;
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    &.is-major {
+      height: 1.7rem;
+      background: rgba(255, 255, 255, 0.34);
+    }
+
+    &.is-accent {
+      background: var(--volt);
+      box-shadow: 0 0 8px rgba(124, 240, 30, 0.55);
+
+      .home-hero__tick-num {
+        color: var(--volt);
+      }
+    }
+  }
+
+  &__tick-num {
+    position: absolute;
+    top: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-style: normal;
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+}
+
+/* Signature Rotating Conic-Gradient Rim-Glow Pill (Kept by user request!) */
+.reel-pill {
+  position: relative;
+  display: inline-flex;
+  padding: 1.5px;
+  border-radius: 999px;
+  background: transparent;
+  border: none;
+  isolation: isolate;
+  transition: transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.975);
+  }
+
+  &__ring,
+  &__glow {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    overflow: hidden;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -120%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 210deg,
+        rgba(124, 240, 30, 0.95) 295deg,
+        #ffffff 335deg,
+        transparent 360deg
+      );
+      animation: reelSpin 3.6s linear infinite;
+    }
+  }
+
+  &__glow {
+    filter: blur(14px);
+    opacity: 0.55;
+    z-index: -2;
+  }
+
+  &__ring {
+    z-index: -1;
+  }
+
+  &.is-open {
+    .reel-pill__ring,
+    .reel-pill__glow {
+      opacity: 0.2;
+    }
+  }
+
+  &__inner {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 1.15rem;
+    height: 4.8rem;
+    padding: 0 2rem 0 0.75rem;
+    border-radius: 999px;
+    background: #141418;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    color: var(--ink);
+    transition: background 0.2s ease;
+  }
+
+  &:hover &__inner {
+    background: #1b1b22;
+  }
+
+  &__icon {
+    width: 3.3rem;
+    height: 3.3rem;
+    border-radius: 50%;
+    background: var(--volt);
+    color: #09090b;
+    display: grid;
+    place-items: center;
+    font-size: 1.45rem;
+    flex-shrink: 0;
+  }
+
+  &__label {
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  &__meta {
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.15rem;
+    color: var(--ink-3);
+    padding-left: 0.8rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    white-space: nowrap;
+
+    @include respond(sm) {
+      display: none;
+    }
+  }
+}
+
+/* Smooth Inline Expandable Showreel Drawer */
+.reel-drawer {
+  width: 100%;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.45s var(--ease-editorial),
+    opacity 0.35s ease;
+
+  &.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 0.6rem;
+  }
+
+  &__clip {
+    overflow: hidden;
+  }
+
+  &__card {
+    border-radius: 1.4rem;
+    border: 1px solid var(--obsidian-border);
+    background: var(--obsidian-card);
+    overflow: hidden;
+  }
+
+  &__media {
+    background: #050506;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    video,
+    img {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 70vh;
+      display: block;
+    }
+  }
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6rem;
+    padding: 1.4rem 2rem;
+    border-top: 1px solid var(--obsidian-border);
+  }
+
+  &__info {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  &__dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--volt);
+  }
+
+  &__case-link {
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.2rem;
+    color: var(--volt);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    span {
+      transition: transform 0.2s var(--ease-snappy);
+    }
+
+    &:hover span {
+      transform: translateX(3px);
+    }
+  }
+}
+
 .hero {
   display: flex;
   flex-direction: column;
   gap: 2rem;
-
-  h1 {
-    font-size: calc(((var(--base-size) * 1.25) * 1.25) * 1.25);
-    font-weight: 400;
-  }
-
-  p {
-    font-weight: 400;
-    color: var(--darker-grey);
-  }
-
-  h1,
-  p {
-    width: 55%;
-
-    &::selection {
-      background: var(--foreground);
-      color: var(--white-smoke);
-    }
-
-    @include respond(lg) {
-      width: 70%;
-    }
-    @include respond(mds) {
-      width: 87%;
-    }
-
-    @include respond(sm) {
-      width: 100%;
-    }
-  }
 }

@@ -1,13 +1,13 @@
-import SelectedWorksLayout from "../_components/SelectedWorksLayout";
+import { Suspense } from "react";
 import SelectedWorksPortfolio from "../_components/SelectedWorksPortfolio";
-import RevealText from "./RevealText";
+import SelectedWorksSkeleton from "../_components/SelectedWorksSkeleton";
 
 function WorksHero() {
   return (
-    <div className="page-start works-hero">
-      <RevealText as="h1" text="Works." delay={0.7} />
-
-      <SelectedWorksPortfolio />
+    <div className="works-canvas">
+      <Suspense fallback={<SelectedWorksSkeleton />}>
+        <SelectedWorksPortfolio />
+      </Suspense>
     </div>
   );
 }

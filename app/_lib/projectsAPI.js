@@ -72,6 +72,7 @@ export const getPublishedProjects = unstable_cache(
     return prisma.project.findMany({
       where: { published: true },
       orderBy: { order: "asc" },
+      include: { metadata: true },
     });
   },
   ["published-projects"],
@@ -83,6 +84,7 @@ export const getHomepageProjects = unstable_cache(
     return prisma.project.findMany({
       where: { featured: true, published: true },
       orderBy: { order: "asc" },
+      include: { metadata: true },
     });
   },
   ["homepage-projects"],

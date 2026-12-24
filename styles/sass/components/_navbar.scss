@@ -1,203 +1,475 @@
-header:not(.dashboard__header) {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+// Motion Director Architectural Navbar — Live Scroll Timecode + Kinetic Roll Links + Timeline Playhead
 
-  padding: 0.5rem 7rem;
+@keyframes eqPulse {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
 
-  width: 100%;
+@keyframes tcBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
 
+header.site-nav {
   position: fixed;
   top: 0;
   left: 0;
-
+  width: 100%;
+  height: 7.4rem;
   z-index: 100;
-  border-bottom: 0.5px solid var(--foreground-light);
+  background: rgba(9, 9, 11, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition:
+    background 0.3s var(--ease-editorial),
+    border-color 0.3s var(--ease-editorial),
+    height 0.3s var(--ease-editorial);
 
-  background: var(--background);
+  &--scrolled {
+    height: 6.4rem;
+    background: rgba(9, 9, 11, 0.86);
+    border-bottom-color: rgba(255, 255, 255, 0.09);
+  }
 
-  &.is-light {
-    background: transparent;
-    border-bottom: 0;
+  .site-nav__inner {
+    max-width: 144rem;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 3.6rem;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 2rem;
 
-    @media (min-width: 609px) {
-      .nav-links {
-        color: var(--foreground);
-
-        &::before {
-          background: var(--foreground);
-        }
-      }
-
-      .test {
-        background: transparent;
-
-        span {
-          background-color: var(--foreground);
-        }
-      }
+    @include respond(md) {
+      padding: 0 2rem;
+      grid-template-columns: auto 1fr;
     }
   }
 
-  @include respond(lg) {
-    padding: 0.5rem 5rem;
-  }
-
-  @include respond(mds) {
-    padding: 0.5rem 3rem;
-
-    .test {
-      background: transparent;
-
-      span {
-        background-color: var(--foreground);
-      }
-    }
-  }
-
-  @include respond(xs) {
-    padding: 0.5rem 2rem;
-  }
-
-  .logo {
-    position: relative;
-    z-index: 101;
-    max-width: 11rem;
-
-    img {
-      width: 100%;
-      height: auto;
-      object-fit: cover;
-    }
-  }
-
-  .text-box {
+  .site-nav__left {
     display: flex;
     align-items: center;
-    gap: 3rem;
-  }
-
-  nav {
-    display: flex;
     gap: 2rem;
-    transition: all 0.2s ease-in-out;
 
-    .nav-links {
-      font-size: 1.8rem;
-      font-weight: 500;
-      color: var(--foreground);
-      position: relative;
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      max-width: 10rem;
 
-      transition: all 0.3s ease-in-out 0.2s;
-
-      &::before {
-        position: absolute;
-        height: 1px;
-        width: 0;
-        left: 0;
-        bottom: -3px;
-        background: var(--foreground);
-        content: "";
-        transition: all 0.7s ease-in-out;
-      }
-
-      &:hover {
-        &::before {
-          width: 100%;
-        }
-      }
-
-      &.active {
-        &:hover {
-          &::before {
-            width: 0;
-          }
-        }
-      }
-    }
-
-    // MOBILE
-    @include respond(mds) {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100dvh;
-      opacity: 0;
-      visibility: hidden;
-      background-color: var(--background);
-      flex-direction: column;
-      justify-content: center;
-      gap: 0;
-      padding: 10rem 2rem 4rem;
-      z-index: 90;
-      border-top: 0.5px solid rgba(17, 17, 17, 0.14);
-
-      .nav-links {
+      img {
+        width: 9.2rem;
+        height: auto;
+        object-fit: contain;
         display: block;
-        width: 100%;
-        padding: 1.2rem 0;
-        transform: translateY(1.5rem);
-        opacity: 0;
-        font-size: clamp(4rem, 8vw, 6rem);
-        line-height: 1.1;
-        letter-spacing: -0.06em;
-        border-bottom: 1px solid rgba(17, 17, 17, 0.12);
-        color: var(--foreground);
-
-        &::before {
-          display: none;
-        }
-      }
-
-      &.show {
-        opacity: 1;
-        visibility: visible;
-        transition: all 0.3s ease-in-out;
-
-        .nav-links {
-          opacity: 1;
-          transform: translateY(0);
-
-          &:hover,
-          &:focus-visible {
-            color: var(--foreground);
-            background-color: rgba(255, 255, 255, 0.08);
-            transform: scale(1.01) translateX(0.7rem);
-          }
-        }
       }
     }
   }
 
-  .test {
-    width: 4rem;
-    height: 4rem;
-    position: relative;
-    cursor: pointer;
-    z-index: 101;
-    background-color: transparent;
+  .site-nav__tc {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding-left: 1.8rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-3);
+
+    @include respond(lg) {
+      display: none;
+    }
+  }
+
+  .site-nav__tc-dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--volt);
+    box-shadow: 0 0 8px rgba(124, 240, 30, 0.65);
+    animation: tcBlink 1.8s ease-in-out infinite;
+
+    &.is-paused {
+      background: var(--ink-3);
+      box-shadow: none;
+      animation: none;
+    }
+  }
+
+  .site-nav__tc-label {
+    color: var(--ink-3);
+  }
+
+  .site-nav__tc-val {
+    color: var(--ink-2);
+    min-width: 6.4rem;
+  }
+
+  // Center Kinetic Rolling Links + Active Keyframe Diamond
+  .site-nav__center {
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 3.4rem;
 
-    @include respond(mds) {
-      width: 4.8rem;
-      height: 4.8rem;
+    @include respond(md) {
+      display: none;
     }
+  }
 
-    span {
-      width: 1rem;
-      height: 1rem;
-      background-color: var(--foreground);
-      position: absolute;
-      top: 40%;
-      left: 40%;
-      transform: translate(-50%, -50%);
+  .site-nav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    padding: 1rem 0.2rem;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color 0.25s var(--ease-editorial);
 
-      @include respond(mds) {
-        width: 1.2rem;
-        height: 1.2rem;
+    &:hover {
+      .site-nav__num {
+        color: var(--volt);
+      }
+
+      .site-nav__roll-top {
+        transform: translateY(-110%);
+      }
+
+      .site-nav__roll-bottom {
+        transform: translateY(0%);
       }
     }
+
+    &.is-active {
+      color: var(--ink);
+
+      .site-nav__num {
+        color: var(--volt);
+      }
+
+      .site-nav__roll-top {
+        color: var(--ink);
+      }
+    }
+  }
+
+  .site-nav__num {
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.05rem;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+    transition: color 0.25s ease;
+  }
+
+  .site-nav__roll {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    height: 1.9rem;
+    line-height: 1.9rem;
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .site-nav__roll-top,
+  .site-nav__roll-bottom {
+    display: block;
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .site-nav__roll-bottom {
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--volt);
+    transform: translateY(110%);
+  }
+
+  // After Effects Keyframe Diamond beneath active route
+  .site-nav__keyframe {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0.65rem;
+    height: 0.65rem;
+    margin-left: -0.325rem;
+    background: var(--volt);
+    transform: rotate(45deg);
+    box-shadow: 0 0 10px rgba(124, 240, 30, 0.7);
+  }
+
+  .site-nav__right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1.2rem;
+  }
+
+  // Live Animated Equalizer Motion Toggle
+  .site-nav__motion-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.75rem 1.35rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--ink-2);
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition:
+      border-color 0.25s ease,
+      color 0.25s ease,
+      background 0.25s ease;
+
+    &:hover {
+      color: var(--ink);
+      border-color: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    &.is-paused {
+      color: var(--ink-3);
+      border-color: rgba(124, 240, 30, 0.35);
+
+      .site-nav__eq i {
+        animation: none;
+        transform: scaleY(0.22);
+        background: var(--ink-3);
+      }
+    }
+
+    @include respond(lg) {
+      span:last-child {
+        display: none;
+      }
+      padding: 0.85rem 1rem;
+    }
+
+    @include respond(md) {
+      display: none;
+    }
+  }
+
+  .site-nav__eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 1.2rem;
+
+    i {
+      display: block;
+      width: 2px;
+      height: 100%;
+      border-radius: 1px;
+      background: var(--volt);
+      transform-origin: bottom;
+      animation: eqPulse 1.1s ease-in-out infinite;
+
+      &:nth-child(2) {
+        animation-delay: 0.18s;
+        animation-duration: 0.9s;
+      }
+
+      &:nth-child(3) {
+        animation-delay: 0.36s;
+        animation-duration: 1.25s;
+      }
+
+      &:nth-child(4) {
+        animation-delay: 0.12s;
+        animation-duration: 0.85s;
+      }
+    }
+  }
+
+  // Rolling Kinetic CTA Button
+  .site-nav__cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.85rem 1.7rem;
+    border-radius: 999px;
+    border: 1px solid rgba(124, 240, 30, 0.45);
+    background: rgba(124, 240, 30, 0.08);
+    color: var(--volt);
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition:
+      background 0.28s var(--ease-editorial),
+      border-color 0.28s var(--ease-editorial),
+      color 0.28s var(--ease-editorial),
+      transform 0.15s ease;
+
+    &:hover {
+      background: var(--volt);
+      border-color: var(--volt);
+      color: #09090b;
+
+      .site-nav__cta-top {
+        transform: translateY(-115%);
+      }
+
+      .site-nav__cta-bottom {
+        transform: translateY(0%);
+      }
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
+
+    @include respond(sm) {
+      display: none;
+    }
+  }
+
+  .site-nav__cta-roll {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    height: 1.55rem;
+    line-height: 1.55rem;
+  }
+
+  .site-nav__cta-top,
+  .site-nav__cta-bottom {
+    display: block;
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .site-nav__cta-bottom {
+    position: absolute;
+    inset: 0;
+    transform: translateY(115%);
+  }
+
+  .site-nav__burger {
+    display: none;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 999px;
+    border: 1px solid var(--obsidian-border);
+    background: var(--obsidian-card);
+    color: var(--ink);
+    font-size: 2.1rem;
+    place-items: center;
+
+    @include respond(md) {
+      display: grid;
+    }
+  }
+
+  // Ultra-thin Live Timeline Scrubber along Navbar bottom edge
+  .site-nav__timeline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: transparent;
+    pointer-events: none;
+  }
+
+  .site-nav__timeline-bar {
+    height: 100%;
+    width: 100%;
+    transform-origin: 0% 50%;
+    background: linear-gradient(
+      90deg,
+      rgba(124, 240, 30, 0.45) 0%,
+      var(--volt) 100%
+    );
+    box-shadow: 0 0 10px rgba(124, 240, 30, 0.55);
+  }
+}
+
+.site-nav__drawer {
+  position: fixed;
+  inset: 6.4rem 0 0 0;
+  z-index: 95;
+  background: rgba(9, 9, 11, 0.97);
+  backdrop-filter: blur(18px);
+  padding: 3.6rem 2.4rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  &-links {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &-link {
+    display: flex;
+    align-items: baseline;
+    gap: 1.6rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--obsidian-border);
+    font-size: 3.4rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--ink-2);
+
+    &.is-active,
+    &:hover {
+      color: var(--ink);
+    }
+
+    &--cta {
+      color: var(--volt);
+    }
+  }
+
+  &-num {
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.25rem;
+    color: var(--ink-3);
+  }
+
+  &-foot {
+    padding-top: 2rem;
+
+    .site-nav__motion-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 1rem 1.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--obsidian-border);
+      background: var(--obsidian-card);
+      color: var(--ink);
+      font-family: var(--font-monument-mono), monospace;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+    }
+  }
+}
+
+// Global Pause Motion enforcement for CSS animations
+.public-shell[data-motion="paused"] {
+  *,
+  *::before,
+  *::after {
+    animation-play-state: paused !important;
   }
 }

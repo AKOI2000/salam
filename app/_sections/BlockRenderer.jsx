@@ -1,33 +1,47 @@
-// BlockRenderer.jsx
 import Image from "next/image";
-import VideoPlayer from "../_components/VideoPlayer";
+import VideoSequence from "../_components/VideoSequence";
 import { isSafeLinkUrl } from "../_lib/helpers";
 
 function BlockRenderer({ blocks = [] }) {
-  const groups = groupConsecutiveImages(blocks);
+  const groups = groupMediaBlocks(blocks);
 
   return (
     <div className="block-renderer">
-      {groups.map((group, i) =>
-        group.type === "image-group" ? (
-          <div className="container small" key={i}>
-            <div className="block-image-group" data-count={group.blocks.length}>
-              {group.blocks.map((block) => (
-                <BlockImage key={block.id} block={block} />
-              ))}
+      {groups.map((group, i) => {
+        if (group.type === "image-group") {
+          return (
+            <div className="cs-block cs-block--media" key={`img-grp-${i}`}>
+              <div
+                className="block-image-group"
+                data-count={group.blocks.length}
+              >
+                {group.blocks.map((block) => (
+                  <BlockImage key={block.id} block={block} />
+                ))}
+              </div>
             </div>
-          </div>
-        ) : (
-          <BlockItem key={group.block.id} block={group.block} />
-        )
-      )}
+          );
+        }
+
+        if (group.type === "video-group") {
+          return (
+            <div className="cs-block cs-block--media" key={`vid-grp-${i}`}>
+              <VideoSequence blocks={group.blocks} />
+            </div>
+          );
+        }
+
+        return <BlockItem key={group.block.id} block={group.block} />;
+      })}
     </div>
   );
 }
 
-// walks the flat blocks array and bundles consecutive "image" blocks
-// into groups, leaving every other block type untouched and in order
-function groupConsecutiveImages(blocks) {
+/**
+ * Bundles consecutive "image" blocks into image-groups AND consecutive "video"
+ * blocks into video-groups so multi-reel vertical projects form tight bento layouts.
+ */
+function groupMediaBlocks(blocks) {
   const groups = [];
 
   for (const block of blocks) {
@@ -38,6 +52,12 @@ function groupConsecutiveImages(blocks) {
         lastGroup.blocks.push(block);
       } else {
         groups.push({ type: "image-group", blocks: [block] });
+      }
+    } else if (block.type === "video") {
+      if (lastGroup?.type === "video-group") {
+        lastGroup.blocks.push(block);
+      } else {
+        groups.push({ type: "video-group", blocks: [block] });
       }
     } else {
       groups.push({ type: "single", block });
@@ -53,13 +73,19 @@ function BlockImage({ block }) {
 
   return (
     <figure className="block-image">
-      <Image
-        src={content.url}
-        alt={content.alt || ""}
-        width={1200}
-        height={800}
-        className="block-image-el"
-      />
+      <div className="block-image__frame">
+        <Image
+          src={content.url}
+          alt={content.alt || ""}
+          width={1600}
+          height={1000}
+          unoptimized={
+            typeof content.url === "string" &&
+            content.url.includes("res.cloudinary.com")
+          }
+          className="block-image-el"
+        />
+      </div>
       {content.caption && <figcaption>{content.caption}</figcaption>}
     </figure>
   );
@@ -72,28 +98,28 @@ function BlockItem({ block }) {
   switch (type) {
     case "heading":
       return (
-        <div className="container medium">
+        <div className="cs-block cs-block--prose">
           <h2 className="block-heading">{content.text}</h2>
         </div>
       );
 
     case "subheading":
       return (
-        <div className="container medium">
-          <h5 className="block-subheading">{content.text}</h5>
+        <div className="cs-block cs-block--prose">
+          <h3 className="block-subheading">{content.text}</h3>
         </div>
       );
 
     case "paragraph":
       return (
-        <div className="container medium">
+        <div className="cs-block cs-block--prose">
           <p className="block-paragraph">{content.text}</p>
         </div>
       );
 
     case "quote":
       return (
-        <div className="container medium">
+        <div className="cs-block cs-block--prose">
           <blockquote className="block-quote">{content.text}</blockquote>
         </div>
       );
@@ -101,9 +127,9 @@ function BlockItem({ block }) {
     case "list": {
       const items = Array.isArray(content.items) ? content.items : [];
       return (
-        <div className="container medium">
+        <div className="cs-block cs-block--prose">
           {content.style === "numbered" ? (
-            <ol className="block-list">
+            <ol className="block-list block-list--ordered">
               {items.map((item, i) => (
                 <li key={i}>{item}</li>
               ))}
@@ -119,34 +145,19 @@ function BlockItem({ block }) {
       );
     }
 
-    case "image":
-      return (
-        <div className="container small">
-          <BlockImage block={block} />
-        </div>
-      );
-
-    case "video":
-      if (!content.url) return null;
-      return (
-        <div className="container small">
-          <div className="block-video">
-            <VideoPlayer src={content.url} />
-          </div>
-        </div>
-      );
-
     case "link": {
       if (!isSafeLinkUrl(content.url)) return null;
       return (
-        <div className="container medium">
+        <div className="cs-block cs-block--prose">
           <a
             href={content.url}
             className="block-link"
             target={content.external ? "_blank" : undefined}
             rel={content.external ? "noopener noreferrer" : undefined}
+            data-cursor-grow
           >
-            {content.label}
+            <span>{content.label}</span>
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
       );

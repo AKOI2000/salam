@@ -1,50 +1,235 @@
-.about-hero {
-  h1 {
-    font-size: calc(((var(--base-size) * 1.25) * 1.25) * 1.25);
-    font-weight: 400;
-    line-height: 1.5;
-    margin-bottom: 7rem;
-    // text-align: center;
+// About Story + Sculptural Sticky Portrait Dossier + Craft Pillars
 
-    @include respond(mds) {
-      font-size: 2.1rem;
-    }
+.about-story {
+  width: 100%;
+  max-width: 138rem;
+  margin: 0 auto;
+  padding: 8rem 3.6rem 10rem;
+
+  @include respond(md) {
+    padding: 5.6rem 2rem 7rem;
   }
 
-  p {
-    font-weight: 400;
-    color: var(--darker-grey);
-    width: 70%;
-    margin: auto;
-    line-height: 1.7;
-    margin-bottom: 5rem;
-    text-align: center;
+  &__inner {
+    display: grid;
+    grid-template-columns: 38rem minmax(0, 1fr);
+    gap: 7.2rem;
+    align-items: stretch;
+
+    @include respond(lg) {
+      grid-template-columns: 31rem minmax(0, 1fr);
+      gap: 4.8rem;
+    }
 
     @include respond(md) {
-      width: 75%;
+      grid-template-columns: 1fr;
+      gap: 4.4rem;
     }
+  }
 
-    @include respond(mds) {
+  &__sticky {
+    position: sticky;
+    top: 9.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.6rem;
+
+    @include respond(md) {
+      position: static;
+    }
+  }
+
+  &__portrait {
+    border-radius: 1.6rem;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--obsidian-card);
+  }
+
+  &__portrait-media {
+    aspect-ratio: 3 / 3.4;
+    overflow: hidden;
+    background: #101013;
+
+    img {
       width: 100%;
-      text-align: left;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: grayscale(1) contrast(1.08);
+      transition: transform 0.65s var(--ease-editorial), filter 0.45s ease;
+    }
+
+    &:hover img {
+      transform: scale(1.03);
+      filter: grayscale(0.1) contrast(1.04);
     }
   }
-}
 
-.about-img-box {
-  //   position: relative;
-  //   width: 100%;
-  //   margin: auto;
-  // aspect-ratio: 16/9;
-  // max-height: 800px;
+  &__portrait-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.35rem 1.8rem;
+    border-top: 1px solid var(--obsidian-border);
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.12rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
 
-  img {
-    object-fit: cover;
+  &__portrait-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--ink);
+
+    i {
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 50%;
+      background: var(--volt);
+      box-shadow: 0 0 8px rgba(124, 240, 30, 0.65);
+      display: block;
+    }
+  }
+
+  &__portrait-role {
+    color: var(--volt);
+  }
+
+  &__dossier {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--obsidian-border);
+    margin: 0;
+  }
+
+  &__dossier-row {
+    display: grid;
+    grid-template-columns: 10.5rem 1fr;
+    gap: 1.4rem;
+    padding: 1.3rem 0;
+    border-bottom: 1px solid var(--obsidian-border);
+    font-size: 1.38rem;
+    line-height: 1.5;
+
+    dt {
+      font-family: var(--font-monument-mono), monospace;
+      font-size: 1.12rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      padding-top: 0.15rem;
+    }
+
+    dd {
+      margin: 0;
+      color: var(--ink);
+      font-weight: 400;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3.4rem;
+  }
+
+  &__dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: var(--volt);
+    display: inline-block;
+  }
+
+  &__headline {
+    margin: 0;
+    font-size: clamp(3rem, 3.8vw, 4.8rem);
+    font-weight: 500;
+    line-height: 1.18;
+    letter-spacing: -0.028em;
+    color: var(--ink);
+
+    .green-highlight {
+      display: inline-block;
+      background: var(--volt);
+      color: #09090b;
+      padding: 0 1rem 0.1rem;
+      border-radius: 0.6rem;
+      font-weight: 600;
+    }
+  }
+
+  &__word {
+    display: inline-block;
+    will-change: opacity;
+  }
+
+  &__prose {
+    display: flex;
+    flex-direction: column;
+    gap: 2.2rem;
+    max-width: 70rem;
+
+    p {
+      font-size: clamp(1.62rem, 1.45vw, 1.88rem);
+      line-height: 1.68;
+      color: var(--ink-2);
+      font-weight: 400;
+    }
+  }
+
+  &__pillars {
     width: 100%;
-    height: auto;
-    // max-height: 1000px;
-    // object-position: top;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    margin-top: 1.6rem;
+    padding-top: 3.6rem;
+    border-top: 1px solid var(--obsidian-border);
+
+    @include respond(lg) {
+      grid-template-columns: 1fr;
+      gap: 2.6rem;
+    }
+  }
+
+  &__pillar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 2.2rem;
+    border-radius: 1.4rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--obsidian-card);
+    transition: border-color 0.25s ease;
+
+    &:hover {
+      border-color: rgba(124, 240, 30, 0.4);
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    p {
+      font-size: 1.4rem;
+      line-height: 1.58;
+      color: var(--ink-2);
+    }
+  }
+
+  &__pillar-num {
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    color: var(--volt);
   }
 }
-
-

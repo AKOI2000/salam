@@ -34,7 +34,7 @@ export function fmtPercent(n) {
 
 // ── Monochrome + Single Accent bar chart palette ──────────────────────────
 export const CHART_COLORS = [
-  "#c27829",
+  "#1a9e1c",
   "#27272a",
   "#3f3f46",
   "#52525b",

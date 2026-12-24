@@ -36,6 +36,10 @@ async function DashboardProjectContent({ slug }) {
                   alt={title}
                   width={640}
                   height={360}
+                  unoptimized={
+                    typeof previewImg === "string" &&
+                    previewImg.includes("res.cloudinary.com")
+                  }
                 />
               </div>
             )}

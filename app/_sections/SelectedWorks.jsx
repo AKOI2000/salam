@@ -4,13 +4,9 @@ import SelectedWorksSkeleton from "../_components/SelectedWorksSkeleton";
 
 function SelectedWorks() {
   return (
-    <section className="container none">
-      {/* <div className="section-heading">
-        <h3>work.</h3>
-      </div> */}
-
+    <section id="selected-works" className="home-section home-works">
       <Suspense fallback={<SelectedWorksSkeleton />}>
-        <SelectedWorksLayout  />
+        <SelectedWorksLayout />
       </Suspense>
     </section>
   );

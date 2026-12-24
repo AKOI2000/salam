@@ -1,79 +1,439 @@
-.block-renderer {
-  padding: 6rem 0;
+// Case Study Block Renderer + 100%-Width Natural-Ratio Studio VideoPlayer + Smart Bento VideoSequence
 
-  @include respond(mds) {
-    // gap: 3rem;
-    padding: 4rem 0;
+.block-renderer {
+  max-width: 144rem;
+  margin: 0 auto;
+  padding: 5.4rem 1.4rem 8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 5.2rem;
+
+  @include respond(md) {
+    padding: 3.6rem 1rem 6rem;
+    gap: 3.6rem;
+  }
+}
+
+.cs-block {
+  &--prose {
+    width: 100%;
+    max-width: 82rem;
+    margin: 0 auto;
+    padding: 0 2.2rem;
+
+    @include respond(md) {
+      padding: 0 1rem;
+    }
+  }
+
+  &--media {
+    width: 100%;
   }
 }
 
 .block-heading {
-  // inherits h2 — no override needed
-  max-width: 60rem;
-  margin: 0 auto 1.5rem 0; /* keep on the left */
-  text-align: left;
-  font-weight: 500;
+  margin: 1.2rem 0 0;
+  font-size: clamp(2.8rem, 3.8vw, 4.6rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.034em;
+  color: var(--ink);
 }
 
 .block-subheading {
-  // inherits h3 — no override needed
-  font-weight: 400;
-  // color: var(--light-grey);
-  max-width: 100rem;
-  margin: 0 0 1.5rem 0;
-  text-align: left;
+  margin: 0.6rem 0 0;
+  font-size: clamp(2rem, 2.3vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .block-paragraph {
-  margin: 3rem 0 3rem auto;
-  font-weight: 300;
-  color: var(--light-grey);
-  max-width: 60rem;
-  /* pushes it to the right */
-  text-align: left;
+  margin: 0;
+  font-size: clamp(1.68rem, 1.45vw, 1.92rem);
+  line-height: 1.72;
+  color: var(--ink-2);
+  font-weight: 400;
 }
 
 .block-quote {
-  max-width: 70rem;
-  padding-left: 2rem;
-  border-left: 2px solid var(--color-accent-light);
-  //   font-size: calc(var(--base-size) * 1.25);
-  font-size: 2rem;
-  font-weight: 300;
+  margin: 1rem 0;
+  padding: 0.6rem 0 0.6rem 2.8rem;
+  border-left: 2px solid var(--volt);
+  font-size: clamp(2.1rem, 2.5vw, 3rem);
+  font-weight: 400;
   font-style: italic;
-  line-height: 1.5;
-  color: var(--light-grey);
-  margin: auto;
-  margin-bottom: 3rem;
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  color: var(--ink);
 }
 
 .block-list {
-  max-width: 80rem;
-  padding-left: 2.5rem;
+  margin: 0;
+  padding-left: 2.2rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  margin-bottom: 3rem;
+  gap: 1.1rem;
 
   li {
-    font-size: var(--base-size);
-    line-height: 1.4;
+    list-style: disc;
+    font-size: 1.68rem;
+    line-height: 1.62;
+    color: var(--ink-2);
+
+    &::marker {
+      color: var(--volt);
+    }
+  }
+
+  &--ordered li {
+    list-style: decimal;
   }
 }
 
-.block-image-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 2rem;
+.block-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1rem 1.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(124, 240, 30, 0.45);
+  background: rgba(124, 240, 30, 0.08);
+  color: var(--volt);
+  font-family: var(--font-monument-mono), monospace;
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
 
-  .block-image {
-    flex: 1 1 calc(50% - 1rem);
-    min-width: 30rem;
-    margin: auto;
+  &:hover {
+    background: var(--volt);
+    border-color: var(--volt);
+    color: #09090b;
+  }
+}
+
+/* Tight Minimal-Gap Image Groups */
+.block-image-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+
+  &[data-count="1"] {
+    grid-template-columns: 1fr;
   }
 
-  &[data-count="1"] .block-image {
-    flex: 1 1 100%;
+  &[data-count="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    @include respond(md) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @include respond(md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.block-image {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+
+  &__frame {
+    width: 100%;
+    border-radius: 0.8rem;
+    overflow: hidden;
+    background: var(--obsidian-card);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .block-image-el {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  figcaption {
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.12rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    text-align: center;
+  }
+}
+
+/* =========================
+   100%-WIDTH NATURAL-RATIO STUDIO VIDEO PLAYER & SMART BENTO VIDEO GRID
+========================= */
+
+.block-video {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+
+  &__caption {
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    text-align: center;
+  }
+}
+
+/* Tight-Gap 12-Col Bento Grid for Consecutive Vertical / Portrait Reels */
+.video-bento {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.8rem;
+  align-items: start;
+
+  @include respond(md) {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  &__cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+
+    &--span-12 {
+      grid-column: span 12;
+    }
+
+    &--span-6 {
+      grid-column: span 6;
+    }
+
+    &--span-4 {
+      grid-column: span 4;
+    }
+
+    @include respond(md) {
+      grid-column: span 1 !important;
+    }
+  }
+}
+
+.studio-player {
+  width: 100%;
+  outline: none;
+
+  &__stage {
+    position: relative;
+    width: 100%;
+    border-radius: 0.8rem;
+    overflow: hidden;
+    background: #050506;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    cursor: pointer;
+    transition: border-color 0.25s ease;
+
+    &:hover {
+      border-color: rgba(124, 240, 30, 0.5);
+    }
+  }
+
+  // Full 100% Width + Natural Height (ZERO 16:9 forced cropping, ZERO 100vh squeeze!)
+  &__video {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain;
+  }
+
+  &.is-fullscreen {
+    background: #050506;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .studio-player__stage {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0;
+      border: none;
+    }
+
+    .studio-player__video {
+      width: auto !important;
+      max-width: 100vw;
+      height: auto !important;
+      max-height: 100vh;
+    }
+  }
+
+  &__aspect {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    z-index: 4;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(9, 9, 11, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-2);
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  &__big-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+    width: 6.8rem;
+    height: 6.8rem;
+    border-radius: 50%;
+    border: 1.5px solid rgba(124, 240, 30, 0.78);
+    background: rgba(9, 9, 11, 0.76);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--volt);
+    font-size: 2.5rem;
+    display: grid;
+    place-items: center;
+    padding-left: 0.35rem;
+    box-shadow: 0 0 36px rgba(124, 240, 30, 0.24);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s var(--ease-editorial),
+      background 0.22s ease,
+      color 0.22s ease;
+
+    &:hover {
+      background: var(--volt);
+      color: #09090b;
+      transform: translate(-50%, -50%) scale(1.07);
+    }
+  }
+
+  &__hud {
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1.15rem;
+    border-radius: 0.9rem;
+    background: rgba(9, 9, 11, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: opacity 0.28s ease;
+  }
+
+  &.is-playing {
+    .studio-player__big-play {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.88);
+    }
+
+    .studio-player__hud,
+    .studio-player__aspect {
+      opacity: 0;
+    }
+
+    .studio-player__stage:hover {
+      .studio-player__hud,
+      .studio-player__aspect {
+        opacity: 1;
+      }
+    }
+  }
+
+  &__btn {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-size: 1.55rem;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: color 0.18s ease, background 0.18s ease;
+
+    &:hover {
+      color: var(--volt);
+      background: rgba(255, 255, 255, 0.08);
+    }
+  }
+
+  &__scrub {
+    flex: 1;
+    min-width: 4.5rem;
+    height: 2.2rem;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    touch-action: none;
+  }
+
+  &__track {
+    position: relative;
+    width: 100%;
+    height: 0.38rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  &__fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--volt);
+  }
+
+  &__thumb {
+    position: absolute;
+    top: 50%;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: var(--volt);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 8px rgba(124, 240, 30, 0.7);
+  }
+
+  &__time {
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    i {
+      font-style: normal;
+      color: var(--ink-3);
+      margin: 0 0.18rem;
+    }
+
+    @include respond(sm) {
+      display: none;
+    }
   }
 }

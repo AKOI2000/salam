@@ -64,7 +64,7 @@
       }
     }
 
-    // Layered vertical amber/bronze light beams rising from bottom-left
+    // Layered vertical studio-green light beams rising from bottom-left
     &__glow {
       position: absolute;
       inset: 0;
@@ -85,9 +85,9 @@
           height: 52%;
           background: linear-gradient(
             180deg,
-            rgba(194, 120, 41, 0) 0%,
-            rgba(194, 120, 41, 0.72) 48%,
-            rgba(247, 212, 166, 0.96) 86%,
+            rgba(124, 240, 30, 0) 0%,
+            rgba(84, 214, 24, 0.72) 48%,
+            rgba(196, 252, 146, 0.96) 86%,
             #ffffff 100%
           );
         }
@@ -98,10 +98,10 @@
           height: 60%;
           background: linear-gradient(
             180deg,
-            rgba(217, 119, 36, 0) 0%,
-            rgba(205, 108, 34, 0.85) 45%,
-            rgba(248, 200, 146, 0.95) 85%,
-            #fff7ed 100%
+            rgba(124, 240, 30, 0) 0%,
+            rgba(62, 198, 22, 0.85) 45%,
+            rgba(176, 248, 120, 0.95) 85%,
+            #f4ffe8 100%
           );
         }
 
@@ -111,10 +111,10 @@
           height: 46%;
           background: linear-gradient(
             180deg,
-            rgba(194, 120, 41, 0) 0%,
-            rgba(184, 88, 22, 0.8) 52%,
-            rgba(232, 134, 58, 0.9) 88%,
-            rgba(255, 226, 194, 0.95) 100%
+            rgba(74, 200, 26, 0) 0%,
+            rgba(46, 168, 24, 0.8) 52%,
+            rgba(124, 240, 30, 0.88) 88%,
+            rgba(218, 255, 184, 0.95) 100%
           );
         }
 
@@ -124,9 +124,9 @@
           height: 36%;
           background: linear-gradient(
             180deg,
-            rgba(140, 62, 12, 0) 0%,
-            rgba(160, 74, 18, 0.65) 55%,
-            rgba(194, 102, 34, 0.75) 100%
+            rgba(26, 120, 18, 0) 0%,
+            rgba(34, 148, 24, 0.65) 55%,
+            rgba(86, 210, 32, 0.75) 100%
           );
         }
       }

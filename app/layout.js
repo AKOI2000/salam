@@ -43,6 +43,24 @@ const monumentGrotesk = localFont({
   ],
 });
 
+const monumentMono = localFont({
+  variable: "--font-monument-mono",
+  display: "swap",
+  fallback: ["ui-monospace", "monospace"],
+  src: [
+    {
+      path: "../fonts/MonumentGrotesk-Mono.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../fonts/MonumentGrotesk-SemiMono.woff2",
+      weight: "500",
+      style: "normal",
+    },
+  ],
+});
+
 const businessSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
@@ -117,7 +135,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${monumentGrotesk.variable}`}
+      className={`${monumentGrotesk.variable} ${monumentMono.variable}`}
       data-scroll-behavior="smooth"
     >
       <head>

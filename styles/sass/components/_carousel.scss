@@ -1,55 +1,360 @@
+// About Page Canvas + Top-Aligned Natural-Aspect-Ratio Editorial Gallery (Francesco Gioia inspired) + Lightbox
+
+.about-canvas {
+  background: var(--obsidian);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+.about-gallery {
+  padding-top: 9.8rem;
+  padding-bottom: 3.6rem;
+
+  @include respond(md) {
+    padding-top: 8.6rem;
+    padding-bottom: 2.8rem;
+  }
+
+  &__top {
+    max-width: 138rem;
+    margin: 0 auto 2.4rem;
+    padding: 0 3.6rem 1.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6rem;
+    flex-wrap: wrap;
+
+    @include respond(md) {
+      padding: 0 2rem 1.2rem;
+    }
+  }
+
+  &__dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: var(--volt);
+    display: inline-block;
+  }
+
+  &__hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  &__hint-sep {
+    color: var(--volt);
+  }
+
+  // Francesco Gioia-inspired Bottom Counter + Massive GALLERY Bar
+  &__bar {
+    max-width: 138rem;
+    margin: 2.6rem auto 0;
+    padding: 2rem 3.6rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2.4rem;
+
+    @include respond(md) {
+      padding: 1.8rem 2rem 0;
+    }
+  }
+
+  &__counter {
+    display: flex;
+    align-items: baseline;
+    gap: 1.4rem;
+  }
+
+  &__counter-num {
+    font-size: clamp(4.8rem, 7.2vw, 9.6rem);
+    font-weight: 300;
+    line-height: 0.84;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__counter-sub {
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.08rem;
+    letter-spacing: 0.1em;
+    color: var(--volt);
+
+    @include respond(sm) {
+      display: none;
+    }
+  }
+
+  &__display {
+    margin: 0;
+    font-size: clamp(4.8rem, 7.6vw, 10.4rem);
+    font-weight: 400;
+    line-height: 0.84;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+}
+
+@keyframes galleryGlide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 .carousel-wrapper {
+  width: 100%;
   overflow: hidden;
-  height: 100dvh;
+  padding: 0.8rem 0 1.4rem;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 3%,
+    #000 97%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 3%,
+    #000 97%,
+    transparent 100%
+  );
+
+  &:hover .carousel-track {
+    animation-play-state: paused;
+  }
+}
+
+.carousel-track {
   display: flex;
-  align-items: center;
-  scrollbar-width: none;
+  align-items: flex-start;
+  width: max-content;
+  animation: galleryGlide 76s linear infinite;
+}
 
-  @include respond(mds) {
-    height: 80dvh;
+.carousel-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.2rem;
+  padding-right: 2.2rem;
+}
+
+.carousel-card {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+
+  // Natural Aspect Ratio preserved — varied editorial heights aligned strictly to TOP
+  &--sm .carousel-img {
+    height: clamp(24rem, 32vh, 34rem);
   }
 
-  .carousel-track {
-    // will-change: transform;
-    animation: move 50s infinite linear;
-    display: flex;
-    justify-content: center;
-    gap: 2vw;
+  &--md .carousel-img {
+    height: clamp(30rem, 42vh, 43rem);
   }
 
-  .carousel-inner {
-    display: flex;
-    justify-content: center;
-    gap: 1vw;
+  &--lg .carousel-img {
+    height: clamp(35rem, 49vh, 50rem);
   }
 
-  .carousel-card {
-    flex-grow: 0;
-    flex-shrink: 0;
+  &__media {
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: var(--obsidian-card);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.35s ease;
   }
 
   .carousel-img {
-    // object-fit: cover;
-    width: auto;
-    height: auto;
-    min-height: 30dvh;
-    max-height: 70dvh;
-    min-width: 30rem;
-    max-width: 130rem;
-    margin-bottom: 0.5rem;
+    width: auto !important;
+    max-width: 72vw;
+    object-fit: contain;
+    display: block;
+    filter: grayscale(0.28) contrast(1.03);
+    transition:
+      filter 0.4s var(--ease-editorial),
+      transform 0.65s var(--ease-editorial);
+  }
 
-    @include respond(mds) {
-      max-height: 50dvh;
-      max-width: 100rem;
+  &__meta {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    padding: 0 0.2rem;
+  }
+
+  &__caption {
+    font-size: 1.22rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    transition: color 0.25s ease;
+  }
+
+  &__num {
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.02rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+    transition: color 0.25s ease;
+  }
+
+  &:hover {
+    .carousel-card__media {
+      border-color: rgba(124, 240, 30, 0.6);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+    }
+
+    .carousel-img {
+      filter: grayscale(0) contrast(1.02);
+      transform: scale(1.035);
+    }
+
+    .carousel-card__caption {
+      color: var(--ink);
+    }
+
+    .carousel-card__num {
+      color: var(--volt);
     }
   }
 }
 
-@keyframes move {
-  from {
-    translate: 0;
+/* Fullscreen Lightbox Modal */
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(9, 9, 11, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: grid;
+  place-items: center;
+  padding: 2.4rem;
+
+  &__dialog {
+    width: 100%;
+    max-width: 96rem;
+    border-radius: 1.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #0e0e11;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
   }
-  to {
-    translate: -50%;
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.6rem 2.2rem;
+    border-bottom: 1px solid var(--obsidian-border);
+  }
+
+  &__count {
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.18rem;
+    letter-spacing: 0.08em;
+    color: var(--volt);
+  }
+
+  &__close {
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink);
+    font-size: 2rem;
+    display: grid;
+    place-items: center;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      background: var(--volt);
+      border-color: var(--volt);
+      color: #09090b;
+    }
+  }
+
+  &__stage {
+    background: #050506;
+    padding: 2rem;
+  }
+
+  &__stage-frame {
+    position: relative;
+    width: 100%;
+    height: min(64vh, 58rem);
+
+    img {
+      border-radius: 0.8rem;
+    }
+  }
+
+  &__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.6rem 2.2rem;
+    border-top: 1px solid var(--obsidian-border);
+  }
+
+  &__caption {
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  &__nav {
+    display: flex;
+    gap: 0.9rem;
+
+    button {
+      width: 4rem;
+      height: 4rem;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #141418;
+      color: var(--ink);
+      font-size: 1.6rem;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+      &:hover {
+        background: var(--volt);
+        border-color: var(--volt);
+        color: #09090b;
+      }
+    }
   }
 }

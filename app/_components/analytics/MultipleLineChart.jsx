@@ -18,10 +18,10 @@ function MultipleLineChart() {
   const dashboard = useDashboard();
   const isDark = dashboard?.theme === "dark";
 
-  // Strict Monochrome + 1 Accent palette
+  // Strict Monochrome + Studio Green Accent palette
   const colors = {
     visitors: isDark ? "#fafafa" : "#09090b",
-    leads: isDark ? "#d9933f" : "#c27829",
+    leads: isDark ? "#7cf01e" : "#1a9e1c",
     projects: isDark ? "#52525b" : "#a1a1aa",
     grid: isDark ? "#1e1e23" : "#ececef",
     axis: isDark ? "#71717a" : "#71717a",

@@ -22,6 +22,10 @@ function DashboardProductCard({ product }) {
               src={product.thumbnail}
               width={160}
               height={106}
+              unoptimized={
+                typeof product.thumbnail === "string" &&
+                product.thumbnail.includes("res.cloudinary.com")
+              }
             />
           ) : (
             <div className="project-cell__placeholder">

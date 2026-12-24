@@ -16,7 +16,7 @@ export default function VisitorsChart({ data }) {
   const dashboard = useDashboard();
   const isDark = dashboard?.theme === "dark";
 
-  const strokeColor = isDark ? "#d9933f" : "#c27829";
+  const strokeColor = isDark ? "#7cf01e" : "#1a9e1c";
   const gridColor = isDark ? "#1e1e23" : "#ececef";
   const axisColor = "#71717a";
   const tooltipBg = isDark ? "#18181c" : "#09090b";

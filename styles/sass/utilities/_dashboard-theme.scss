@@ -28,11 +28,11 @@
   --dash-text-secondary: #52525b;
   --dash-text-muted: #71717a;
 
-  // Single restrained studio accent (warm bronze/amber echoing portfolio brand)
-  --dash-accent: #c27829;
-  --dash-accent-hover: #a6641f;
+  // Single unified studio green accent (deep emerald for WCAG contrast on light surfaces)
+  --dash-accent: #1a9e1c;
+  --dash-accent-hover: #148016;
   --dash-accent-text: #ffffff;
-  --dash-accent-soft: rgba(194, 120, 41, 0.1);
+  --dash-accent-soft: rgba(26, 158, 28, 0.1);
 
   // Primary inverted action (Black in light mode, White in dark mode)
   --dash-primary-bg: #09090b;
@@ -59,10 +59,10 @@
   --dash-status-published-text: #166534;
   --dash-status-draft-bg: #f4f4f5;
   --dash-status-draft-text: #52525b;
-  --dash-status-featured-bg: rgba(194, 120, 41, 0.12);
-  --dash-status-featured-text: #9a5b18;
-  --dash-status-new-bg: rgba(194, 120, 41, 0.12);
-  --dash-status-new-text: #9a5b18;
+  --dash-status-featured-bg: rgba(26, 158, 28, 0.11);
+  --dash-status-featured-text: #15803d;
+  --dash-status-new-bg: rgba(26, 158, 28, 0.11);
+  --dash-status-new-text: #15803d;
   --dash-status-contacted-bg: #f4f4f5;
   --dash-status-contacted-text: #27272a;
   --dash-status-converted-bg: #f0fdf4;
@@ -74,7 +74,7 @@
 
   // Charts
   --dash-chart-primary: #09090b;
-  --dash-chart-secondary: #c27829;
+  --dash-chart-secondary: #1a9e1c;
   --dash-chart-tertiary: #71717a;
   --dash-chart-grid: #ececef;
   --dash-tooltip-bg: #09090b;
@@ -119,10 +119,10 @@
   --dash-text-secondary: #a1a1aa;
   --dash-text-muted: #71717a;
 
-  --dash-accent: #d9933f;
-  --dash-accent-hover: #e6a454;
+  --dash-accent: #7cf01e;
+  --dash-accent-hover: #8ff538;
   --dash-accent-text: #09090b;
-  --dash-accent-soft: rgba(217, 147, 63, 0.14);
+  --dash-accent-soft: rgba(124, 240, 30, 0.12);
 
   --dash-primary-bg: #fafafa;
   --dash-primary-hover: #e4e4e7;
@@ -145,10 +145,10 @@
   --dash-status-published-text: #4ade80;
   --dash-status-draft-bg: #1c1c21;
   --dash-status-draft-text: #a1a1aa;
-  --dash-status-featured-bg: rgba(217, 147, 63, 0.14);
-  --dash-status-featured-text: #e6a454;
-  --dash-status-new-bg: rgba(217, 147, 63, 0.14);
-  --dash-status-new-text: #e6a454;
+  --dash-status-featured-bg: rgba(124, 240, 30, 0.13);
+  --dash-status-featured-text: #7cf01e;
+  --dash-status-new-bg: rgba(124, 240, 30, 0.13);
+  --dash-status-new-text: #7cf01e;
   --dash-status-contacted-bg: #1c1c21;
   --dash-status-contacted-text: #d4d4d8;
   --dash-status-converted-bg: rgba(34, 197, 94, 0.12);
@@ -158,7 +158,7 @@
   --dash-icon-text: #d4d4d8;
 
   --dash-chart-primary: #fafafa;
-  --dash-chart-secondary: #d9933f;
+  --dash-chart-secondary: #7cf01e;
   --dash-chart-tertiary: #71717a;
   --dash-chart-grid: #1e1e23;
   --dash-tooltip-bg: #18181c;

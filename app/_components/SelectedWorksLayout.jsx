@@ -1,15 +1,9 @@
-import WorkCard from "./WorkCard";
 import { getHomepageProjects } from "../_lib/projectsAPI";
+import SelectedWorksShowcase from "./SelectedWorksShowcase";
 
 async function SelectedWorksLayout() {
   const projects = await getHomepageProjects();
-  return (
-    <div className="selected-works">
-      {projects.map((project) => (
-        <WorkCard key={project.id} project={project} />
-      ))}
-    </div>
-  );
+  return <SelectedWorksShowcase projects={projects} />;
 }
 
 export default SelectedWorksLayout;

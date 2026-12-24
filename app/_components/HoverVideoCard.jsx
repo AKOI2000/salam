@@ -1,21 +1,28 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { useMotionPreference } from "@/app/context/MotionContext";
 
 function HoverVideoCard({ thumbnail, video, alt, title, excerpt }) {
   const videoRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
+  const { motionPaused } = useMotionPreference();
 
   const words = excerpt ? excerpt.trim().split(/\s+/) : [];
-
   const displayExcerpt =
     words.length > 30 ? `${words.slice(0, 30).join(" ")}...` : excerpt;
 
+  useEffect(() => {
+    if (motionPaused && videoRef.current) {
+      videoRef.current.pause();
+    }
+  }, [motionPaused]);
+
   const handleMouseEnter = async () => {
     setIsHovered(true);
-    if (!video || !videoRef.current) return;
+    if (!video || !videoRef.current || motionPaused) return;
     try {
       await videoRef.current.play();
     } catch (error) {
@@ -44,10 +51,14 @@ function HoverVideoCard({ thumbnail, video, alt, title, excerpt }) {
           <Image
             src={thumbnail}
             alt={alt || title || "Project thumbnail"}
-            width={800}
+            width={900}
             height={600}
             sizes="(max-width: 768px) 100vw, 50vw"
-            className={isHovered && videoReady ? "hidden" : ""}
+            unoptimized={
+              typeof thumbnail === "string" &&
+              thumbnail.includes("res.cloudinary.com")
+            }
+            className={isHovered && videoReady && !motionPaused ? "hidden" : ""}
           />
         )}
 
@@ -60,7 +71,7 @@ function HoverVideoCard({ thumbnail, video, alt, title, excerpt }) {
             playsInline
             preload="none"
             onCanPlay={() => setVideoReady(true)}
-            className={isHovered && videoReady ? "visible" : ""}
+            className={isHovered && videoReady && !motionPaused ? "visible" : ""}
           />
         )}
 

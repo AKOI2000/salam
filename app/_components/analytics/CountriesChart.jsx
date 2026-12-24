@@ -24,7 +24,7 @@ export default function CountriesChart({ data }) {
 
   const barColors = isDark
     ? [
-        "#d9933f",
+        "#7cf01e",
         "#e4e4e7",
         "#a1a1aa",
         "#71717a",

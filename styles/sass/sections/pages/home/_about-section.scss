@@ -1,18 +1,274 @@
-.about-section {
-  margin-left: auto;
-  max-width: 80rem;
-  .section-heading {
-    h3 {
-      text-align: right;
+// Scroll-Scrubbed Kinetic About Manifesto + Sculptural Portrait Split + Clean Brands Marquee
+
+.home-about {
+  display: flex;
+  flex-direction: column;
+  gap: 8rem;
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 5.6rem;
+  }
+
+  &__statement {
+    font-size: clamp(3rem, 4.3vw, 5.6rem);
+    font-weight: 500;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    max-width: 112rem;
+
+    .green-highlight {
+      display: inline-block;
+      background: var(--volt);
+      color: #09090b;
+      padding: 0 1.1rem 0.1rem;
+      border-radius: 0.65rem;
+      font-weight: 600;
     }
   }
 
-  h6 {
-    font-weight: 100;
-    // text-align: right;
+  &__token {
+    display: inline;
   }
 
-  a {
-    margin-top: 3rem;
+  &__word {
+    display: inline-block;
+    will-change: opacity;
   }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 32rem minmax(0, 1fr);
+    gap: 6.4rem;
+    align-items: start;
+
+    @include respond(lg) {
+      grid-template-columns: 26rem minmax(0, 1fr);
+      gap: 4.4rem;
+    }
+
+    @include respond(md) {
+      grid-template-columns: 1fr;
+      gap: 3.6rem;
+    }
+  }
+
+  &__portrait-col {
+    will-change: transform;
+  }
+
+  &__portrait-card {
+    border-radius: 1.6rem;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--obsidian-card);
+  }
+
+  &__portrait-media {
+    aspect-ratio: 4 / 4.4;
+    overflow: hidden;
+    background: #101013;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: grayscale(1) contrast(1.08);
+      transition: transform 0.6s var(--ease-editorial), filter 0.4s ease;
+    }
+
+    &:hover img {
+      transform: scale(1.03);
+      filter: grayscale(0.2) contrast(1.05);
+    }
+  }
+
+  &__portrait-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.6rem;
+    border-top: 1px solid var(--obsidian-border);
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+
+    span:last-child {
+      color: var(--volt);
+    }
+  }
+
+  &__bio-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.2rem;
+    max-width: 60rem;
+    padding-top: 0.8rem;
+  }
+
+  &__bio {
+    font-size: clamp(1.65rem, 1.5vw, 1.9rem);
+    line-height: 1.62;
+    color: var(--ink);
+    font-weight: 400;
+
+    &--secondary {
+      font-size: 1.55rem;
+      color: var(--ink-2);
+    }
+  }
+
+  &__stats {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    padding: 2.4rem 0;
+    margin: 0.6rem 0 0.4rem;
+    border-top: 1px solid var(--obsidian-border);
+    border-bottom: 1px solid var(--obsidian-border);
+
+    @include respond(sm) {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+  }
+
+  &__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  &__stat-val {
+    font-size: clamp(2.4rem, 3vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  &__stat-label {
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.08rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+}
+
+/* =========================
+   MONOCHROME BRAND MARQUEE
+========================= */
+
+@keyframes brandScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.brand-marquee {
+  display: flex;
+  flex-direction: column;
+  gap: 2.8rem;
+  padding-top: 4.4rem;
+  border-top: 1px solid var(--obsidian-border);
+
+  &__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-family: var(--font-monument-mono), monospace;
+    font-size: 1.15rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-2);
+  }
+
+  &__dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: var(--volt);
+    flex-shrink: 0;
+  }
+
+  &__viewport {
+    position: relative;
+    overflow: hidden;
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 10%,
+      #000 90%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 10%,
+      #000 90%,
+      transparent 100%
+    );
+
+    &:hover .brand-marquee__track {
+      animation-play-state: paused;
+    }
+  }
+
+  &__track {
+    display: flex;
+    width: max-content;
+    animation: brandScroll 34s linear infinite;
+  }
+
+  &__group {
+    display: flex;
+    align-items: center;
+    gap: 5.6rem;
+    padding-right: 5.6rem;
+  }
+
+  &__item {
+    flex-shrink: 0;
+    height: 3.8rem;
+    display: flex;
+    align-items: center;
+    opacity: 0.58;
+    transition: opacity 0.25s ease, transform 0.25s var(--ease-snappy);
+
+    &:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    img {
+      height: 100%;
+      width: auto;
+      max-width: 12.4rem;
+      object-fit: contain;
+    }
+
+    &.is-invert img {
+      filter: grayscale(1) brightness(0) invert(1);
+    }
+
+    &.is-badge img {
+      filter: grayscale(1) contrast(1.12);
+      border-radius: 0.4rem;
+    }
+  }
+}
+
+.about-section {
+  margin-left: auto;
+  max-width: 80rem;
 }

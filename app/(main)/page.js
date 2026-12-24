@@ -15,11 +15,11 @@ export const metadata = {
 
 export default function Home() {
   return (
-    <>
+    <div className="home-canvas">
       <Hero />
       <SelectedWorks />
       <AboutSection />
       <Testimonial />
-    </>
+    </div>
   );
 }
