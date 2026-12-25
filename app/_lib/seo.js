@@ -9,6 +9,13 @@ export const SITE_URL = "https://www.moosalam.com";
 export const CONTACT_EMAIL = "abdulsalammohammed676@gmail.com";
 export const CONTACT_PHONE = "+2348162074132";
 
+export const DEFAULT_OG_IMAGE = {
+  url: `${SITE_URL}/og-image.jpg`,
+  width: 1200,
+  height: 630,
+  alt: "Mo Salam (Mohammed Abdulsalam) — Motion Designer & Visual Director",
+};
+
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const SERVICE_ID = `${SITE_URL}/#service`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;

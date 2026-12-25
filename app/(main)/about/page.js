@@ -1,7 +1,12 @@
 import AboutHero from "@/app/_sections/AboutHero";
 import AboutServices from "@/app/_sections/AboutServices";
 import Carousel from "@/app/_components/Carousel";
-import { SITE_URL, buildAboutGraph, serializeJsonLd } from "@/app/_lib/seo";
+import {
+  SITE_URL,
+  DEFAULT_OG_IMAGE,
+  buildAboutGraph,
+  serializeJsonLd,
+} from "@/app/_lib/seo";
 
 export const metadata = {
   title: "About",
@@ -15,6 +20,14 @@ export const metadata = {
     title: "About Mo Salam — Motion Designer & Visual Director",
     description:
       "Story, creative gallery, and motion design services by Mohammed Abdulsalam (Mo Salam) — Lagos, Nigeria & worldwide.",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Mo Salam — Motion Designer & Visual Director",
+    description:
+      "Story, creative gallery, and motion design services by Mohammed Abdulsalam (Mo Salam) — Lagos, Nigeria & worldwide.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 

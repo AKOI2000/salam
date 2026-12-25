@@ -2,6 +2,7 @@ import WorksHero from "@/app/_sections/WorksHero";
 import { getPublishedProjects } from "@/app/_lib/projectsAPI";
 import {
   SITE_URL,
+  DEFAULT_OG_IMAGE,
   buildPortfolioGraph,
   serializeJsonLd,
 } from "@/app/_lib/seo";
@@ -18,6 +19,14 @@ export const metadata = {
     title: "Selected Motion Design Works | Mo Salam",
     description:
       "Case studies and brand films directed by Mo Salam (Mohammed Abdulsalam).",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Selected Motion Design Works | Mo Salam",
+    description:
+      "Case studies and brand films directed by Mo Salam (Mohammed Abdulsalam).",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 

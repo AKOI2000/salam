@@ -8,6 +8,7 @@ import { getProjectBySlug, getPublishedProjects } from "@/app/_lib/projectsAPI";
 import { getOptimizedCloudinaryImage } from "@/app/_lib/cloudinaryMedia";
 import {
   SITE_URL,
+  DEFAULT_OG_IMAGE,
   buildCaseStudyGraph,
   serializeJsonLd,
 } from "@/app/_lib/seo";
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }) {
   }
 
   const canonicalUrl = `${SITE_URL}/portfolio/${slug}`;
-  const rawOg = project.coverImage ?? project.thumbnail ?? "/Salam.png";
+  const rawOg = project.coverImage ?? project.thumbnail ?? DEFAULT_OG_IMAGE.url;
   const ogImage = getOptimizedCloudinaryImage(rawOg, { width: 1200 });
   const description =
     project.excerpt ||

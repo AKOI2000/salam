@@ -3,7 +3,12 @@ import localFont from "next/font/local";
 import "@/app/globals.css";
 import "@/app/index.css";
 import { ViewTransitions } from "next-view-transitions";
-import { SITE_URL, buildRootGraph, serializeJsonLd } from "@/app/_lib/seo";
+import {
+  SITE_URL,
+  DEFAULT_OG_IMAGE,
+  buildRootGraph,
+  serializeJsonLd,
+} from "@/app/_lib/seo";
 
 const monumentGrotesk = localFont({
   variable: "--font-monument-grotesk",
@@ -97,6 +102,7 @@ export const metadata = {
     description:
       "Lagos-based motion designer and visual director creating brand films, kinetic identities, and launch visuals for Visa, Airtel, Lush, and ambitious teams worldwide.",
     url: SITE_URL,
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
@@ -104,6 +110,7 @@ export const metadata = {
     title: "Mo Salam — Motion Designer & Visual Director",
     description:
       "Brand films, kinetic identities, and launch visuals by Mo Salam (Mohammed Abdulsalam) — Lagos, Nigeria & worldwide.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
   robots: {
     index: true,

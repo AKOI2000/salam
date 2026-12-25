@@ -25,7 +25,7 @@ function MetaDataForm({ params, metadata, id }) {
     ? metadata.tools.join(", ")
     : "";
 
-  const previewLabel = formatTimeline(timelineInput);
+  const previewLabel = formatTimeline(timelineInput, { fallback: null });
 
   function handleTimelineChange(e) {
     // Strip any non-digit characters (supports paste sanitization too)
