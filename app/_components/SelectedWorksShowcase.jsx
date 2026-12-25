@@ -1,26 +1,33 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import { Link } from "next-view-transitions";
 import { motion, useScroll, useTransform } from "motion/react";
 import HoverVideoCard from "./HoverVideoCard";
 import { useMotionPreference } from "@/app/context/MotionContext";
+import { useInViewVideo } from "@/app/_hooks/useInViewVideo";
+import {
+  getOptimizedCloudinaryImage,
+  getOptimizedCloudinaryVideo,
+  getCloudinaryVideoPoster,
+} from "@/app/_lib/cloudinaryMedia";
+import { formatTimeline } from "@/app/_lib/formatTimeline";
 
 const EASE = [0.22, 1, 0.36, 1];
-
-function formatTimeline(timeline) {
-  if (!timeline) return null;
-  const trimmed = String(timeline).trim();
-  if (!trimmed) return null;
-  return /^\d+(\s*[-–]\s*\d+)?$/.test(trimmed) ? `${trimmed} weeks` : trimmed;
-}
 
 function LeadCinemaFeature({ project }) {
   const stageRef = useRef(null);
   const videoRef = useRef(null);
   const { motionPaused } = useMotionPreference();
-  const stageImage = project.coverImage || project.thumbnail;
+  const rawImage = project.coverImage || project.thumbnail;
+  const stageImage = getOptimizedCloudinaryImage(rawImage, { width: 1600 });
+  const stageVideo = getOptimizedCloudinaryVideo(project.previewVideoUrl, {
+    tier: "preview",
+  });
+  const stagePoster =
+    getOptimizedCloudinaryImage(project.thumbnail, { width: 1400 }) ||
+    getCloudinaryVideoPoster(project.previewVideoUrl, { width: 1200 });
 
   const { scrollYProgress } = useScroll({
     target: stageRef,
@@ -29,15 +36,10 @@ function LeadCinemaFeature({ project }) {
 
   const stageScale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
 
-  useEffect(() => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    if (motionPaused) {
-      vid.pause();
-    } else {
-      vid.play().catch(() => {});
-    }
-  }, [motionPaused]);
+  useInViewVideo(videoRef, {
+    enabled: Boolean(stageVideo),
+    paused: motionPaused,
+  });
 
   const metaItems = [
     { label: "Client", value: project.metadata?.client },
@@ -70,15 +72,16 @@ function LeadCinemaFeature({ project }) {
             </span>
           </div>
 
-          {project.previewVideoUrl ? (
+          {stageVideo ? (
             <video
               ref={videoRef}
-              src={project.previewVideoUrl}
-              poster={project.thumbnail || undefined}
+              src={stageVideo}
+              poster={stagePoster || undefined}
               autoPlay={!motionPaused}
               muted
               loop
               playsInline
+              preload="metadata"
             />
           ) : stageImage ? (
             <Image

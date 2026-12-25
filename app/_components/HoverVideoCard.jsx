@@ -3,12 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useMotionPreference } from "@/app/context/MotionContext";
+import {
+  getOptimizedCloudinaryImage,
+  getOptimizedCloudinaryVideo,
+} from "@/app/_lib/cloudinaryMedia";
 
 function HoverVideoCard({ thumbnail, video, alt, title, excerpt }) {
   const videoRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   const { motionPaused } = useMotionPreference();
+
+  const optimizedThumb = getOptimizedCloudinaryImage(thumbnail, { width: 1000 });
+  const optimizedVideo = getOptimizedCloudinaryVideo(video, { tier: "preview" });
 
   const words = excerpt ? excerpt.trim().split(/\s+/) : [];
   const displayExcerpt =
@@ -47,25 +54,25 @@ function HoverVideoCard({ thumbnail, video, alt, title, excerpt }) {
       onMouseLeave={handleMouseLeave}
     >
       <div className="work-img-box__ratio">
-        {thumbnail && (
+        {optimizedThumb && (
           <Image
-            src={thumbnail}
+            src={optimizedThumb}
             alt={alt || title || "Project thumbnail"}
             width={900}
             height={600}
             sizes="(max-width: 768px) 100vw, 50vw"
             unoptimized={
-              typeof thumbnail === "string" &&
-              thumbnail.includes("res.cloudinary.com")
+              typeof optimizedThumb === "string" &&
+              optimizedThumb.includes("res.cloudinary.com")
             }
             className={isHovered && videoReady && !motionPaused ? "hidden" : ""}
           />
         )}
 
-        {video && (
+        {optimizedVideo && (
           <video
             ref={videoRef}
-            src={video}
+            src={optimizedVideo}
             muted
             loop
             playsInline

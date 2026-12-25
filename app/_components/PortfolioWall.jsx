@@ -1,20 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { Link } from "next-view-transitions";
 import { motion, AnimatePresence } from "motion/react";
 import { useMotionPreference } from "@/app/context/MotionContext";
+import { useInViewVideo } from "@/app/_hooks/useInViewVideo";
+import {
+  getOptimizedCloudinaryImage,
+  getOptimizedCloudinaryVideo,
+  getCloudinaryVideoPoster,
+} from "@/app/_lib/cloudinaryMedia";
+import { formatTimeline } from "@/app/_lib/formatTimeline";
 
 const EASE = [0.22, 1, 0.36, 1];
-
-function formatTimeline(timeline) {
-  if (!timeline) return "—";
-  const trimmed = String(timeline).trim();
-  if (!trimmed) return "—";
-  if (trimmed === "1") return "1 wk";
-  return /^\d+(\s*[-–]\s*\d+)?$/.test(trimmed) ? `${trimmed} wks` : trimmed;
-}
 
 function BentoTile({ project, index, slotClass }) {
   const videoRef = useRef(null);
@@ -23,19 +22,22 @@ function BentoTile({ project, index, slotClass }) {
   const { motionPaused } = useMotionPreference();
 
   const isLead = index === 0;
-  const imgSrc = project.thumbnail || project.coverImage;
+  const rawImg = project.thumbnail || project.coverImage;
+  const imgSrc = getOptimizedCloudinaryImage(rawImg, {
+    width: isLead ? 1400 : 1000,
+  });
+  const videoSrc = getOptimizedCloudinaryVideo(project.previewVideoUrl, {
+    tier: "preview",
+  });
+  const videoPoster =
+    imgSrc || getCloudinaryVideoPoster(project.previewVideoUrl, { width: 1000 });
   const isCloudinary =
     typeof imgSrc === "string" && imgSrc.includes("res.cloudinary.com");
 
-  useEffect(() => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    if (motionPaused) {
-      vid.pause();
-    } else if (isLead) {
-      vid.play().catch(() => {});
-    }
-  }, [motionPaused, isLead]);
+  useInViewVideo(videoRef, {
+    enabled: isLead && Boolean(videoSrc),
+    paused: motionPaused,
+  });
 
   const handleEnter = async () => {
     setHovered(true);
@@ -95,16 +97,16 @@ function BentoTile({ project, index, slotClass }) {
             />
           )}
 
-          {project.previewVideoUrl && (
+          {videoSrc && (
             <video
               ref={videoRef}
-              src={project.previewVideoUrl}
-              poster={imgSrc || undefined}
+              src={videoSrc}
+              poster={videoPoster || undefined}
               autoPlay={isLead && !motionPaused}
               muted
               loop
               playsInline
-              preload={isLead ? "auto" : "metadata"}
+              preload={isLead ? "metadata" : "none"}
               onCanPlay={() => setVideoReady(true)}
               className={`bento-tile__video ${showVideo ? "is-visible" : ""}`}
             />
@@ -256,7 +258,7 @@ export default function PortfolioWall({ projects = [] }) {
                   {project.metadata?.role || "Motion Designer"}
                 </span>
                 <span className="works-index__meta">
-                  {formatTimeline(project.metadata?.timeline)}
+                  {formatTimeline(project.metadata?.timeline, { fallback: "—" })}
                 </span>
                 <span className="works-index__arrow" aria-hidden="true">
                   ↗

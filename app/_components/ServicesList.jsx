@@ -9,14 +9,14 @@ const SERVICES = [
   {
     num: "01",
     title: "MOTION DESIGN",
-    footnote: "Complete motion solution from 0 to 100%",
+    footnote: "End-to-end commercial motion from concept to final render",
     paragraphs: [
-      "Building dynamic brand films, product explainers, and kinetic typography tailored to real campaign goals and audience attention.",
-      "Every cut, easing curve, and sound hit is choreographed so your message lands with clarity across broadcast, web, and social feeds.",
+      "I craft 60-second product explainers, pan-African social campaigns, and kinetic typography built to hold attention from frame one.",
+      "Every cut, easing curve, and sound hit is timed so your message lands cleanly across broadcast, web, and vertical social feeds.",
     ],
     deliverables: [
       "Brand Films",
-      "Explainer Videos",
+      "60s Explainers",
       "Kinetic Typography",
       "Social Launch Cutdowns",
     ],
@@ -24,10 +24,10 @@ const SERVICES = [
   {
     num: "02",
     title: "BRAND ANIMATION",
-    footnote: "Living visual systems engineered to scale",
+    footnote: "Living identity systems engineered to scale",
     paragraphs: [
-      "Translating static brand identities into living motion languages—logo animations, transition systems, and bespoke broadcast packages.",
-      "Delivered with reusable motion rules and modular templates so your internal team can ship consistently at speed.",
+      "I translate static brand identities into cohesive motion languages—bespoke logo stings, transition rules, and modular broadcast packages.",
+      "Delivered with reusable motion guidelines and templates so your marketing team can ship consistently at speed.",
     ],
     deliverables: [
       "Logo Stings",
@@ -41,8 +41,8 @@ const SERVICES = [
     title: "3D & VISUAL SYSTEMS",
     footnote: "Tactile depth, lighting & commercial CGI",
     paragraphs: [
-      "Sculptural 3D product reveals, stylized simulations, and tactile lighting studies designed to make launches stop the scroll.",
-      "Blending clean industrial materiality with bold art direction for unmistakable campaign presence.",
+      "Sculptural 3D product reveals, stylized loops, and campaign visuals engineered to give launches unmistakable screen presence.",
+      "Combining industrial lighting and bold art direction so products feel tangible before they ever hit shelves.",
     ],
     deliverables: [
       "3D Product Reveals",
@@ -54,16 +54,16 @@ const SERVICES = [
   {
     num: "04",
     title: "CREATIVE DIRECTION",
-    footnote: "Concept, styleframes & final finishing",
+    footnote: "Concept, styleframes & edit supervision",
     paragraphs: [
-      "Partnering directly with agencies, marketing leads, and founders from rough concept to final master delivery.",
-      "Includes narrative treatment, storyboards, styleframes, edit supervision, and multi-format delivery optimization.",
+      "I partner directly with agencies, marketing leads, and founders from rough brief to final master delivery.",
+      "Covering narrative treatment, storyboards, styleframes, edit supervision, and multi-ratio rollout across 16:9, 4:5, and 9:16 formats.",
     ],
     deliverables: [
       "Storyboards",
       "Styleframes",
       "Edit Direction",
-      "Campaign Rollout",
+      "Multi-Format Rollout",
     ],
   },
 ];

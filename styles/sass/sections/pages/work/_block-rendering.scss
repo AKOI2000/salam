@@ -243,12 +243,35 @@
     }
   }
 
-  // Full 100% Width + Natural Height (ZERO 16:9 forced cropping, ZERO 100vh squeeze!)
+  // Full 100% Width + Natural Height by default (widescreen desktop, bento cells, & mobile portrait)
   &__video {
     display: block;
     width: 100% !important;
     height: auto !important;
     object-fit: contain;
+  }
+
+  // Standalone vertical/portrait videos on landscape desktop/laptop screens:
+  // cap height cleanly at 86svh while keeping natural aspect ratio centered (mobile stays 100% width!)
+  @media (min-width: 769px) and (orientation: landscape) {
+    .block-video--single &.is-vertical:not(.is-fullscreen) {
+      display: flex;
+      justify-content: center;
+
+      .studio-player__stage {
+        width: auto;
+        max-width: 100%;
+        display: inline-flex;
+        justify-content: center;
+      }
+
+      .studio-player__video {
+        width: auto !important;
+        max-width: 100%;
+        height: auto !important;
+        max-height: 86svh;
+      }
+    }
   }
 
   &.is-fullscreen {

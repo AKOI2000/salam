@@ -1,9 +1,9 @@
-// app/layout.jsx
+// app/layout.js
 import localFont from "next/font/local";
-import Script from "next/script";
 import "@/app/globals.css";
 import "@/app/index.css";
 import { ViewTransitions } from "next-view-transitions";
+import { SITE_URL, buildRootGraph, serializeJsonLd } from "@/app/_lib/seo";
 
 const monumentGrotesk = localFont({
   variable: "--font-monument-grotesk",
@@ -61,77 +61,66 @@ const monumentMono = localFont({
   ],
 });
 
-const businessSchema = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Salam",
-  image: "https://www.moosalam.com/Salam.png",
-  url: "https://www.moosalam.com",
-  telephone: "+2348162074132",
-  description:
-    "Mohammed AbdulSalam is a motion designer and creative professional creating brand motion, animation, graphic design, and digital experiences for businesses and modern brands.",
-  areaServed: "Worldwide",
-  sameAs: [
-    "https://www.instagram.com/og.salam/",
-    "https://x.com/mo_abdulsalam1",
-    "https://www.linkedin.com/in/abdulsalam-mohammed-06084a174/",
-    "https://www.behance.net/abdulsamohamme2",
-  ],
-  priceRange: "$$",
-  founder: {
-    "@type": "Person",
-    name: "Salam",
-    jobTitle: "Motion Designer",
-  },
-};
-
 export const metadata = {
-  metadataBase: new URL("https://www.moosalam.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Salam | Motion Designer",
-    template: "%s | Salam",
+    default: "Mo Salam — Motion Designer & Visual Director",
+    template: "%s | Mo Salam",
   },
   description:
-    "Salam is a motion designer creating cinematic brand stories, digital experiences, and visuals that move audiences.",
+    "Portfolio of Mo Salam (Mohammed Abdulsalam), a Lagos-based motion designer and visual director crafting brand films, kinetic identities, 3D visuals, and launch campaigns for Visa, Coca-Cola, Hennessy, Airtel, GTCO, and Lush.",
+  applicationName: "Mo Salam",
+  authors: [{ name: "Mohammed Abdulsalam (Mo Salam)", url: SITE_URL }],
+  creator: "Mohammed Abdulsalam (Mo Salam)",
+  publisher: "Mo Salam",
   keywords: [
-    "motion designer",
-    "brand animation",
-    "graphic design",
-    "web design",
-    "creative direction",
-    "Salam",
+    "Mo Salam",
+    "Mohammed Abdulsalam",
+    "Motion Designer Lagos",
+    "Motion Designer Nigeria",
+    "Visual Director",
+    "Brand Animation",
+    "Kinetic Typography",
+    "Explainer Videos",
+    "3D Motion Graphics",
+    "After Effects Motion Designer",
+    "Creative Direction",
   ],
+  alternates: {
+    canonical: SITE_URL,
+  },
   openGraph: {
-    siteName: "Mohammed AbdulSalam",
+    siteName: "Mo Salam",
     type: "website",
     locale: "en_US",
-    title: "Salam | Motion Designer",
+    title: "Mo Salam — Motion Designer & Visual Director",
     description:
-      "Salam creates motion-first brand experiences, digital visuals, and design systems for modern businesses.",
-    url: "https://www.moosalam.com",
-    images: [
-      {
-        url: "/Salam.png",
-        width: 1200,
-        height: 630,
-        alt: "Salam logo",
-      },
-    ],
+      "Lagos-based motion designer and visual director creating brand films, kinetic identities, and launch visuals for Visa, Airtel, Lush, and ambitious teams worldwide.",
+    url: SITE_URL,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Salam | Motion Designer",
+    creator: "@mo_abdulsalam1",
+    title: "Mo Salam — Motion Designer & Visual Director",
     description:
-      "Salam creates motion-first brand experiences, digital visuals, and design systems for modern businesses.",
-    images: ["/Salam.png"],
+      "Brand films, kinetic identities, and launch visuals by Mo Salam (Mohammed Abdulsalam) — Lagos, Nigeria & worldwide.",
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
 export default function RootLayout({ children }) {
+  const rootGraph = buildRootGraph();
+
   return (
     <html
       lang="en"
@@ -139,18 +128,23 @@ export default function RootLayout({ children }) {
       data-scroll-behavior="smooth"
     >
       <head>
-        <meta name="google-site-verification" content="RKvnBxKGROf5oLtHyvyie-KgqNww05sodY3Z7d7zQ7w" />
+        <meta
+          name="google-site-verification"
+          content="RKvnBxKGROf5oLtHyvyie-KgqNww05sodY3Z7d7zQ7w"
+        />
+        <link
+          rel="preconnect"
+          href="https://res.cloudinary.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(rootGraph) }}
+        />
       </head>
       <body>
-        <Script
-          id="business-schema"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }}
-        />
-
-        <ViewTransitions>
-          {children}
-        </ViewTransitions>
+        <ViewTransitions>{children}</ViewTransitions>
       </body>
     </html>
   );

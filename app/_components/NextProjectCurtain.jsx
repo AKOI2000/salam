@@ -1,10 +1,16 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import { Link } from "next-view-transitions";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useMotionPreference } from "@/app/context/MotionContext";
+import { useInViewVideo } from "@/app/_hooks/useInViewVideo";
+import {
+  getOptimizedCloudinaryImage,
+  getOptimizedCloudinaryVideo,
+  getCloudinaryVideoPoster,
+} from "@/app/_lib/cloudinaryMedia";
 
 export default function NextProjectCurtain({
   project,
@@ -22,19 +28,22 @@ export default function NextProjectCurtain({
 
   const mediaScale = useTransform(scrollYProgress, [0, 1], [1.1, 1]);
 
-  useEffect(() => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    if (motionPaused) {
-      vid.pause();
-    } else {
-      vid.play().catch(() => {});
-    }
-  }, [motionPaused]);
+  const rawMediaImg = project?.coverImage || project?.thumbnail;
+  const mediaImg = getOptimizedCloudinaryImage(rawMediaImg, { width: 1600 });
+  const curtainVideo = getOptimizedCloudinaryVideo(project?.previewVideoUrl, {
+    tier: "preview",
+  });
+  const curtainPoster =
+    mediaImg ||
+    getCloudinaryVideoPoster(project?.previewVideoUrl, { width: 1200 });
+
+  useInViewVideo(videoRef, {
+    enabled: Boolean(curtainVideo),
+    paused: motionPaused,
+  });
 
   if (!project) return null;
 
-  const mediaImg = project.coverImage || project.thumbnail;
   const isCloudinary =
     typeof mediaImg === "string" && mediaImg.includes("res.cloudinary.com");
   const role = project.metadata?.role || "Motion Design";
@@ -55,15 +64,15 @@ export default function NextProjectCurtain({
           className="cs-next-curtain__media"
           style={motionPaused ? undefined : { scale: mediaScale }}
         >
-          {project.previewVideoUrl ? (
+          {curtainVideo ? (
             <video
               ref={videoRef}
-              src={project.previewVideoUrl}
-              poster={mediaImg || undefined}
-              autoPlay={!motionPaused}
+              src={curtainVideo}
+              poster={curtainPoster || undefined}
               muted
               loop
               playsInline
+              preload="none"
             />
           ) : mediaImg ? (
             <Image

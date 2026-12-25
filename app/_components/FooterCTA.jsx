@@ -30,7 +30,7 @@ const NAV_LINKS = [
   { label: "About", href: "/about" },
 ];
 
-const CONTACT_EMAIL = "hello@moosalam.com";
+const CONTACT_EMAIL = "abdulsalammohammed676@gmail.com";
 
 function FooterCTA() {
   const {

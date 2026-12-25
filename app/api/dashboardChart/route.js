@@ -4,6 +4,7 @@ import { getProjects } from "@/app/_lib/projectsAPI";
 import { getSession } from "@/lib/session";
 import { format, parse } from "date-fns";
 import { NextResponse } from "next/server";
+import { PROD_HUMAN_FILTER } from "@/app/_lib/analyticsFilter";
 
 export async function GET() {
   try {
@@ -15,13 +16,15 @@ export async function GET() {
     const [visitors, projects, leads] = await Promise.all([
       fetchHogQL(`
       SELECT
-        formatDateTime(toStartOfMonth(timestamp), '%Y-%m') AS key, formatDateTime(toStartOfMonth(timestamp), '%b') AS month,
-        toStartOfMonth(timestamp) AS monthDate,
-        count(DISTINCT distinct_id) AS visitors
+        formatDateTime(toStartOfMonth(timestamp), '%Y-%m') AS key,
+        formatDateTime(toStartOfMonth(timestamp), '%b')    AS month,
+        toStartOfMonth(timestamp)                          AS monthDate,
+        count(DISTINCT person_id)                          AS visitors
       FROM events
       WHERE
         event = '$pageview'
         AND timestamp >= addMonths(now(), -11)
+        AND ${PROD_HUMAN_FILTER}
       GROUP BY monthDate, month
       ORDER BY monthDate ASC
     `),

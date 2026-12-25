@@ -7,6 +7,12 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { IoPlay, IoClose } from "react-icons/io5";
 import LiveClock from "../_components/LiveClock";
 import { useMotionPreference } from "@/app/context/MotionContext";
+import { useInViewVideo } from "@/app/_hooks/useInViewVideo";
+import {
+  getOptimizedCloudinaryVideo,
+  getCloudinaryVideoPoster,
+  getOptimizedCloudinaryImage,
+} from "@/app/_lib/cloudinaryMedia";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -28,16 +34,10 @@ export default function HeroClient({ featuredProject }) {
   const row1X = useTransform(scrollYProgress, [0, 1], ["0%", "-4%"]);
   const row2X = useTransform(scrollYProgress, [0, 1], ["0%", "4%"]);
 
-  useEffect(() => {
-    const inlineVid = inlineVideoRef.current;
-    if (inlineVid) {
-      if (motionPaused) {
-        inlineVid.pause();
-      } else {
-        inlineVid.play().catch(() => {});
-      }
-    }
-  }, [motionPaused]);
+  useInViewVideo(inlineVideoRef, {
+    enabled: Boolean(featuredProject?.previewVideoUrl),
+    paused: motionPaused,
+  });
 
   useEffect(() => {
     const drawerVid = drawerVideoRef.current;
@@ -49,7 +49,19 @@ export default function HeroClient({ featuredProject }) {
     }
   }, [reelOpen, motionPaused]);
 
-  const inlineMedia = featuredProject?.thumbnail || featuredProject?.coverImage;
+  const rawMedia = featuredProject?.thumbnail || featuredProject?.coverImage;
+  const inlineMedia = getOptimizedCloudinaryImage(rawMedia, { width: 1200 });
+  const capsuleVideoSrc = getOptimizedCloudinaryVideo(
+    featuredProject?.previewVideoUrl,
+    { tier: "capsule" }
+  );
+  const drawerVideoSrc = getOptimizedCloudinaryVideo(
+    featuredProject?.previewVideoUrl,
+    { tier: "showcase" }
+  );
+  const videoPoster =
+    inlineMedia ||
+    getCloudinaryVideoPoster(featuredProject?.previewVideoUrl, { width: 960 });
 
   return (
     <section ref={sectionRef} className="home-hero">
@@ -110,12 +122,13 @@ export default function HeroClient({ featuredProject }) {
                   {featuredProject.previewVideoUrl ? (
                     <video
                       ref={inlineVideoRef}
-                      src={featuredProject.previewVideoUrl}
-                      poster={inlineMedia || undefined}
+                      src={capsuleVideoSrc}
+                      poster={videoPoster || undefined}
                       autoPlay={!motionPaused}
                       muted
                       loop
                       playsInline
+                      preload="metadata"
                     />
                   ) : inlineMedia ? (
                     <Image
@@ -229,10 +242,10 @@ export default function HeroClient({ featuredProject }) {
           transition={{ duration: 0.75, delay: 0.36, ease: EASE }}
         >
           <p className="home-hero__lead">
-            Mo Salam crafts <strong>brand films</strong>,{" "}
-            <strong>kinetic identity systems</strong>, and{" "}
-            <strong>launch visuals</strong> for Visa, Airtel, Lush, and bold
-            teams worldwide.
+            I direct <strong>brand films</strong>,{" "}
+            <strong>kinetic identities</strong>, and{" "}
+            <strong>launch visuals</strong> for Visa, Airtel, Lush, and
+            ambitious teams worldwide.
           </p>
 
           <div className="home-hero__cta-cluster">
@@ -282,12 +295,13 @@ export default function HeroClient({ featuredProject }) {
                   {featuredProject.previewVideoUrl ? (
                     <video
                       ref={drawerVideoRef}
-                      src={featuredProject.previewVideoUrl}
-                      poster={inlineMedia || undefined}
+                      src={drawerVideoSrc}
+                      poster={videoPoster || undefined}
                       controls
                       muted
                       loop
                       playsInline
+                      preload="none"
                     />
                   ) : inlineMedia ? (
                     <Image

@@ -1,12 +1,5 @@
-// app/(admin)/admin/projects/[slug]/loading.jsx
-import ProjectPageSkeleton from "@/app/_components/ProjectPageSkeleton";
+import CaseStudySkeleton from "@/app/_components/CaseStudySkeleton";
 
 export default function Loading() {
-  return (
-    <>
-      <div className="container">
-        <ProjectPageSkeleton />
-      </div>
-    </>
-  );
+  return <CaseStudySkeleton />;
 }

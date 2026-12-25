@@ -3,56 +3,72 @@
 import { NextResponse } from "next/server";
 import { subMonths } from "date-fns";
 import { fetchHogQL, getMonthRange } from "@/app/_lib/helpers";
+import { PROD_HUMAN_FILTER } from "@/app/_lib/analyticsFilter";
 import { getSession } from "@/lib/session";
 
-// ─────────────────────────────────────────────
-// HELPER: overview query
-// least(..., 1800) caps each session at 30 minutes before averaging.
-// This stops a tab left open overnight from skewing the avg duration.
-// Same approach GA4 uses.
-// ─────────────────────────────────────────────
-function overviewQuery(from, to) {
+// 1. Unique visitors (deduplicated by person_id) & page views
+function trafficTotalsQuery(from, to) {
   return `
     SELECT
-      count(DISTINCT distinct_id)                             AS visitors,
-      count()                                                 AS views,
-      count(DISTINCT $session_id)                             AS sessions,
-      countIf(session.$pageview_count = 1) /
-        count(DISTINCT $session_id)                           AS bounceRate,
-      avg(
-        least(
-          dateDiff('second', session.$start_timestamp, session.$end_timestamp),
-          1800
-        )
-      )                                                       AS avgDuration
+      count(DISTINCT person_id) AS visitors,
+      count()                   AS views
     FROM events
     WHERE event = '$pageview'
       AND toDate(timestamp) >= toDate('${from}')
       AND toDate(timestamp) <= toDate('${to}')
-  `
+      AND ${PROD_HUMAN_FILTER}
+  `;
 }
 
-// ─────────────────────────────────────────────
-// HELPER: avg time per page query
-// Uses lagInFrame to find the gap between consecutive
-// $pageview/$pageleave events in the same session.
-// Filtering to only those two event types means we only
-// step through page navigation — not clicks or autocaptures —
-// so the time gap is actually time spent on that page.
-// ─────────────────────────────────────────────
+// 2. Per-session metrics (computed ONCE per unique session — never weighted by pageview count!)
+//    Bounce = single pageview with < 10s engagement (matches GA4 engaged-session standard).
+//    Session duration is capped at 30 min (1800s) so idle overnight tabs never skew averages.
+function sessionMetricsQuery(from, to) {
+  return `
+    SELECT
+      count()                                                                   AS sessions,
+      if(count() = 0, 0, countIf(pageviews = 1 AND durationSec < 10) / count()) AS bounceRate,
+      if(count() = 0, 0, avg(least(greatest(durationSec, 0), 1800)))            AS avgDuration
+    FROM (
+      SELECT
+        properties.$session_id                             AS sid,
+        countIf(event = '$pageview')                       AS pageviews,
+        dateDiff('second', min(timestamp), max(timestamp)) AS durationSec
+      FROM events
+      WHERE event IN ('$pageview', '$pageleave')
+        AND toDate(timestamp) >= toDate('${from}')
+        AND toDate(timestamp) <= toDate('${to}')
+        AND coalesce(properties.$session_id, '') != ''
+        AND ${PROD_HUMAN_FILTER}
+      GROUP BY sid
+      HAVING pageviews > 0
+    )
+  `;
+}
+
+// 3. Avg time per page — correctly attributes elapsed time to the PREVIOUS page
+//    (the page the visitor was actually viewing before navigating or leaving),
+//    capped at 10 minutes (600s) per page view.
 function avgTimeQuery(from, to) {
   return `
     SELECT
       page,
-      avg(timeOnPage) AS avgSeconds,
-      count()         AS views
+      round(avg(timeOnPage)) AS avgSeconds,
+      count()                AS views
     FROM (
       SELECT
-        properties.$pathname AS page,
+        lagInFrame(properties.$pathname) OVER (
+          PARTITION BY properties.$session_id
+          ORDER BY timestamp ASC
+        ) AS page,
+        lagInFrame(event) OVER (
+          PARTITION BY properties.$session_id
+          ORDER BY timestamp ASC
+        ) AS prevEvent,
         dateDiff(
           'second',
           lagInFrame(timestamp) OVER (
-            PARTITION BY $session_id
+            PARTITION BY properties.$session_id
             ORDER BY timestamp ASC
           ),
           timestamp
@@ -60,21 +76,22 @@ function avgTimeQuery(from, to) {
       FROM events
       WHERE toDate(timestamp) >= toDate('${from}')
         AND toDate(timestamp) <= toDate('${to}')
+        AND coalesce(properties.$session_id, '') != ''
         AND properties.$pathname IS NOT NULL
         AND event IN ('$pageview', '$pageleave')
+        AND ${PROD_HUMAN_FILTER}
     )
-    WHERE timeOnPage > 0
-      AND timeOnPage < 1800
+    WHERE prevEvent = '$pageview'
+      AND timeOnPage > 1
+      AND timeOnPage <= 600
       AND page IS NOT NULL
+      AND page != ''
     GROUP BY page
     ORDER BY views DESC
     LIMIT 10
-  `
+  `;
 }
 
-// ─────────────────────────────────────────────
-// MAIN HANDLER
-// ─────────────────────────────────────────────
 export async function GET() {
   try {
     const session = await getSession();
@@ -82,104 +99,103 @@ export async function GET() {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const now       = new Date();
+    const now = new Date();
     const thisMonth = getMonthRange(now);
     const lastMonth = getMonthRange(subMonths(now, 1));
 
     const [
-      overviewThis,
-      overviewLast,
+      totalsThis,
+      sessionsThis,
+      totalsLast,
+      sessionsLast,
       dailyVisitors,
       topCountries,
       topPages,
       avgTimePerPage,
     ] = await Promise.all([
+      fetchHogQL(trafficTotalsQuery(thisMonth.from, thisMonth.to)),
+      fetchHogQL(sessionMetricsQuery(thisMonth.from, thisMonth.to)),
+      fetchHogQL(trafficTotalsQuery(lastMonth.from, lastMonth.to)),
+      fetchHogQL(sessionMetricsQuery(lastMonth.from, lastMonth.to)),
 
-      // 1. All KPI numbers for this month
-      fetchHogQL(overviewQuery(thisMonth.from, thisMonth.to)),
-
-      // 2. All KPI numbers for last month (for % change comparison)
-      fetchHogQL(overviewQuery(lastMonth.from, lastMonth.to)),
-
-      // 3. Daily unique visitors this month (for the area chart)
+      // Daily unique human visitors this month
       fetchHogQL(`
         SELECT
-          toDate(timestamp)           AS date,
-          count(DISTINCT distinct_id) AS visitors
+          toDate(timestamp)         AS date,
+          count(DISTINCT person_id) AS visitors
         FROM events
         WHERE event = '$pageview'
           AND toDate(timestamp) >= toDate('${thisMonth.from}')
           AND toDate(timestamp) <= toDate('${thisMonth.to}')
+          AND ${PROD_HUMAN_FILTER}
         GROUP BY date
         ORDER BY date ASC
       `),
 
-      // 4. Top 10 countries
-      // views = raw $pageview count, same definition as StatCard
+      // Top 10 countries (real production human traffic)
       fetchHogQL(`
         SELECT
-          properties.$geoip_country_name  AS country,
-          count(DISTINCT distinct_id)     AS visitors,
-          count()                         AS views
+          properties.$geoip_country_name AS country,
+          count(DISTINCT person_id)      AS visitors,
+          count()                        AS views
         FROM events
         WHERE event = '$pageview'
           AND toDate(timestamp) >= toDate('${thisMonth.from}')
           AND toDate(timestamp) <= toDate('${thisMonth.to}')
           AND properties.$geoip_country_name IS NOT NULL
+          AND properties.$geoip_country_name != ''
+          AND ${PROD_HUMAN_FILTER}
         GROUP BY country
         ORDER BY visitors DESC
         LIMIT 10
       `),
 
-      // 5. Top 10 pages
-      // views = raw $pageview count, same definition as StatCard
-      // all page views will add up to the StatCard total
+      // Top 10 public pages
       fetchHogQL(`
         SELECT
-          properties.$pathname        AS page,
-          count(DISTINCT distinct_id) AS visitors,
-          count()                     AS views
+          properties.$pathname      AS page,
+          count(DISTINCT person_id) AS visitors,
+          count()                   AS views
         FROM events
         WHERE event = '$pageview'
           AND toDate(timestamp) >= toDate('${thisMonth.from}')
           AND toDate(timestamp) <= toDate('${thisMonth.to}')
           AND properties.$pathname IS NOT NULL
+          AND properties.$pathname != ''
+          AND ${PROD_HUMAN_FILTER}
         GROUP BY page
         ORDER BY views DESC
         LIMIT 10
       `),
 
-      // 6. Avg time per page
-      // views = page visits we could measure time for
-      // slightly less than topPages because the last page
-      // in every session has no next event — that is expected
       fetchHogQL(avgTimeQuery(thisMonth.from, thisMonth.to)),
     ]);
 
-    const t = overviewThis[0] ?? {};
-    const l = overviewLast[0] ?? {};
+    const tt = totalsThis[0] ?? {};
+    const st = sessionsThis[0] ?? {};
+    const tl = totalsLast[0] ?? {};
+    const sl = sessionsLast[0] ?? {};
 
     return NextResponse.json({
       thisMonth: {
-        visitors:    t.visitors   ?? 0,
-        views:       t.views      ?? 0,
-        sessions:    t.sessions   ?? 0,
-        bounceRate:  t.bounceRate ?? 0,
-        avgDuration: Math.round(t.avgDuration ?? 0),
+        visitors: Number(tt.visitors ?? 0),
+        views: Number(tt.views ?? 0),
+        sessions: Number(st.sessions ?? 0),
+        bounceRate: Number(st.bounceRate ?? 0),
+        avgDuration: Math.round(Number(st.avgDuration ?? 0)),
       },
       lastMonth: {
-        visitors:    l.visitors   ?? 0,
-        views:       l.views      ?? 0,
-        sessions:    l.sessions   ?? 0,
-        bounceRate:  l.bounceRate ?? 0,
-        avgDuration: Math.round(l.avgDuration ?? 0),
+        visitors: Number(tl.visitors ?? 0),
+        views: Number(tl.views ?? 0),
+        sessions: Number(sl.sessions ?? 0),
+        bounceRate: Number(sl.bounceRate ?? 0),
+        avgDuration: Math.round(Number(sl.avgDuration ?? 0)),
       },
-      dailyVisitors,   // [{ date, visitors }]
-      topCountries,    // [{ country, visitors, views }]
-      topPages,        // [{ page, visitors, views }]
-      avgTimePerPage,  // [{ page, avgSeconds, views }]
+      dailyVisitors,
+      topCountries,
+      topPages,
+      avgTimePerPage,
     });
-
   } catch (err) {
     console.error("[/api/analytics]", err);
     return NextResponse.json(

@@ -1,22 +1,45 @@
 import WorksHero from "@/app/_sections/WorksHero";
+import { getPublishedProjects } from "@/app/_lib/projectsAPI";
+import {
+  SITE_URL,
+  buildPortfolioGraph,
+  serializeJsonLd,
+} from "@/app/_lib/seo";
 
-// app/portfolio/page.jsx
 export const metadata = {
-  title: "Portfolio",
+  title: "Work",
   description:
-    "Explore Salam's selected motion design, branding, and digital creative work across campaigns, visuals, and storytelling projects.",
+    "Explore selected motion design films, brand explainers, 3D visuals, and commercial campaigns by Mo Salam for Visa, Lush, Airtel, Argentil, and The Hook.",
+  alternates: {
+    canonical: `${SITE_URL}/portfolio`,
+  },
   openGraph: {
-    url: "https://www.moosalam.com/portfolio",
-    images: [{ url: "/Salam.png", width: 1200, height: 630, alt: "Salam logo" }],
+    url: `${SITE_URL}/portfolio`,
+    title: "Selected Motion Design Works | Mo Salam",
+    description:
+      "Case studies and brand films directed by Mo Salam (Mohammed Abdulsalam).",
   },
 };
 
-function page() {
+async function PortfolioPage() {
+  let projects = [];
+  try {
+    projects = await getPublishedProjects();
+  } catch {
+    projects = [];
+  }
+
+  const portfolioGraph = buildPortfolioGraph(projects);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(portfolioGraph) }}
+      />
       <WorksHero />
     </>
   );
 }
 
-export default page;
+export default PortfolioPage;

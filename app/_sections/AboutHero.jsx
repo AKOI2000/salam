@@ -8,22 +8,22 @@ import { useMotionPreference } from "@/app/context/MotionContext";
 const EASE = [0.22, 1, 0.36, 1];
 
 const HEADLINE_TOKENS = [
+  { text: "I’m" },
   { text: "Mohammed" },
-  { text: "Abdulsalam" },
-  { text: "is" },
+  { text: "Abdulsalam—" },
   { text: "a" },
-  { text: "detail-driven" },
+  { text: "Lagos-based" },
   { text: "motion designer", highlight: true },
-  { text: "crafting" },
-  { text: "dynamic" },
-  { text: "visuals" },
-  { text: "that" },
-  { text: "blend" },
+  { text: "blending" },
   { text: "storytelling," },
-  { text: "animation," },
+  { text: "rhythm," },
   { text: "and" },
   { text: "brand" },
-  { text: "weight." },
+  { text: "weight" },
+  { text: "into" },
+  { text: "films" },
+  { text: "that" },
+  { text: "stick." },
 ];
 
 const DOSSIER = [
@@ -166,20 +166,20 @@ export default function AboutHero() {
             transition={{ duration: 0.7, ease: EASE }}
           >
             <p>
-              With over half a decade of experience across digital platforms,
-              broadcast, and social campaigns, I turn complex ideas into
-              compelling motion graphics that feel effortless on screen. Working
-              fluently across After Effects, Premiere Pro, Cinema 4D, Photoshop,
-              and Illustrator, I obsess over timing, pacing, and design
-              principles.
+              Over the past six years, I&apos;ve partnered with brands and
+              agencies including Visa, Coca-Cola, Hennessy, Airtel, GTCO, and
+              Lush to turn complex briefs into clear, high-impact motion across
+              digital, broadcast, and social campaigns. Working fluently across
+              After Effects, Cinema 4D, Premiere Pro, Photoshop, and
+              Illustrator, I obsess over timing, pacing, and visual clarity.
             </p>
             <p>
               I didn&apos;t start out chasing motion design—I found it somewhere
-              between curiosity and obsession. The moment static visuals began
-              to move, breathe, and carry emotional weight, everything clicked.
-              Inspired by sound, culture, and cinema, I approach every project
-              as a chance to craft motion that connects, resonates, and lingers
-              long after the final frame.
+              between curiosity and obsession. The moment static frames began to
+              move, breathe, and carry emotional weight, everything clicked.
+              Inspired by sound, culture, and cinema, I treat every project as a
+              chance to craft motion that connects, resonates, and lingers long
+              after the final frame.
             </p>
           </motion.div>
 

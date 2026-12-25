@@ -8,17 +8,17 @@ export default function AboutServices() {
           <div className="about-services__meta">
             <span className="about-services__tag">[ SERVICES ]</span>
             <p className="about-services__lead">
-              Every engagement is built around clarity, pacing, and
-              unmistakable visual craft—from early storyboards to final render.
+              Every project is built around clarity, pacing, and unmistakable
+              visual craft—from rough storyboards to final master delivery.
             </p>
           </div>
 
           <div className="about-services__title-wrap">
             <span className="about-services__srvs">(srvs)</span>
             <h2 className="about-services__title">
-              WHAT WE
+              WHAT I
               <br />
-              CAN DO
+              DO
             </h2>
           </div>
         </div>

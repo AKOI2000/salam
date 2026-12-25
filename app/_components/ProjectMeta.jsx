@@ -1,10 +1,4 @@
-function formatTimeline(timeline) {
-  if (!timeline) return null;
-  const trimmed = String(timeline).trim();
-  if (!trimmed) return null;
-  if (trimmed === "1") return "1 week";
-  return /^\d+(\s*[-–]\s*\d+)?$/.test(trimmed) ? `${trimmed} weeks` : trimmed;
-}
+import { formatTimeline } from "@/app/_lib/formatTimeline";
 
 function ProjectMeta({ project = {}, indexLabel }) {
   const { metadata, excerpt, title } = project;

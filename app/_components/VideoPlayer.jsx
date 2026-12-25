@@ -9,6 +9,10 @@ import {
   IoExpand,
   IoContract,
 } from "react-icons/io5";
+import {
+  getOptimizedCloudinaryVideo,
+  getCloudinaryVideoPoster,
+} from "@/app/_lib/cloudinaryMedia";
 
 function formatTime(seconds) {
   if (!Number.isFinite(seconds) || seconds < 0) return "00:00";
@@ -39,6 +43,7 @@ function VideoPlayer({ src, poster, onDimensions }) {
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [aspectLabel, setAspectLabel] = useState(null);
+  const [isVertical, setIsVertical] = useState(false);
   const [isScrubbing, setIsScrubbing] = useState(false);
 
   const togglePlay = useCallback(() => {
@@ -71,6 +76,33 @@ function VideoPlayer({ src, poster, onDimensions }) {
       vid.webkitEnterFullscreen();
     }
   }, []);
+
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
+
+    const syncMeta = () => {
+      if (vid.duration && Number.isFinite(vid.duration)) {
+        setDuration(vid.duration);
+      }
+      if (vid.videoWidth && vid.videoHeight) {
+        setIsVertical(vid.videoHeight > vid.videoWidth);
+        setAspectLabel(detectAspectLabel(vid.videoWidth, vid.videoHeight));
+        onDimensions?.(vid.videoWidth, vid.videoHeight);
+      }
+    };
+
+    vid.addEventListener("loadedmetadata", syncMeta);
+    let rafId = null;
+    if (vid.readyState >= 1) {
+      rafId = requestAnimationFrame(syncMeta);
+    }
+
+    return () => {
+      vid.removeEventListener("loadedmetadata", syncMeta);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
+  }, [src, onDimensions]);
 
   useEffect(() => {
     function onFsChange() {
@@ -128,12 +160,15 @@ function VideoPlayer({ src, poster, onDimensions }) {
   const progress =
     duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
+  const optimizedSrc = getOptimizedCloudinaryVideo(src, { tier: "showcase" });
+  const resolvedPoster = poster || getCloudinaryVideoPoster(src, { width: 1200 });
+
   return (
     <div
       ref={wrapRef}
       className={`studio-player ${isPlaying ? "is-playing" : "is-paused"} ${
-        isFullscreen ? "is-fullscreen" : ""
-      }`}
+        isVertical ? "is-vertical" : ""
+      } ${isFullscreen ? "is-fullscreen" : ""}`}
       tabIndex={0}
       onKeyDown={handleKeyDown}
       role="region"
@@ -142,16 +177,19 @@ function VideoPlayer({ src, poster, onDimensions }) {
       <div className="studio-player__stage" onClick={togglePlay}>
         <video
           ref={videoRef}
-          src={src}
-          poster={poster || undefined}
+          src={optimizedSrc}
+          poster={resolvedPoster || undefined}
           playsInline
           preload="metadata"
           onLoadedMetadata={(e) => {
             const vid = e.currentTarget;
             setDuration(vid.duration || 0);
-            setAspectLabel(detectAspectLabel(vid.videoWidth, vid.videoHeight));
-            if (onDimensions && vid.videoWidth && vid.videoHeight) {
-              onDimensions(vid.videoWidth, vid.videoHeight);
+            if (vid.videoWidth && vid.videoHeight) {
+              setIsVertical(vid.videoHeight > vid.videoWidth);
+              setAspectLabel(detectAspectLabel(vid.videoWidth, vid.videoHeight));
+              if (onDimensions) {
+                onDimensions(vid.videoWidth, vid.videoHeight);
+              }
             }
           }}
           onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}

@@ -10,35 +10,26 @@ import { useMotionPreference } from "@/app/context/MotionContext";
 const STATEMENT_TOKENS = [
   { text: "I’m" },
   { text: "a" },
-  { text: "curious" },
+  { text: "Lagos-based" },
   { text: "motion designer", highlight: true },
-  { text: "based" },
-  { text: "in" },
-  { text: "Lagos." },
-  { text: "I" },
-  { text: "use" },
-  { text: "design" },
-  { text: "thinking" },
-  { text: "to" },
-  { text: "link" },
-  { text: "ideas," },
-  { text: "art" },
-  { text: "to" },
-  { text: "speak" },
-  { text: "to" },
-  { text: "the" },
-  { text: "eyes," },
-  { text: "and" },
+  { text: "turning" },
+  { text: "brand" },
   { text: "strategy" },
-  { text: "to" },
-  { text: "engage" },
-  { text: "the" },
-  { text: "mind." },
+  { text: "into" },
+  { text: "films" },
+  { text: "audiences" },
+  { text: "feel" },
+  { text: "before" },
+  { text: "they" },
+  { text: "read" },
+  { text: "a" },
+  { text: "single" },
+  { text: "word." },
 ];
 
 const STATS = [
   { value: "6+", label: "Years in Motion" },
-  { value: "40+", label: "Brand Films" },
+  { value: "100+", label: "Brand Films" },
   { value: "15+", label: "Global Brands" },
 ];
 
@@ -129,16 +120,15 @@ function AboutSection() {
           {/* Narrative Bio + Metrics + CTA */}
           <div className="home-about__bio-col">
             <p className="home-about__bio">
-              Driven by a deep desire to solve problems and create meaningful
-              connections. Every frame is choreographed with intention—balancing
-              rhythm, pacing, and narrative weight so brands don&apos;t just get
-              seen, they get remembered.
+              From 60-second explainers for Visa to pan-African campaigns for
+              Lush and Airtel, I build motion systems that clarify complex ideas
+              and give brands unmistakable screen presence.
             </p>
 
             <p className="home-about__bio home-about__bio--secondary">
-              Away from the timeline, you’ll find me exploring new creative
-              challenges, playing football, FIFA, chess with friends, watching
-              great cinema, and enjoying good food.
+              Away from the timeline, you’ll find me exploring new visual craft,
+              playing football, FIFA, chess with friends, watching great cinema,
+              and enjoying good food.
             </p>
 
             <div className="home-about__stats">

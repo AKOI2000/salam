@@ -2,20 +2,38 @@ import Hero from "../_sections/Hero";
 import SelectedWorks from "../_sections/SelectedWorks";
 import AboutSection from "../_sections/AboutSection";
 import Testimonial from "../_sections/Testimonial";
+import {
+  SITE_URL,
+  buildHomeReviewsGraph,
+  serializeJsonLd,
+} from "@/app/_lib/seo";
 
 export const metadata = {
-  title: "Motion Designer",
+  title: {
+    absolute: "Mo Salam — Motion Designer & Visual Director",
+  },
   description:
-    "Salam creates motion-driven brand stories, digital visuals, and design experiences for ambitious businesses.",
+    "I direct brand films, kinetic identities, and launch visuals for Visa, Coca-Cola, Hennessy, Airtel, Lush, and ambitious teams worldwide. Based in Lagos, Nigeria.",
+  alternates: {
+    canonical: SITE_URL,
+  },
   openGraph: {
-    url: "https://www.moosalam.com",
-    images: [{ url: "/Salam.png", width: 1200, height: 630, alt: "Salam logo" }],
+    url: SITE_URL,
+    title: "Mo Salam — Motion Designer & Visual Director",
+    description:
+      "Brand films, kinetic identities, and launch visuals crafted by Mo Salam (Mohammed Abdulsalam) in Lagos, Nigeria for brands worldwide.",
   },
 };
 
 export default function Home() {
+  const reviewsGraph = buildHomeReviewsGraph();
+
   return (
     <div className="home-canvas">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(reviewsGraph) }}
+      />
       <Hero />
       <SelectedWorks />
       <AboutSection />

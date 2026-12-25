@@ -1,11 +1,22 @@
 "use client";
 
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import toast from "react-hot-toast";
 import { saveMetaData } from "@/app/_lib/project-metadata-actions";
+import { formatTimeline } from "@/app/_lib/formatTimeline";
 
 function MetaDataForm({ params, metadata, id }) {
   const [isPending, startTransition] = useTransition();
+
+  const rawExistingTimeline = metadata?.timeline
+    ? String(metadata.timeline).trim()
+    : "";
+  const isLegacyTimeline =
+    Boolean(rawExistingTimeline) && !/^[1-9]\d*$/.test(rawExistingTimeline);
+
+  const [timelineInput, setTimelineInput] = useState(
+    isLegacyTimeline ? "" : rawExistingTimeline
+  );
 
   const deliverablesText = Array.isArray(metadata?.deliverables)
     ? metadata.deliverables.join(", ")
@@ -13,6 +24,20 @@ function MetaDataForm({ params, metadata, id }) {
   const toolsText = Array.isArray(metadata?.tools)
     ? metadata.tools.join(", ")
     : "";
+
+  const previewLabel = formatTimeline(timelineInput);
+
+  function handleTimelineChange(e) {
+    // Strip any non-digit characters (supports paste sanitization too)
+    const digitsOnly = e.target.value.replace(/\D+/g, "");
+    setTimelineInput(digitsOnly);
+  }
+
+  function handleTimelineKeyDown(e) {
+    if (["e", "E", "+", "-", ".", ","].includes(e.key)) {
+      e.preventDefault();
+    }
+  }
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -60,13 +85,33 @@ function MetaDataForm({ params, metadata, id }) {
 
         <div className="input-box">
           <label htmlFor="meta-timeline">Timeline (weeks)</label>
-          <input
-            id="meta-timeline"
-            type="text"
-            name="timeline"
-            placeholder="e.g. 4"
-            defaultValue={metadata?.timeline || ""}
-          />
+          <div className="input-with-unit">
+            <input
+              id="meta-timeline"
+              type="number"
+              inputMode="numeric"
+              min={1}
+              step={1}
+              name="timeline"
+              placeholder="e.g. 4"
+              value={timelineInput}
+              onChange={handleTimelineChange}
+              onKeyDown={handleTimelineKeyDown}
+            />
+            <span className="input-with-unit__suffix" aria-hidden="true">
+              {timelineInput === "1" ? "week" : "weeks"}
+            </span>
+          </div>
+          <small>
+            Numbers only in weeks (e.g. 1 → 1 week, 4 → 4 weeks, 52 → 52 weeks).
+            {previewLabel ? ` Shows as: ${previewLabel}.` : ""}
+          </small>
+          {isLegacyTimeline && !timelineInput && (
+            <small>
+              Currently saved as &ldquo;{rawExistingTimeline}&rdquo; — enter the
+              number of weeks (e.g. 52) to update.
+            </small>
+          )}
         </div>
 
         <div className="input-box">

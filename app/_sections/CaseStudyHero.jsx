@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useMotionPreference } from "@/app/context/MotionContext";
+import { getOptimizedCloudinaryImage } from "@/app/_lib/cloudinaryMedia";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -11,7 +12,8 @@ export default function CaseStudyHero({ project, indexLabel }) {
   const heroRef = useRef(null);
   const { motionPaused } = useMotionPreference();
   const { coverImage, thumbnail, title, excerpt, metadata } = project;
-  const heroImage = coverImage || thumbnail;
+  const rawHeroImage = coverImage || thumbnail;
+  const heroImage = getOptimizedCloudinaryImage(rawHeroImage, { width: 1800 });
   const isCloudinary =
     typeof heroImage === "string" && heroImage.includes("res.cloudinary.com");
 

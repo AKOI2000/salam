@@ -1,26 +1,147 @@
+/* Awwwards Motion-Director Cinema Shutter Page Transition */
+
+:root {
+  --vt-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  --vt-duration: 0.76s;
+}
+
+/* Keep the fixed Navbar & custom Cursor rock-solid above the scene transition */
+::view-transition-group(site-nav) {
+  z-index: 2000;
+  animation-duration: 0.01ms;
+}
+
+::view-transition-old(site-nav),
+::view-transition-new(site-nav) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(custom-cursor) {
+  z-index: 3000;
+  animation-duration: 0.01ms;
+}
+
+::view-transition-old(custom-cursor),
+::view-transition-new(custom-cursor) {
+  animation: none;
+}
+
+/* Outgoing scene: recedes smoothly into cinema depth */
 ::view-transition-old(root) {
-  animation: page-out 1s ease-in-out;
-  z-index: 0;
+  z-index: 1;
+  transform-origin: center top;
+  animation: cinema-scene-out var(--vt-duration) var(--vt-ease) both;
 }
 
+/* Incoming scene: razor-sharp vertical film-gate wipe + subtle parallax settle */
 ::view-transition-new(root) {
-  z-index: 1000;
-  animation: page-in 1s ease-in-out;
+  z-index: 100;
+  transform-origin: center top;
+  animation: cinema-scene-in var(--vt-duration) var(--vt-ease) both;
 }
 
-@keyframes page-out {
-  to {
-    /* transform: rotate(1deg); */
-    transform: scale(0.5) rotate(-10deg);
-    filter: brightness(0.9);
+@keyframes cinema-scene-out {
+  0% {
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-4.5vh) scale(0.955);
+    filter: brightness(0.28);
+    opacity: 0.22;
   }
 }
 
-@keyframes page-in {
+@keyframes cinema-scene-in {
+  0% {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(3.5vh) scale(1.03);
+  }
+  100% {
+    clip-path: inset(0% 0 0 0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Respect global Pause Motion toggle & OS prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.16s;
+    animation-name: cinema-fade;
+  }
+}
+
+html:has([data-motion="paused"]) {
+  &::view-transition-old(root),
+  &::view-transition-new(root) {
+    animation-duration: 0.16s;
+  }
+}
+
+@keyframes cinema-fade {
   from {
-    transform: translateY(100%) scale(0.9) rotate(10deg);
+    opacity: 0;
   }
   to {
-    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 1;
   }
+}
+
+/* Kinetic Studio Green Leading Playhead Scanline on Route Change */
+.route-playhead {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.route-playhead__beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(124, 240, 30, 0.7) 18%,
+    #7cf01e 50%,
+    rgba(124, 240, 30, 0.7) 82%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 18px rgba(124, 240, 30, 0.85),
+    0 12px 44px rgba(124, 240, 30, 0.35);
+}
+
+.route-playhead__tag {
+  position: absolute;
+  right: 3.6rem;
+  bottom: 2.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1.3rem;
+  border-radius: 999px;
+  background: rgba(9, 9, 11, 0.88);
+  border: 1px solid rgba(124, 240, 30, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-monument-mono), monospace;
+  font-size: 1.08rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7cf01e;
+}
+
+.route-playhead__dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #7cf01e;
+  box-shadow: 0 0 8px rgba(124, 240, 30, 0.8);
 }

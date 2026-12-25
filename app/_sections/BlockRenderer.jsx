@@ -1,6 +1,7 @@
 import Image from "next/image";
 import VideoSequence from "../_components/VideoSequence";
 import { isSafeLinkUrl } from "../_lib/helpers";
+import { getOptimizedCloudinaryImage } from "../_lib/cloudinaryMedia";
 
 function BlockRenderer({ blocks = [] }) {
   const groups = groupMediaBlocks(blocks);
@@ -71,17 +72,19 @@ function BlockImage({ block }) {
   const { content } = block;
   if (!content?.url) return null;
 
+  const optimizedUrl = getOptimizedCloudinaryImage(content.url, { width: 1440 });
+
   return (
     <figure className="block-image">
       <div className="block-image__frame">
         <Image
-          src={content.url}
+          src={optimizedUrl}
           alt={content.alt || ""}
           width={1600}
           height={1000}
           unoptimized={
-            typeof content.url === "string" &&
-            content.url.includes("res.cloudinary.com")
+            typeof optimizedUrl === "string" &&
+            optimizedUrl.includes("res.cloudinary.com")
           }
           className="block-image-el"
         />

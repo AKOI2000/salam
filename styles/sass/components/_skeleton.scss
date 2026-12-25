@@ -1,3 +1,5 @@
+// Theme-Aware Admin Dashboard Skeletons + Dark Obsidian Public Page Skeletons
+
 .skeleton {
   background: linear-gradient(
     90deg,
@@ -84,4 +86,418 @@
   100% {
     background-position: -200% 0;
   }
+}
+
+/* =========================
+   1:1 ADMIN DASHBOARD SKELETONS (Projects, Leads, Analytics)
+========================= */
+
+.dash-skel-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.dash-skel-kpis {
+  display: grid;
+  gap: 1.6rem;
+
+  &--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    @include respond(md) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    @include respond(lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include respond(sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.dash-skel-kpi {
+  height: 11.4rem;
+  border-radius: 1.6rem;
+}
+
+.dash-skel-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  flex-wrap: wrap;
+}
+
+.dash-skel-search {
+  width: min(36rem, 100%);
+  height: 4.2rem;
+  border-radius: 1rem;
+}
+
+.dash-skel-filters {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.dash-skel-tab {
+  width: 8.6rem;
+  height: 3.8rem;
+  border-radius: 999px;
+}
+
+.dash-skel-panel {
+  border-radius: 1.6rem;
+  border: 1px solid var(--dash-border, rgba(0, 0, 0, 0.08));
+  background: var(--dash-surface, transparent);
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.dash-skel-table-head {
+  height: 3.6rem;
+  border-radius: 0.8rem;
+}
+
+.dash-skel-project-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.4fr) 10rem 10rem 8rem;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--dash-border, rgba(0, 0, 0, 0.06));
+
+  @include respond(lg) {
+    grid-template-columns: 1fr 9rem;
+
+    > :nth-child(2),
+    > :nth-child(3),
+    > :nth-child(4) {
+      display: none;
+    }
+  }
+}
+
+.dash-skel-lead-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.6fr) 10rem 8rem;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 1.2rem 0;
+  border-top: 1px solid var(--dash-border, rgba(0, 0, 0, 0.06));
+
+  @include respond(md) {
+    grid-template-columns: 1fr 8rem;
+
+    > :nth-child(2),
+    > :nth-child(3) {
+      display: none;
+    }
+  }
+}
+
+.dash-skel-project-cell {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.dash-skel-thumb {
+  width: 6.4rem;
+  height: 4.4rem;
+  border-radius: 0.8rem;
+  flex-shrink: 0;
+}
+
+.dash-skel-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  flex: 1;
+}
+
+.dash-skel-line-lg {
+  height: 1.6rem;
+  width: 72%;
+  border-radius: 0.5rem;
+}
+
+.dash-skel-line-md {
+  height: 1.4rem;
+  width: 85%;
+  border-radius: 0.5rem;
+}
+
+.dash-skel-line-sm {
+  height: 1.2rem;
+  width: 48%;
+  border-radius: 0.5rem;
+}
+
+.dash-skel-badge {
+  height: 2.8rem;
+  width: 8.4rem;
+  border-radius: 999px;
+}
+
+.dash-skel-actions {
+  height: 3.2rem;
+  width: 7rem;
+  border-radius: 0.8rem;
+  justify-self: end;
+}
+
+.dash-skel-charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 1.8rem;
+
+  &--equal {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include respond(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dash-skel-chart {
+  height: 34rem;
+  border-radius: 1.6rem;
+}
+
+.dash-skel-list-card {
+  height: 26rem;
+  border-radius: 1.6rem;
+}
+
+/* =========================
+   PUBLIC HOME WORKS 1:1 OBSIDIAN SKELETON
+========================= */
+
+.home-works-skeleton {
+  .home-skel {
+    &--eyebrow {
+      width: 11rem;
+      height: 1.4rem;
+      border-radius: 999px;
+    }
+
+    &--title {
+      width: clamp(24rem, 36vw, 46rem);
+      height: 5.6rem;
+      border-radius: 0.8rem;
+    }
+
+    &--pill {
+      width: 15rem;
+      height: 3.8rem;
+      border-radius: 999px;
+    }
+
+    &--lead {
+      width: 100%;
+      aspect-ratio: 16 / 8.8;
+      border-radius: 1.8rem;
+    }
+
+    &__stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    &--sub {
+      width: 60%;
+      height: 3.4rem;
+      border-radius: 0.7rem;
+    }
+
+    &--line {
+      width: 85%;
+      height: 1.8rem;
+      border-radius: 0.5rem;
+    }
+
+    &--meta {
+      height: 5.2rem;
+      border-radius: 0.7rem;
+    }
+
+    &--card-wide {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 1.4rem;
+    }
+
+    &--card-narrow {
+      width: 100%;
+      aspect-ratio: 4 / 3.3;
+      border-radius: 1.4rem;
+    }
+  }
+}
+
+/* =========================
+   PUBLIC CASE STUDY (/portfolio/[slug]) 1:1 OBSIDIAN SKELETON
+========================= */
+
+.cs-skeleton {
+  padding-bottom: 8rem;
+}
+
+.cs-skel-hero {
+  position: relative;
+  min-height: 92svh;
+  background: linear-gradient(180deg, #101014 0%, #09090b 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 9.2rem 3.6rem 5.4rem;
+
+  @include respond(md) {
+    min-height: 80svh;
+    padding: 8.2rem 2rem 3.6rem;
+  }
+
+  &__top,
+  &__bottom {
+    width: 100%;
+    max-width: 138rem;
+    margin: 0 auto;
+  }
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.6rem;
+  }
+
+  &__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: 4.8rem;
+    align-items: end;
+
+    @include respond(lg) {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  &__lines {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+}
+
+.cs-skel-pill {
+  width: 14rem;
+  height: 3.8rem;
+  border-radius: 999px;
+
+  &--lg {
+    width: 18rem;
+  }
+}
+
+.cs-skel-eyebrow {
+  width: 18rem;
+  height: 1.4rem;
+  border-radius: 999px;
+}
+
+.cs-skel-title {
+  width: 70%;
+  height: clamp(5.2rem, 7vw, 9.6rem);
+  border-radius: 1rem;
+}
+
+.cs-skel-line {
+  width: 100%;
+  height: 1.8rem;
+  border-radius: 0.5rem;
+
+  &--short {
+    width: 68%;
+  }
+}
+
+.cs-skel-dossier {
+  max-width: 144rem;
+  margin: 0 auto;
+  padding: 7.2rem 3.6rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 7.2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  @include respond(lg) {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    padding: 5.4rem 2rem;
+  }
+
+  &__left {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+  }
+}
+
+.cs-skel-heading {
+  width: 92%;
+  height: 3.4rem;
+  border-radius: 0.7rem;
+
+  &--short {
+    width: 64%;
+  }
+}
+
+.cs-skel-chips {
+  display: flex;
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+}
+
+.cs-skel-chip {
+  width: 12rem;
+  height: 3.4rem;
+  border-radius: 999px;
+}
+
+.cs-skel-card {
+  height: 30rem;
+  border-radius: 1.6rem;
+}
+
+.cs-skel-stage-wrap {
+  max-width: 144rem;
+  margin: 0 auto;
+  padding: 5.4rem 1.4rem 0;
+}
+
+.cs-skel-stage {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.8rem;
 }

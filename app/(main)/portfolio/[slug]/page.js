@@ -5,6 +5,12 @@ import NextProjectCurtain from "@/app/_components/NextProjectCurtain";
 import CaseStudyHero from "@/app/_sections/CaseStudyHero";
 import BlockRenderer from "@/app/_sections/BlockRenderer";
 import { getProjectBySlug, getPublishedProjects } from "@/app/_lib/projectsAPI";
+import { getOptimizedCloudinaryImage } from "@/app/_lib/cloudinaryMedia";
+import {
+  SITE_URL,
+  buildCaseStudyGraph,
+  serializeJsonLd,
+} from "@/app/_lib/seo";
 
 const PROSE_TYPES = new Set([
   "heading",
@@ -28,28 +34,37 @@ export async function generateMetadata({ params }) {
     return { title: "Project Not Found" };
   }
 
-  const ogImage = project.coverImage ?? project.thumbnail ?? "/Salam.png";
+  const canonicalUrl = `${SITE_URL}/portfolio/${slug}`;
+  const rawOg = project.coverImage ?? project.thumbnail ?? "/Salam.png";
+  const ogImage = getOptimizedCloudinaryImage(rawOg, { width: 1200 });
+  const description =
+    project.excerpt ||
+    `Motion design and visual direction case study for ${project.title} by Mo Salam.`;
 
   return {
     title: project.title,
-    description: project.excerpt ?? undefined,
+    description,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
-      title: project.title,
-      description: project.excerpt ?? undefined,
-      url: `https://www.moosalam.com/portfolio/${slug}`,
+      type: "article",
+      title: `${project.title} — Motion Design Case Study | Mo Salam`,
+      description,
+      url: canonicalUrl,
       images: [
         {
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: project.title,
+          alt: `${project.title} — Mo Salam`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: project.title,
-      description: project.excerpt ?? undefined,
+      title: `${project.title} | Mo Salam`,
+      description,
       images: [ogImage],
     },
   };
@@ -79,9 +94,15 @@ async function CaseStudyPage({ params }) {
   const totalLabel = String(allProjects.length).padStart(2, "0");
 
   const hasProse = (project.blocks || []).some((b) => PROSE_TYPES.has(b.type));
+  const caseGraph = buildCaseStudyGraph(project);
 
   return (
     <article className="cs-canvas">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(caseGraph) }}
+      />
+
       <CaseStudyToolbar hasProse={hasProse}>
         <CaseStudyHero project={project} indexLabel={indexLabel} />
         <ProjectMeta project={project} indexLabel={indexLabel} />

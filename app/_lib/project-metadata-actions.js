@@ -25,6 +25,14 @@ export async function saveMetaData(formData) {
     const role = typeof rawRole === "string" ? rawRole.trim() : "";
     const timeline = typeof rawTimeline === "string" ? rawTimeline.trim() : "";
 
+    if (timeline && !/^[1-9]\d*$/.test(timeline)) {
+      return {
+        success: false,
+        error:
+          "Timeline must be a positive whole number of weeks (e.g. 1, 4, 52).",
+      };
+    }
+
     const deliverablesArray = (
       typeof rawDeliverables === "string" ? rawDeliverables : ""
     )
@@ -55,6 +63,8 @@ export async function saveMetaData(formData) {
 
     updateTag("projects");
     updateTag("activity");
+    revalidatePath("/");
+    revalidatePath("/portfolio");
     if (typeof slug === "string" && slug.trim()) {
       revalidatePath(`/portfolio/${slug}`);
       revalidatePath(`/admin/projects/${slug}`);
