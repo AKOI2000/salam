@@ -34,17 +34,17 @@ function injectCloudinaryTransform(url, resourceType, transform) {
 
 /**
  * Optimizes a Cloudinary video URL on-the-fly:
- * - "capsule": tiny muted hero portal (~720px max, eco bitrate, stripped audio)
- * - "preview": looping muted cards/curtains (~1280px max, eco bitrate, stripped audio)
- * - "showcase": full case-study player with audio (~1920px max, crisp quality, modern codec)
+ * - "capsule": crisp muted hero portal (720px max, good quality, stripped audio)
+ * - "preview": sharp looping muted cards/curtains (1600px max, good quality, stripped audio)
+ * - "showcase": master-grade full case-study player with audio (1920px max, best quality, modern codec)
  */
 export function getOptimizedCloudinaryVideo(url, { tier = "preview" } = {}) {
   if (!isCloudinaryUrl(url)) return url;
 
   const transforms = {
-    capsule: "f_auto:video,q_auto:eco,vc_auto,ac_none,w_720,c_limit",
-    preview: "f_auto:video,q_auto:eco,vc_auto,ac_none,w_1280,c_limit",
-    showcase: "f_auto:video,q_auto:good,vc_auto,w_1920,c_limit",
+    capsule: "f_auto:video,q_auto:good,vc_auto,ac_none,w_720,c_limit",
+    preview: "f_auto:video,q_auto:good,vc_auto,ac_none,w_1600,c_limit",
+    showcase: "f_auto:video,q_auto:best,vc_auto,w_1920,c_limit",
   };
 
   const t = transforms[tier] || transforms.preview;

@@ -13,7 +13,7 @@ const BRANDS = [
   { name: "Malta Guinness", src: "/maltaGuiness.png", invert: false },
   { name: "Orijin", src: "/orijin.png", invert: false },
   { name: "Lush Hair", src: "/lushHair.png", invert: false },
-  { name: "Leadway", src: "/Leadwayy.png", invert: false },
+  { name: "Leadway", src: "/leadwayy.png", invert: false },
   { name: "Argentil", src: "/argentil.png", invert: true },
   { name: "So&U", src: "/So&u.png", invert: false },
   { name: "The Hook", src: "/hook1.png", invert: true },
